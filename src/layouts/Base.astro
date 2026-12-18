@@ -55,9 +55,17 @@ const ogImage = SITE + '/brand/og-image.png';
       header.top { background: var(--green); color: var(--cream); }
       header.top .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; padding-bottom:12px; }
       header.top img { display:block; height:auto; }
-      nav.langs { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.9rem; }
-      nav.langs a { text-decoration:none; padding:2px 0; color:var(--cream); opacity:.8; }
-      nav.langs a[aria-current="page"] { color:var(--gold2); opacity:1; font-weight:600; border-bottom:2px solid var(--gold); }
+      header.top .wrap { position:relative; }
+      details.langmenu { position:relative; }
+      details.langmenu summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; background:rgba(246,240,225,.1); border:1px solid rgba(255,213,74,.6); border-radius:10px; padding:7px 12px; color:var(--cream); font-size:.95rem; user-select:none; }
+      details.langmenu summary::-webkit-details-marker { display:none; }
+      details.langmenu summary i { width:7px; height:7px; border-right:2px solid var(--gold2); border-bottom:2px solid var(--gold2); transform:rotate(45deg); margin:-3px 2px 0 2px; }
+      details.langmenu[open] summary i { transform:rotate(-135deg); margin-top:3px; }
+      .flag { width:30px; height:20px; border-radius:3px; flex:none; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+      details.langmenu ul { list-style:none; margin:6px 0 0; padding:6px; position:absolute; right:0; top:100%; z-index:60; min-width:210px; background:#fff; border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.28); }
+      details.langmenu li a { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:1rem; }
+      details.langmenu li a:hover { background:#f1ece0; }
+      details.langmenu li a[aria-current="page"] { background:var(--cream); font-weight:700; color:var(--green); }
       nav.menu { background:var(--green2); color:var(--cream); }
       nav.menu ul { list-style:none; margin:0 auto; padding:0 20px; max-width:1080px; display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; min-height:46px; }
       nav.menu li { opacity:.9; font-size:.95rem; }
@@ -101,6 +109,10 @@ const ogImage = SITE + '/brand/og-image.png';
     <script is:inline>
       // Version badge: shown only on devices switched to admin view. Open any page with ?admin=1 to switch on, ?admin=0 to switch off.
       // This is a display switch, not security; the number itself is not secret.
+      document.addEventListener('click', function (e) {
+        var d = document.querySelector('details.langmenu');
+        if (d && d.open && !d.contains(e.target)) d.open = false;
+      });
       (function () {
         try {
           var q = new URLSearchParams(location.search).get('admin');
