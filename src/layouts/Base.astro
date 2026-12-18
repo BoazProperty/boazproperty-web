@@ -57,7 +57,24 @@ const ogImage = SITE + '/brand/og-image.png';
       header.top .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; padding-bottom:12px; }
       header.top img { display:block; height:auto; }
       header.top .wrap { position:relative; }
-      details.langmenu { position:relative; }
+      .hdr-right { display:flex; align-items:center; gap:10px; }
+      details.langmenu, details.navmenu { position:relative; }
+      details.navmenu { display:none; }
+      details.navmenu summary { list-style:none; cursor:pointer; display:grid; place-items:center; width:48px; height:44px; border:1px solid rgba(255,213,74,.6); border-radius:10px; background:rgba(246,240,225,.1); user-select:none; }
+      details.navmenu summary::-webkit-details-marker { display:none; }
+      .bars { position:relative; display:block; width:22px; height:16px; }
+      .bars b { position:absolute; left:0; width:22px; height:2.5px; border-radius:2px; background:var(--gold2); transition:transform .25s, opacity .2s, top .25s; }
+      .bars b:nth-child(1) { top:0; } .bars b:nth-child(2) { top:6.75px; } .bars b:nth-child(3) { top:13.5px; }
+      details.navmenu[open] .bars b:nth-child(1) { top:6.75px; transform:rotate(45deg); }
+      details.navmenu[open] .bars b:nth-child(2) { opacity:0; }
+      details.navmenu[open] .bars b:nth-child(3) { top:6.75px; transform:rotate(-45deg); }
+      details.navmenu ul { list-style:none; margin:6px 0 0; padding:8px; position:absolute; right:0; top:100%; z-index:60; width:min(280px, 86vw); background:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+      details.navmenu li a { display:block; padding:13px 14px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:1.05rem; }
+      details.navmenu li a:hover { background:#f1ece0; }
+      details.navmenu li a[aria-current="page"] { background:var(--cream); font-weight:700; color:var(--green); }
+      details.navmenu li.cta { margin-top:6px; }
+      details.navmenu li.cta a { background:var(--gold); color:var(--green); font-weight:800; text-align:center; }
+      @media (max-width: 820px) { details.navmenu { display:block; } nav.menu { display:none; } }
       details.langmenu summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; background:rgba(246,240,225,.1); border:1px solid rgba(255,213,74,.6); border-radius:10px; padding:7px 12px; color:var(--cream); font-size:.95rem; user-select:none; }
       details.langmenu summary::-webkit-details-marker { display:none; }
       details.langmenu summary i { width:7px; height:7px; border-right:2px solid var(--gold2); border-bottom:2px solid var(--gold2); transform:rotate(45deg); margin:-3px 2px 0 2px; }
@@ -115,8 +132,15 @@ const ogImage = SITE + '/brand/og-image.png';
       // Version badge: shown only on devices switched to admin view. Open any page with ?admin=1 to switch on, ?admin=0 to switch off.
       // This is a display switch, not security; the number itself is not secret.
       document.addEventListener('click', function (e) {
-        var d = document.querySelector('details.langmenu');
-        if (d && d.open && !d.contains(e.target)) d.open = false;
+        document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
+          if (d.open && !d.contains(e.target)) d.open = false;
+        });
+      });
+      document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (o) { if (o !== d) o.open = false; });
+        });
       });
       (function () {
         try {

@@ -31,6 +31,6 @@ export const LAUNCHED = import.meta.env.PUBLIC_LAUNCHED === 'true';
 export const CONTENT_UPDATED = '2026-12-18';
 
 // Shown small in the footer so the owner can confirm a deploy is live. Bump by hand on every change that is pushed to main.
-export const SITE_VERSION = 'V8';
+export const SITE_VERSION = 'V9';
 
 export const langByCode = (c: string) => LANGS.find((l) => l.code === c);
