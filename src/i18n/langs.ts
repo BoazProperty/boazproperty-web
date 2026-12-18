@@ -30,4 +30,7 @@ export const LAUNCHED = import.meta.env.PUBLIC_LAUNCHED === 'true';
 // Update this date by hand when page content really changes (used as sitemap lastmod).
 export const CONTENT_UPDATED = '2026-12-18';
 
+// Shown small in the footer so the owner can confirm a deploy is live. Bump by hand on every change that is pushed to main.
+export const SITE_VERSION = 'V3';
+
 export const langByCode = (c: string) => LANGS.find((l) => l.code === c);

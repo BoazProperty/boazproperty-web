@@ -1,6 +1,6 @@
 ---
 import { UI_TEXT } from '../i18n/ui';
-import type { Lang } from '../i18n/langs';
+import { SITE_VERSION, type Lang } from '../i18n/langs';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI_TEXT[lang.code];
@@ -8,4 +8,5 @@ const t = UI_TEXT[lang.code];
 <footer>
   <div class="tag">{t.tagline}</div>
   <div>© 2026 BOAZ PROPERTY. {t.rights}.</div>
+  <div class="ver">{SITE_VERSION}</div>
 </footer>
