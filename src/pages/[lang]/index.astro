@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, langByCode, type Lang } from '../../i18n/langs';
+import { UI_TEXT } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((l) => ({ params: { lang: l.code }, props: { lang: l } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = UI_TEXT[lang.code];
+const path = `/${lang.code}/`;
+---
+<Base title={t.title} description={t.description} path={path} lang={lang}>
+  <header class="top">
+    <div class="wrap">
+      <a href={path} aria-label="BOAZ PROPERTY"><img src="/brand/boaz-mark-360.webp" srcset="/brand/boaz-mark-360.webp 360w, /brand/boaz-mark-720.webp 720w" sizes="150px" width="150" height="79" alt="BOAZ PROPERTY" /></a>
+      <nav class="langs" aria-label="Language">
+        {LANGS.map((l) => <a href={`/${l.code}/`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}>{l.name}</a>)}
+      </nav>
+    </div>
+  </header>
+  <nav class="menu" aria-label="Menu">
+    <ul>
+      {t.nav.map((n) => <li>{n}</li>)}
+      <li class="cta">{t.book}</li>
+    </ul>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>{t.heroTitle}</h1>
+        <p class="tag">{t.tagline}</p>
+        <p class="lead">{t.heroText}</p>
+      </div>
+    </section>
+    <section class="values">
+      <div class="wrap">
+        <h2>{t.valuesTitle}</h2>
+        <ul class="vals">{t.values.map((v) => <li>{v}</li>)}</ul>
+      </div>
+    </section>
+    <p class="soon">{t.soon}</p>
+  </main>
+  <footer>
+    <div class="tag">{t.tagline}</div>
+    <div>© 2026 BOAZ PROPERTY. {t.rights}.</div>
+  </footer>
+</Base>

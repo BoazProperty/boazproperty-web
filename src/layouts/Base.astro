@@ -1,0 +1,87 @@
+---
+import { LANGS, LAUNCHED, SITE, type Lang } from '../i18n/langs';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. "/th/" (always with trailing slash)
+  lang?: Lang; // undefined for the root language chooser and the 404 page
+  forceNoindex?: boolean;
+  showHreflang?: boolean;
+}
+const { title, description, path, lang, forceNoindex = false, showHreflang = true } = Astro.props;
+
+const indexable = LAUNCHED && !forceNoindex && (lang ? lang.indexed : true);
+const robots = indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow';
+const canonical = SITE + path;
+const htmlLang = lang?.htmlLang ?? 'th';
+const alternates = LAUNCHED && indexable && showHreflang ? LANGS.filter((l) => l.indexed) : [];
+const ogImage = SITE + '/brand/og-image.png';
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((l) => <link rel="alternate" hreflang={l.htmlLang} href={`${SITE}/${l.code}/`} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BOAZ PROPERTY" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {lang && <meta property="og:locale" content={lang.ogLocale} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#012E21" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    <style is:global>
+      :root { --green:#012E21; --green2:#0a4332; --gold:#F2B705; --gold2:#FFD54A; --cream:#F6F0E1; --ink:#1b2a24; }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Sarabun", "Noto Sans", Roboto, Arial, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      header.top { background: var(--green); color: var(--cream); }
+      header.top .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; padding-bottom:12px; }
+      header.top img { display:block; height:auto; }
+      nav.langs { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.9rem; }
+      nav.langs a { text-decoration:none; padding:2px 0; color:var(--cream); opacity:.8; }
+      nav.langs a[aria-current="page"] { color:var(--gold2); opacity:1; font-weight:600; border-bottom:2px solid var(--gold); }
+      nav.menu { background:var(--green2); color:var(--cream); }
+      nav.menu ul { list-style:none; margin:0 auto; padding:0 20px; max-width:1080px; display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; min-height:46px; }
+      nav.menu li { opacity:.9; font-size:.95rem; }
+      nav.menu li.cta { margin-left:auto; background:var(--gold); color:var(--green); padding:6px 16px; border-radius:999px; font-weight:700; opacity:1; }
+      .hero { background: linear-gradient(180deg, var(--green) 0%, var(--green2) 100%); color:var(--cream); text-align:center; padding:64px 0 72px; }
+      .hero h1 { margin:0 0 12px; font-size: clamp(1.7rem, 4.5vw, 2.8rem); color:var(--gold2); line-height:1.25; }
+      .hero p.tag { margin:0 0 18px; font-style:italic; opacity:.9; }
+      .hero p.lead { margin:0 auto; max-width: 640px; opacity:.95; }
+      section.values { padding:48px 0; text-align:center; }
+      section.values h2 { margin:0 0 24px; color:var(--green); }
+      ul.vals { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
+      ul.vals li { background:#fff; border-top:4px solid var(--gold); border-radius:6px; padding:22px 12px; font-weight:600; color:var(--green); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+      p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
+      footer { background:var(--green); color:var(--cream); text-align:center; padding:22px 20px; font-size:.85rem; }
+      footer .tag { color:var(--gold2); font-style:italic; }
+      main.chooser { text-align:center; padding:48px 20px; }
+      main.chooser ul { list-style:none; padding:0; margin:24px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:720px; }
+      main.chooser a { display:block; background:var(--green); color:var(--gold2); text-decoration:none; padding:14px; border-radius:8px; font-weight:600; }
+    </style>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>
