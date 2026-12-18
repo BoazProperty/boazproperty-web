@@ -87,7 +87,8 @@ const ogImage = SITE + '/brand/og-image.png';
       a.btn { display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
       p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
       footer { background:var(--green); color:var(--cream); text-align:center; padding:22px 20px; font-size:.85rem; }
-      .ver { position:fixed; right:8px; bottom:8px; z-index:50; background:rgba(1,46,33,.78); color:#F6F0E1; font-size:.7rem; line-height:1; padding:4px 8px; border-radius:999px; letter-spacing:.05em; pointer-events:none; }
+      .ver { display:none; position:fixed; left:10px; bottom:10px; z-index:50; background:rgba(1,46,33,.88); color:#FFD54A; font-size:1rem; font-weight:700; line-height:1; padding:8px 14px; border-radius:999px; letter-spacing:.06em; pointer-events:none; }
+      .ver.on { display:block; }
       footer .tag { color:var(--gold2); font-style:italic; }
       main.chooser { text-align:center; padding:48px 20px; }
       main.chooser ul { list-style:none; padding:0; margin:24px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:720px; }
@@ -98,6 +99,19 @@ const ogImage = SITE + '/brand/og-image.png';
     <slot />
     <div class="ver" aria-hidden="true">{SITE_VERSION}</div>
     <script is:inline>
+      // Version badge: shown only on devices switched to admin view. Open any page with ?admin=1 to switch on, ?admin=0 to switch off.
+      // This is a display switch, not security; the number itself is not secret.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('admin');
+          if (q === '1') localStorage.setItem('boaz_admin', '1');
+          if (q === '0') localStorage.removeItem('boaz_admin');
+          if (localStorage.getItem('boaz_admin') === '1') {
+            var v = document.querySelector('.ver');
+            if (v) v.classList.add('on');
+          }
+        } catch (e) {}
+      })();
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
