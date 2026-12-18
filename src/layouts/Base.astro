@@ -21,10 +21,11 @@ const alternates = LAUNCHED && indexable && showHreflang ? LANGS.filter((l) => l
 const ogImage = SITE + '/brand/og-image.png';
 ---
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
