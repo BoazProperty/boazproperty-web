@@ -1,5 +1,5 @@
 ---
-import { LANGS, LAUNCHED, SITE, type Lang } from '../i18n/langs';
+import { LANGS, LAUNCHED, SITE, SITE_VERSION, type Lang } from '../i18n/langs';
 
 interface Props {
   title: string;
@@ -87,7 +87,7 @@ const ogImage = SITE + '/brand/og-image.png';
       a.btn { display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
       p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
       footer { background:var(--green); color:var(--cream); text-align:center; padding:22px 20px; font-size:.85rem; }
-      footer .ver { margin-top:6px; font-size:.72rem; opacity:.55; letter-spacing:.05em; }
+      .ver { position:fixed; right:8px; bottom:8px; z-index:50; background:rgba(1,46,33,.78); color:#F6F0E1; font-size:.7rem; line-height:1; padding:4px 8px; border-radius:999px; letter-spacing:.05em; pointer-events:none; }
       footer .tag { color:var(--gold2); font-style:italic; }
       main.chooser { text-align:center; padding:48px 20px; }
       main.chooser ul { list-style:none; padding:0; margin:24px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:720px; }
@@ -96,6 +96,7 @@ const ogImage = SITE + '/brand/og-image.png';
   </head>
   <body>
     <slot />
+    <div class="ver" aria-hidden="true">{SITE_VERSION}</div>
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
