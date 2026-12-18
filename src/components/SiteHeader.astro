@@ -1,0 +1,30 @@
+---
+import { LANGS, type Lang } from '../i18n/langs';
+import { UI_TEXT } from '../i18n/ui';
+import { SLUGS, type Slug } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  slug?: Slug | ''; // '' = home
+}
+const { lang, slug = '' } = Astro.props;
+const t = UI_TEXT[lang.code];
+const home = `/${lang.code}/`;
+// nav order in ui.ts: home, buy, sell, rent, services, about, contact
+const order: (Slug | '')[] = ['', ...SLUGS];
+const suffix = slug ? `${slug}/` : '';
+---
+<header class="top">
+  <div class="wrap">
+    <a href={home} aria-label="BOAZ PROPERTY"><img src="/brand/boaz-mark-360.webp" srcset="/brand/boaz-mark-360.webp 360w, /brand/boaz-mark-720.webp 720w" sizes="150px" width="150" height="79" alt="BOAZ PROPERTY" /></a>
+    <nav class="langs" aria-label="Language">
+      {LANGS.map((l) => <a href={`/${l.code}/${suffix}`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}>{l.name}</a>)}
+    </nav>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <ul>
+    {order.map((s, i) => <li><a href={`${home}${s ? `${s}/` : ''}`} aria-current={s === slug ? 'page' : undefined}>{t.nav[i]}</a></li>)}
+    <li class="cta"><a href={`${home}contact/`}>{t.book}</a></li>
+  </ul>
+</nav>

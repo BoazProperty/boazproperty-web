@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LANGS, langByCode, type Lang } from '../../i18n/langs';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { LANGS, type Lang } from '../../i18n/langs';
 import { UI_TEXT } from '../../i18n/ui';
 
 export function getStaticPaths() {
@@ -10,21 +12,8 @@ const { lang } = Astro.props as { lang: Lang };
 const t = UI_TEXT[lang.code];
 const path = `/${lang.code}/`;
 ---
-<Base title={t.title} description={t.description} path={path} lang={lang}>
-  <header class="top">
-    <div class="wrap">
-      <a href={path} aria-label="BOAZ PROPERTY"><img src="/brand/boaz-mark-360.webp" srcset="/brand/boaz-mark-360.webp 360w, /brand/boaz-mark-720.webp 720w" sizes="150px" width="150" height="79" alt="BOAZ PROPERTY" /></a>
-      <nav class="langs" aria-label="Language">
-        {LANGS.map((l) => <a href={`/${l.code}/`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}>{l.name}</a>)}
-      </nav>
-    </div>
-  </header>
-  <nav class="menu" aria-label="Menu">
-    <ul>
-      {t.nav.map((n) => <li>{n}</li>)}
-      <li class="cta">{t.book}</li>
-    </ul>
-  </nav>
+<Base title={t.title} description={t.description} path={path} lang={lang} slug="">
+  <SiteHeader lang={lang} />
   <main>
     <section class="hero">
       <div class="wrap">
@@ -41,8 +30,5 @@ const path = `/${lang.code}/`;
     </section>
     <p class="soon">{t.soon}</p>
   </main>
-  <footer>
-    <div class="tag">{t.tagline}</div>
-    <div>© 2026 BOAZ PROPERTY. {t.rights}.</div>
-  </footer>
+  <SiteFooter lang={lang} />
 </Base>

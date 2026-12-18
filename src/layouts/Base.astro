@@ -6,10 +6,12 @@ interface Props {
   description: string;
   path: string; // e.g. "/th/" (always with trailing slash)
   lang?: Lang; // undefined for the root language chooser and the 404 page
+  slug?: string; // page slug within a language; '' = home
   forceNoindex?: boolean;
   showHreflang?: boolean;
 }
-const { title, description, path, lang, forceNoindex = false, showHreflang = true } = Astro.props;
+const { title, description, path, lang, slug = '', forceNoindex = false, showHreflang = true } = Astro.props;
+const suffix = slug ? `${slug}/` : '';
 
 const indexable = LAUNCHED && !forceNoindex && (lang ? lang.indexed : true);
 const robots = indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow';
@@ -27,8 +29,8 @@ const ogImage = SITE + '/brand/og-image.png';
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((l) => <link rel="alternate" hreflang={l.htmlLang} href={`${SITE}/${l.code}/`} />)}
-    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />}
+    {alternates.map((l) => <link rel="alternate" hreflang={l.htmlLang} href={`${SITE}/${l.code}/${suffix}`} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={slug ? `${SITE}/th/${suffix}` : `${SITE}/`} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BOAZ PROPERTY" />
     <meta property="og:title" content={title} />
@@ -59,6 +61,9 @@ const ogImage = SITE + '/brand/og-image.png';
       nav.menu { background:var(--green2); color:var(--cream); }
       nav.menu ul { list-style:none; margin:0 auto; padding:0 20px; max-width:1080px; display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; min-height:46px; }
       nav.menu li { opacity:.9; font-size:.95rem; }
+      nav.menu a { text-decoration:none; display:inline-block; padding:10px 0; }
+      nav.menu a[aria-current="page"] { color:var(--gold2); font-weight:700; border-bottom:2px solid var(--gold); }
+      nav.menu li.cta a { padding:0; border:0; color:inherit; }
       nav.menu li.cta { margin-left:auto; background:var(--gold); color:var(--green); padding:6px 16px; border-radius:999px; font-weight:700; opacity:1; }
       .hero { background: linear-gradient(180deg, var(--green) 0%, var(--green2) 100%); color:var(--cream); text-align:center; padding:64px 0 72px; }
       .hero h1 { margin:0 0 12px; font-size: clamp(1.7rem, 4.5vw, 2.8rem); color:var(--gold2); line-height:1.25; }
@@ -68,6 +73,18 @@ const ogImage = SITE + '/brand/og-image.png';
       section.values h2 { margin:0 0 24px; color:var(--green); }
       ul.vals { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
       ul.vals li { background:#fff; border-top:4px solid var(--gold); border-radius:6px; padding:22px 12px; font-weight:600; color:var(--green); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+      .hero.sub { padding:44px 0 48px; }
+      .hero.sub h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+      .content { padding-top:36px; padding-bottom:48px; }
+      .block { margin:0 0 32px; }
+      .block h2 { margin:0 0 14px; color:var(--green); font-size:1.35rem; }
+      ul.list, ol.steps { margin:0; padding:0 0 0 1.3em; }
+      ul.list li, ol.steps li { margin:0 0 10px; }
+      ol.steps li::marker { color:var(--gold); font-weight:700; }
+      .block ul.vals { text-align:center; }
+      p.note { background:#fff; border-left:4px solid var(--gold); border-radius:4px; padding:14px 18px; margin:8px 0 28px; color:#44554d; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+      p.more { text-align:center; margin:0; }
+      a.btn { display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
       p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
       footer { background:var(--green); color:var(--cream); text-align:center; padding:22px 20px; font-size:.85rem; }
       footer .tag { color:var(--gold2); font-style:italic; }

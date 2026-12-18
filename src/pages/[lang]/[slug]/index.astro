@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { LANGS, type Lang } from '../../../i18n/langs';
+import { UI_TEXT } from '../../../i18n/ui';
+import { PAGES, SLUGS, type Slug } from '../../../i18n/pages';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((l) => SLUGS.map((s) => ({ params: { lang: l.code, slug: s }, props: { lang: l, slug: s } })));
+}
+const { lang, slug } = Astro.props as { lang: Lang; slug: Slug };
+const t = UI_TEXT[lang.code];
+const p = PAGES[lang.code][slug];
+const path = `/${lang.code}/${slug}/`;
+const isValues = slug === 'about';
+---
+<Base title={p.title} description={p.description} path={path} lang={lang} slug={slug}>
+  <SiteHeader lang={lang} slug={slug} />
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>{p.h1}</h1>
+        <p class="lead">{p.lead}</p>
+      </div>
+    </section>
+    <div class="wrap content">
+      {p.sections.map((s) => (
+        <section class="block">
+          <h2>{s.h2}</h2>
+          {s.ordered
+            ? <ol class="steps">{s.items.map((i) => <li>{i}</li>)}</ol>
+            : isValues && s.items.length === 4 && s.items.every((i) => i.length < 30)
+              ? <ul class="vals">{s.items.map((i) => <li>{i}</li>)}</ul>
+              : <ul class="list">{s.items.map((i) => <li>{i}</li>)}</ul>}
+        </section>
+      ))}
+      {p.note && <p class="note">{p.note}</p>}
+      {slug !== 'contact' && <p class="more"><a class="btn" href={`/${lang.code}/contact/`}>{t.nav[6]}</a></p>}
+    </div>
+  </main>
+  <SiteFooter lang={lang} />
+</Base>
