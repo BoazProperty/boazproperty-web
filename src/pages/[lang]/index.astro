@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
+import HomePage from '../../components/HomePage.astro';
 import { LANGS, type Lang } from '../../i18n/langs';
 import { UI_TEXT } from '../../i18n/ui';
 
@@ -10,25 +9,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = UI_TEXT[lang.code];
-const path = `/${lang.code}/`;
 ---
-<Base title={t.title} description={t.description} path={path} lang={lang} slug="">
-  <SiteHeader lang={lang} />
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1>{t.heroTitle}</h1>
-        <p class="tag">{t.tagline}</p>
-        <p class="lead">{t.heroText}</p>
-      </div>
-    </section>
-    <section class="values">
-      <div class="wrap">
-        <h2>{t.valuesTitle}</h2>
-        <ul class="vals">{t.values.map((v) => <li>{v}</li>)}</ul>
-      </div>
-    </section>
-    <p class="soon">{t.soon}</p>
-  </main>
-  <SiteFooter lang={lang} />
+<Base title={t.title} description={t.description} path={`/${lang.code}/`} lang={lang} slug="">
+  <HomePage lang={lang} />
 </Base>

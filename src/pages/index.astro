@@ -1,15 +1,13 @@
 ---
+// "/" is the Thai home page (same content as /th/); its canonical URL points to /th/ so search engines see one page.
 import Base from '../layouts/Base.astro';
-import { LANGS } from '../i18n/langs';
+import HomePage from '../components/HomePage.astro';
+import { langByCode } from '../i18n/langs';
+import { UI_TEXT } from '../i18n/ui';
+
+const lang = langByCode('th')!;
+const t = UI_TEXT.th;
 ---
-<Base title="BOAZ PROPERTY | Thailand Real Estate · อสังหาริมทรัพย์ไทย" description="BOAZ PROPERTY — Thailand real estate built on trust. Choose your language: ไทย, English, Русский, 中文, Deutsch, Norsk, Français, Italiano." path="/">
-  <main class="chooser">
-    <img src="/brand/boaz-mark-720.webp" width="300" height="158" alt="BOAZ PROPERTY" style="max-width:100%;height:auto;background:#012E21;border-radius:12px;padding:12px" />
-    <h1>BOAZ PROPERTY</h1>
-    <p>Built on Trust, Rooted in Faith.</p>
-    <p>เลือกภาษา / Choose your language</p>
-    <ul>
-      {LANGS.map((l) => <li><a href={`/${l.code}/`} lang={l.htmlLang} hreflang={l.htmlLang}>{l.name}</a></li>)}
-    </ul>
-  </main>
+<Base title={t.title} description={t.description} path="/th/" lang={lang} slug="">
+  <HomePage lang={lang} />
 </Base>

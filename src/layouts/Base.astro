@@ -30,7 +30,7 @@ const ogImage = SITE + '/brand/og-image.png';
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     {alternates.map((l) => <link rel="alternate" hreflang={l.htmlLang} href={`${SITE}/${l.code}/${suffix}`} />)}
-    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={slug ? `${SITE}/th/${suffix}` : `${SITE}/`} />}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={`${SITE}/th/${suffix}`} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BOAZ PROPERTY" />
     <meta property="og:title" content={title} />
@@ -94,7 +94,11 @@ const ogImage = SITE + '/brand/og-image.png';
       p.more { text-align:center; margin:0; }
       a.btn { display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
       p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
-      footer { background:var(--green); color:var(--cream); text-align:center; padding:22px 20px; font-size:.85rem; }
+      footer { background:var(--green); color:var(--cream); text-align:center; padding:36px 20px 28px; font-size:.85rem; }
+      footer img { display:block; margin:0 auto 10px; height:auto; }
+      footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 20px; margin:16px 0 14px; font-size:.95rem; }
+      footer nav a { text-decoration:none; opacity:.85; } footer nav a:hover { opacity:1; color:var(--gold2); }
+      footer .copy { opacity:.7; }
       .ver { display:none; position:fixed; left:10px; bottom:10px; z-index:50; background:rgba(1,46,33,.88); color:#FFD54A; font-size:1rem; font-weight:700; line-height:1; padding:8px 14px; border-radius:999px; letter-spacing:.06em; pointer-events:none; }
       .ver.on { display:block; }
       footer .tag { color:var(--gold2); font-style:italic; }
