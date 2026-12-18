@@ -18,31 +18,44 @@ const base = `/${lang.code}/`;
     <svg class="art" viewBox="0 0 640 430" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD54A" stop-opacity=".95"/><stop offset=".45" stop-color="#F2B705" stop-opacity=".35"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
-        <linearGradient id="pool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fb7a3"/><stop offset="1" stop-color="#7fe6d3"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEFBE"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fb7a3"/><stop offset="1" stop-color="#8aeedd"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4a37"/><stop offset="1" stop-color="#06382a"/></linearGradient>
       </defs>
-      <circle cx="470" cy="110" r="120" fill="url(#sun)" class="sun"/>
-      <path d="M0 330 C90 308 160 352 260 330 S440 306 640 336 V430 H0Z" fill="#0c5a43" opacity=".55"/>
-      <path d="M0 360 C110 338 190 380 300 358 S480 338 640 362 V430 H0Z" fill="#073f30" opacity=".85"/>
-      <path d="M0 392 C120 374 220 408 330 392 S520 376 640 396 V430 H0Z" fill="#012E21"/>
+      <circle cx="505" cy="105" r="125" fill="url(#sun)" class="sun"/>
+      <path d="M505 66 L511 99 L544 105 L511 111 L505 144 L499 111 L466 105 L499 99Z" fill="#FFF3C4" opacity=".85"/>
+      <path d="M0 340 C100 318 170 358 270 338 S450 316 640 346 V430 H0Z" fill="#0c5a43" opacity=".5"/>
+      <path d="M0 368 C120 346 200 388 310 366 S490 346 640 370 V430 H0Z" fill="#073f30" opacity=".9"/>
+      <path d="M0 398 C130 380 230 412 340 396 S530 380 640 400 V430 H0Z" fill="#012E21"/>
       <g class="villa">
-        <rect x="96" y="294" width="392" height="10" rx="2" fill="#F2B705"/>
-        <rect x="116" y="236" width="300" height="58" fill="#06382a" stroke="#F2B705" stroke-opacity=".5"/>
-        <rect x="108" y="228" width="316" height="9" rx="2" fill="#F2B705"/>
-        <rect x="214" y="172" width="236" height="56" fill="#06382a" stroke="#F2B705" stroke-opacity=".5"/>
-        <rect x="204" y="163" width="256" height="9" rx="2" fill="#F2B705"/>
-        <g fill="url(#glass)" class="win">
-          <rect x="132" y="248" width="44" height="40" rx="2"/><rect x="184" y="248" width="44" height="40" rx="2"/>
-          <rect x="236" y="248" width="44" height="40" rx="2"/><rect x="288" y="248" width="44" height="40" rx="2"/>
-          <rect x="340" y="248" width="60" height="40" rx="2"/>
-          <rect x="230" y="184" width="64" height="36" rx="2"/><rect x="302" y="184" width="64" height="36" rx="2"/><rect x="374" y="184" width="62" height="36" rx="2"/>
+        <!-- ground floor -->
+        <rect x="120" y="272" width="330" height="76" fill="url(#wall)" stroke="#F2B705" stroke-opacity=".55"/>
+        <g class="win" fill="url(#glass)">
+          <rect x="136" y="288" width="58" height="52" rx="2"/><rect x="200" y="288" width="58" height="52" rx="2"/>
+          <rect x="264" y="288" width="58" height="52" rx="2"/><rect x="328" y="288" width="58" height="52" rx="2"/>
         </g>
-        <rect x="436" y="274" width="170" height="14" rx="3" fill="url(#pool)"/>
-        <path d="M436 281 h170" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="6 8"/>
-        <g stroke="#F2B705" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9">
-          <path d="M70 296 C74 250 80 220 92 190"/>
-          <path d="M92 190 C70 176 54 182 40 198"/><path d="M92 190 C84 168 66 160 48 162"/>
-          <path d="M92 190 C108 172 126 170 144 180"/><path d="M92 190 C104 206 124 210 138 204"/>
+        <rect x="394" y="294" width="40" height="54" rx="2" fill="#03251b" stroke="#F2B705" stroke-opacity=".6"/>
+        <rect x="104" y="264" width="362" height="9" rx="2" fill="#F2B705"/>
+        <path d="M120 264 V248 M144 264 V248 M168 264 V248 M192 264 V248 M216 264 V248 M120 248 H216" stroke="#F2B705" stroke-opacity=".7" stroke-width="2"/>
+        <!-- upper floor (cantilever) -->
+        <rect x="196" y="190" width="292" height="74" fill="url(#wall)" stroke="#F2B705" stroke-opacity=".55"/>
+        <g class="win" fill="url(#glass)">
+          <rect x="212" y="204" width="62" height="48" rx="2"/><rect x="280" y="204" width="62" height="48" rx="2"/>
+          <rect x="348" y="204" width="62" height="48" rx="2"/><rect x="416" y="204" width="56" height="48" rx="2"/>
+        </g>
+        <rect x="180" y="181" width="324" height="10" rx="2" fill="#F2B705"/>
+        <!-- base + pool -->
+        <rect x="90" y="347" width="400" height="8" rx="2" fill="#F2B705"/>
+        <rect x="436" y="334" width="190" height="16" rx="3" fill="url(#pool)"/>
+        <path d="M446 342h170" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="7 9"/>
+        <!-- palms -->
+        <g stroke="#F2B705" stroke-width="3" fill="none" stroke-linecap="round" opacity=".92">
+          <path d="M62 348 C66 300 72 262 86 226"/>
+          <path d="M86 226 C64 210 46 216 30 234"/><path d="M86 226 C76 202 56 194 36 196"/>
+          <path d="M86 226 C104 206 124 204 142 216"/><path d="M86 226 C98 244 118 250 134 244"/>
+          <path d="M588 346 C592 316 598 292 606 270"/>
+          <path d="M606 270 C592 260 580 262 568 274"/><path d="M606 270 C600 252 588 246 574 248"/>
+          <path d="M606 270 C618 256 632 254 640 262"/>
         </g>
       </g>
     </svg>
@@ -188,18 +201,18 @@ const base = `/${lang.code}/`;
 <style>
   main.home { background: var(--cream); }
   [hidden] { display:none !important; }
-  .hero { position: relative; overflow: hidden; color: var(--cream); padding: 64px 0 96px; text-align:left;
+  .hero { position: relative; overflow: hidden; color: var(--cream); padding: 28px 0 72px; text-align:left;
     background: radial-gradient(900px 480px at 85% 8%, rgba(242,183,5,.22), transparent 60%), linear-gradient(160deg, #012E21 0%, #03402f 55%, #0b5a43 100%); }
   .glow { position:absolute; inset:auto -10% -30% 30%; height:60%; background: radial-gradient(closest-side, rgba(255,213,74,.14), transparent); pointer-events:none; }
-  .art { position:absolute; right:0; bottom:0; width:min(700px, 56vw); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%); mask-image:linear-gradient(90deg,transparent 0,#000 24%); height:auto; opacity:.95; pointer-events:none; }
+  .art { position:absolute; right:max(0px, calc(50vw - 640px)); bottom:0; width:min(640px, 48vw); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%); height:auto; opacity:.95; pointer-events:none; }
   .hero-in { position:relative; z-index:2; }
-  .eyebrow { display:inline-block; margin:0 0 14px; padding:5px 14px; border:1px solid rgba(255,213,74,.55); border-radius:999px; color:#FFD54A; font-size:.85rem; letter-spacing:.06em; background:rgba(1,46,33,.45); }
-  .hero h1 { margin:0 0 12px; max-width:13ch; font-size:clamp(2.2rem, 6.4vw, 4.4rem); line-height:1.12; font-weight:800; letter-spacing:-.01em;
+  .eyebrow { display:inline-block; margin:0 0 10px; padding:5px 14px; border:1px solid rgba(255,213,74,.55); border-radius:999px; color:#FFD54A; font-size:.85rem; letter-spacing:.06em; background:rgba(1,46,33,.45); }
+  .hero h1 { margin:0 0 10px; max-width:20ch; font-size:clamp(2rem, 4.2vw, 3rem); line-height:1.12; font-weight:800; letter-spacing:-.01em;
     background:linear-gradient(180deg,#fff2bd 0%,#FFD54A 55%,#F2B705 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; }
   .tagline { margin:0 0 12px; font-style:italic; color:#FFE9A8; opacity:.95; }
-  .hero p.lead { margin:0 0 30px; max-width:560px; font-size:1.08rem; opacity:.92; }
+  .hero p.lead { margin:0 0 18px; max-width:560px; font-size:1.05rem; opacity:.92; }
 
-  .search { max-width:640px; background:rgba(255,255,255,.97); color:var(--ink); border-radius:20px; padding:12px; box-shadow:0 24px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(255,213,74,.35); }
+  .search { max-width:600px; background:rgba(255,255,255,.97); color:var(--ink); border-radius:20px; padding:12px; box-shadow:0 24px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(255,213,74,.35); }
   .tabs { display:flex; gap:6px; padding:4px; background:#efe9d8; border-radius:14px; width:fit-content; margin:0 0 12px; }
   .tabs button { border:0; background:transparent; font:inherit; font-weight:700; color:#4d5d55; padding:9px 22px; border-radius:11px; cursor:pointer; }
   .tabs button[aria-selected="true"] { background:var(--green); color:var(--gold2); box-shadow:0 2px 8px rgba(1,46,33,.35); }
@@ -257,6 +270,7 @@ const base = `/${lang.code}/`;
 
   @media (max-width: 820px) {
     .hero { padding:40px 0 70px; }
+    .hero h1 { max-width:none; font-size:clamp(2rem, 8vw, 2.8rem); }
     .art { width:118vw; right:-28vw; opacity:.45; -webkit-mask-image:none; mask-image:none; }
     .fields { grid-template-columns:1fr; }
     .go { width:100%; }
