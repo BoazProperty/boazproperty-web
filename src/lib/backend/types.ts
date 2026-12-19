@@ -62,7 +62,7 @@ export type Lead = {
   assignedTo: string | null; createdAt: number; firstReadAt: number | null; firstContactAt: number | null; isTest: boolean;
   steps: Record<string, LeadStep>;
 };
-export type LeadPatch = { status?: LeadStatus; result?: LeadResult | null; assignedTo?: string | null; firstReadAt?: number; firstContactAt?: number; steps?: Record<string, LeadStep> };
+export type LeadPatch = { type?: LeadType; status?: LeadStatus; result?: LeadResult | null; assignedTo?: string | null; firstReadAt?: number; firstContactAt?: number; steps?: Record<string, LeadStep> };
 export type LeadEvent = { action: string; from?: string; to?: string; note?: string };
 export interface LeadApi {
   /** Saves a request. Resolves only after the server confirmed it; rejects (BackendAuthError) otherwise. */

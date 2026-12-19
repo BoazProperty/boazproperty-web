@@ -96,6 +96,12 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option value="won">สำเร็จ</option><option value="lost">ไม่สำเร็จ</option><option value="not_interested">ไม่สนใจ</option><option value="spam">สแปม</option></select></label>
             <label id="mx-ln"><span id="mx-lnt">บันทึกภายใน (ลูกค้าไม่เห็น)</span><textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
             <p class="mx-err" id="mx-e" role="alert"></p>
+            <details class="mx-mv" id="mx-mv" hidden>
+              <summary>🔀 ย้ายประเภทงาน (ถ้าลูกค้าเลือกหัวข้อผิด)</summary>
+              <label>ย้ายไปเป็น <select id="mx-mvt"></select></label>
+              <p class="hint">ข้อมูลลูกค้าไม่เปลี่ยน ระบบจะเก็บเฉพาะ "ขั้น 1 อ่านแล้ว" ส่วนขั้นอื่นเริ่มใหม่ตามประเภทปลายทาง ข้อความบันทึกเดิมจะถูกจดไว้ในประวัติของระบบ</p>
+              <button type="button" class="b1" id="mx-mvok">ยืนยันย้ายประเภทงาน</button>
+            </details>
             <div class="mx-btns"><button type="button" class="b1" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="b2" id="mx-dr">บันทึกเป็นแบบร่าง</button><button type="button" class="b5" id="mx-edit" hidden>✏️ แก้ไขข้อความของขั้นนี้</button><button type="button" class="b1" id="mx-se" hidden>บันทึกการแก้ไข</button><button type="button" class="b3" id="mx-undo" hidden>ย้อนกลับเป็นแบบร่าง</button><button type="button" class="b3" id="mx-del" hidden>ลบ (ข้อมูลทดสอบ)</button><button type="button" class="b4" id="mx-x">ปิด</button></div>
           </form>
         </dialog>
@@ -273,6 +279,10 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .mx-hist .hr.o q { border-left-color:#1d7a3e; } .dash .mx-hist .hr.d q { border-left-color:#d9a21b; }
   .dash .mx-hist .hr q.none { font-weight:500; font-size:.88rem; color:#7a8088; }
   .dash .mx-err { color:#a4341f; font-size:.88rem; margin:0 0 6px; min-height:1em; }
+  .dash .mx-mv { margin:8px 0; border:1px solid var(--line); border-radius:12px; padding:8px 12px; background:#fff; }
+  .dash .mx-mv summary { cursor:pointer; font-weight:700; color:var(--green); min-height:32px; }
+  .dash .mx-mv select { font:inherit; margin-left:6px; min-height:40px; }
+  .dash .mx-mv .b1 { font:inherit; font-weight:700; min-height:44px; border-radius:999px; border:0; background:#1d7a3e; color:#fff; padding:0 18px; cursor:pointer; }
   .dash .mx-btns { display:grid; gap:8px; }
   .dash .mx-btns button { font:inherit; font-weight:700; min-height:46px; border-radius:999px; border:0; cursor:pointer; }
   .dash .mx-btns .b1 { background:#1d7a3e; color:#fff; } .dash .mx-btns .b2 { background:#fff7dc; color:#7a5a00; border:2px solid #d9a21b; }
@@ -496,6 +506,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     });
   }
 
+  const MV_NAMES: Record<string, string> = { buy: 'หาซื้อบ้าน', rent: 'หาเช่าบ้าน', sell: 'ฝากขายบ้าน', lease: 'ฝากให้เช่า', other: 'เรื่องอื่น ๆ / สอบถามทั่วไป' };
   const D = (id: string) => document.getElementById(id) as any;
   function mxOpen(l: Lead, i: number, k: string) {
     const s = MXS[k].steps[i]; const st = stOf(l, i); const dc = doneN(l, k); const isDone = st === 'o'; const last = isDone && i === dc - 1;
@@ -526,6 +537,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     D('mx-lr').hidden = !final || isDone; const rsel = D('mx-r'); rsel.replaceChildren(); [['', 'เลือก…'], ...(k === 'agent' ? [['approved', 'อนุมัติ'], ['rejected', 'ไม่อนุมัติ'], ['spam', 'สแปม']] : [['won', 'สำเร็จ'], ['lost', 'ไม่สำเร็จ'], ['not_interested', 'ไม่สนใจ'], ['spam', 'สแปม']])].forEach(([val, txt]) => { const o = el('option', undefined, txt) as HTMLOptionElement; o.value = val; rsel.append(o); }); rsel.value = '';
     D('mx-n').value = st === 'd' ? (l.steps[String(i + 1)]?.note ?? '') : '';
     D('mx-del').hidden = !l.isTest;
+    { const mv = D('mx-mv'); mv.open = false; mv.hidden = !MV_NAMES[l.type]; const sel = D('mx-mvt'); sel.replaceChildren();
+      Object.keys(MV_NAMES).filter((q) => q !== l.type).forEach((q) => { const o = el('option', undefined, MV_NAMES[q]) as HTMLOptionElement; o.value = q; sel.append(o); }); }
     if (isDone) {
       const x = l.steps[String(i + 1)]; info.hidden = false;
       info.append(el('b', undefined, 'ขั้นนี้เสร็จเมื่อ ' + fmt(x.at)));
@@ -590,6 +603,17 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       D('mx-lnt').textContent = 'ย้อนกลับเป็นแบบร่าง: เขียนเหตุผลที่นี่ (บังคับ) ข้อความเดิมของขั้นนี้จะยังอยู่'; D('mx-ln').hidden = false; D('mx-edit').hidden = true; D('mx-undo').textContent = 'ยืนยันย้อนกลับเป็นแบบร่าง'; D('mx-n').focus(); return;
     }
     mxSave('undo');
+  });
+  D('mx-mvok').addEventListener('click', async () => {
+    if (!mxCur) return; const { l } = mxCur; const to = D('mx-mvt').value as string; if (!to || to === l.type || !MV_NAMES[to]) return;
+    if (!confirm('ย้ายงานนี้จาก "' + MV_NAMES[l.type] + '" ไปเป็น "' + MV_NAMES[to] + '" ?')) return;
+    const keep = l.steps?.['1']?.s === 'o' ? { '1': l.steps['1'] } : {};
+    const dropped = Object.entries(l.steps || {}).filter(([n]) => !(n in keep)).map(([n, x]) => 'ขั้น ' + n + ' (' + (x.s === 'o' ? 'เสร็จ' : 'แบบร่าง') + ')' + (x.note ? ': ' + x.note : '')).join(' | ');
+    const patch: any = { type: to, steps: keep, status: Object.keys(keep).length ? 'pending' : 'new', result: null };
+    D('mx-mvok').disabled = true;
+    try { await change(l, patch, { action: 'move_type', from: l.type, to, note: dropped ? ('ขั้นตอนเดิมที่ไม่ได้ยกมา: ' + dropped).slice(0, 1900) : undefined }); D('mx-d').close(); render(); }
+    catch { D('mx-e').textContent = 'ย้ายไม่สำเร็จ ลองอีกครั้ง'; }
+    finally { D('mx-mvok').disabled = false; }
   });
   D('mx-x').addEventListener('click', () => D('mx-d').close());
   D('mx-del').addEventListener('click', async () => {
