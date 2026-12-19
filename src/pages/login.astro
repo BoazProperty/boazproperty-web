@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { langByCode } from '../i18n/langs';
+const lang = langByCode('th')!;
+---
+<Base title="เข้าสู่ระบบ | BOAZ PROPERTY" description="เข้าสู่ระบบสำหรับเอเจนต์และทีมงาน BOAZ PROPERTY · Sign in for agents and staff (not open yet)." path="/login/" forceNoindex={true} showHreflang={false}>
+  <SiteHeader lang={lang} />
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>เข้าสู่ระบบ · Sign in</h1>
+        <p class="lead">สำหรับเอเจนต์และทีมงาน BOAZ PROPERTY · For BOAZ PROPERTY agents and staff</p>
+      </div>
+    </section>
+    <div class="wrap content">
+      <form class="loginbox" onsubmit="return false" aria-describedby="login-note">
+        <label>อีเมล · Email<input type="email" disabled autocomplete="username" /></label>
+        <label>รหัสผ่าน · Password<input type="password" disabled autocomplete="current-password" /></label>
+        <button type="button" class="btn" disabled>เข้าสู่ระบบ · Sign in</button>
+      </form>
+      <p class="note" id="login-note">ระบบเข้าสู่ระบบยังไม่เปิดใช้งาน กำลังพัฒนาร่วมกับระบบหลังบ้าน ขณะนี้ยังไม่สามารถสมัครหรือเข้าสู่ระบบได้ · The sign-in system is not open yet. It is being built together with the back office.</p>
+      <p class="more"><a class="btn" href="/th/">กลับหน้าแรก · Back to home</a></p>
+    </div>
+  </main>
+  <SiteFooter lang={lang} />
+</Base>
+<style>
+  .loginbox { max-width:420px; margin:0 0 20px; display:grid; gap:14px; }
+  .loginbox label { display:grid; gap:6px; font-weight:600; color:var(--green); }
+  .loginbox input { font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#f4f1e8; min-height:46px; }
+  .loginbox .btn[disabled] { opacity:.5; cursor:not-allowed; }
+</style>

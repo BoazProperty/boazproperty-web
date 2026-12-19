@@ -25,6 +25,9 @@ const suffix = slug ? `${slug}/` : '';
         <ul>
           {order.map((s, i) => <li><a href={`${home}${s ? `${s}/` : ''}`} aria-current={s === slug ? 'page' : undefined}>{t.nav[i]}</a></li>)}
           <li class="cta"><a href={`${home}contact/`}>{t.book}</a></li>
+          <li class="acct acct-out"><a href="/login/">{t.acct[0]}</a></li>
+          <li class="acct acct-in"><a href="/admin/">{t.acct[1]}</a></li>
+          <li class="acct acct-in"><button type="button" class="logout">{t.acct[2]}</button></li>
         </ul>
       </details>
     </div>
@@ -34,5 +37,8 @@ const suffix = slug ? `${slug}/` : '';
   <ul>
     {order.map((s, i) => <li><a href={`${home}${s ? `${s}/` : ''}`} aria-current={s === slug ? 'page' : undefined}>{t.nav[i]}</a></li>)}
     <li class="cta"><a href={`${home}contact/`}>{t.book}</a></li>
+    <li class="acct acct-out"><a href="/login/">{t.acct[0]}</a></li>
+    <li class="acct acct-in"><a href="/admin/">{t.acct[1]}</a></li>
+    <li class="acct acct-in"><button type="button" class="logout">{t.acct[2]}</button></li>
   </ul>
 </nav>

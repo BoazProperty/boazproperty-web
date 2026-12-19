@@ -95,6 +95,18 @@ const ogImage = SITE + '/brand/og-image.png';
       details.navmenu[open] .bars b:nth-child(3) { top:6.75px; transform:rotate(-45deg); }
       details.navmenu ul { list-style:none; margin:6px 0 0; padding:8px; position:absolute; right:0; top:100%; z-index:60; width:min(280px, 86vw); background:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
       details.navmenu li a { display:block; padding:13px 14px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:1.05rem; }
+      .acct-in { display:none; }
+      html.adm .acct-in { display:list-item; }
+      html.adm .acct-out { display:none; }
+      html.adm.pv .acct-in { display:none; }
+      html.adm.pv .acct-out { display:list-item; }
+      .logout { font:inherit; background:none; border:0; padding:0; color:inherit; cursor:pointer; text-align:left; width:100%; }
+      details.navmenu li.acct { border-top:1px solid #e7e1d1; margin-top:6px; padding-top:6px; }
+      details.navmenu li.acct ~ li.acct { border-top:0; margin-top:0; padding-top:0; }
+      details.navmenu .logout { display:block; padding:13px 14px; border-radius:9px; color:var(--ink); font-size:1.05rem; }
+      details.navmenu .logout:hover { background:#f1ece0; }
+      nav.menu li.acct { margin-left:auto; } nav.menu li.acct ~ li.acct { margin-left:0; }
+      nav.menu .logout { color:inherit; opacity:.9; }
       details.navmenu li a:hover { background:#f1ece0; }
       details.navmenu li a[aria-current="page"] { background:var(--cream); font-weight:700; color:var(--green); }
       details.navmenu li.cta { margin-top:6px; }
@@ -203,6 +215,13 @@ const ogImage = SITE + '/brand/og-image.png';
       </button>
     )}
     <script is:inline>
+      document.addEventListener('click', function (e) {
+        var lo = e.target && e.target.closest && e.target.closest('.logout');
+        if (!lo) return;
+        try { localStorage.removeItem('boaz_admin'); localStorage.removeItem('boaz_view'); } catch (x) {}
+        var seg = location.pathname.split('/')[1];
+        location.href = /^(th|en|ru|zh|de|no|fr|it)$/.test(seg) ? '/' + seg + '/' : '/';
+      });
       document.addEventListener('click', function (e) {
         document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
           if (d.open && !d.contains(e.target)) d.open = false;

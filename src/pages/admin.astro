@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { langByCode } from '../i18n/langs';
+const lang = langByCode('th')!;
+const kinds = [
+  { k: 'buy', t: 'ต้องการซื้อ' },
+  { k: 'rent', t: 'ต้องการเช่า' },
+  { k: 'sell', t: 'ฝากขาย' },
+  { k: 'lease', t: 'ฝากเช่า' },
+  { k: 'other', t: 'ติดต่อทั่วไป' },
+];
+const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
+---
+<Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอซื้อ เช่า ฝากขาย ฝากเช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
+  <SiteHeader lang={lang} />
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>แดชบอร์ดทีมงาน</h1>
+        <p class="lead">รวมทุกคำขอที่ลูกค้ากรอกหรือติดต่อเข้ามา ไว้ในหน้าเดียว</p>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="gate">
+        <p class="note">หน้านี้สำหรับทีมงาน ต้องเข้าสู่ระบบแอดมินก่อนจึงจะเห็นแดชบอร์ด</p>
+        <p class="more"><a class="btn" href="/login/">เข้าสู่ระบบ</a></p>
+      </div>
+      <div class="dash">
+        <p class="note warn">⚠ ตัวอย่างโครงหน้า ยังไม่เชื่อมกับระบบรับข้อมูลจริง จึงยังไม่มีรายการและตัวเลขใด ๆ แสดง · โหมดแอดมินปัจจุบันเป็นเพียงสวิตช์แสดงผลบนเครื่องนี้ ไม่ใช่ระบบความปลอดภัย ห้ามนำข้อมูลลูกค้าจริงมาไว้จนกว่าจะมีระบบล็อกอินจริง</p>
+        <div class="cards" role="tablist" aria-label="ประเภทคำขอ">
+          {kinds.map((x, i) => (
+            <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
+              <span class="n">—</span><span class="l">{x.t}</span>
+            </button>
+          ))}
+        </div>
+        {kinds.map((x, i) => (
+          <section class="panel" data-panel={x.k} hidden={i !== 0}>
+            <h2>{x.t}</h2>
+            <div class="tw">
+              <table>
+                <thead><tr>{cols.map((c) => <th>{c}</th>)}</tr></thead>
+                <tbody><tr><td colspan={cols.length} class="empty">ยังไม่มีรายการ · ระบบรับข้อมูลจากฟอร์มยังไม่เชื่อมต่อ</td></tr></tbody>
+              </table>
+            </div>
+            <p class="hint">สถานะที่วางแผนไว้: ใหม่ → กำลังติดต่อ → นัดหมาย → ปิดแล้ว / ไม่สนใจ</p>
+          </section>
+        ))}
+        <section class="block">
+          <h2>งานหลังบ้านที่วางแผนไว้</h2>
+          <ul class="list">
+            <li>ตรวจและอนุมัติประกาศก่อนเผยแพร่ (ขาย / เช่า)</li>
+            <li>จัดการเอเจนต์: รับสมัคร ตรวจเอกสาร ออกรหัสเอเจนต์</li>
+            <li>จัดการลูกค้าและติดตามการประสานงาน</li>
+            <li>ตั้งค่าเว็บ ภาษา และข้อความตรวจสอบการแปล</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+<style is:global>
+  .dash { display:none; }
+  html.adm:not(.pv) .dash { display:block; }
+  html.adm:not(.pv) .gate { display:none; }
+  .dash .warn { margin-top:0; }
+  .dash .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:16px 0; }
+  .dash .card { text-align:left; font:inherit; cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:2px; color:var(--ink); }
+  .dash .card .n { font-size:1.6rem; font-weight:700; color:var(--green); }
+  .dash .card .l { font-size:.92rem; color:var(--muted); }
+  .dash .card[aria-selected="true"] { border-color:var(--gold); box-shadow:0 0 0 2px rgba(203,164,77,.35); }
+  .dash .panel { margin:0 0 28px; }
+  .dash .tw { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .dash table { border-collapse:collapse; width:100%; min-width:640px; font-size:.92rem; }
+  .dash th, .dash td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  .dash th { background:#f4f1e8; color:var(--green); white-space:nowrap; }
+  .dash td.empty { text-align:center; color:var(--muted); padding:28px 12px; }
+  .dash .hint { color:var(--muted); font-size:.88rem; margin:8px 2px 0; }
+</style>
+<script is:inline>
+  (function () {
+    var cards = document.querySelectorAll('.dash .card');
+    var panels = document.querySelectorAll('.dash .panel');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var k = c.getAttribute('data-k');
+        cards.forEach(function (x) { x.setAttribute('aria-selected', String(x === c)); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== k; });
+      });
+    });
+  })();
+</script>
