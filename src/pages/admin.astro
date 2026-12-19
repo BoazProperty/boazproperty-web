@@ -18,7 +18,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
 <Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
   <SiteHeader lang={lang} />
   <main>
-    <section class="hero sub">
+    <section class="hero sub cm">
       <div class="wrap">
         <h1>แดชบอร์ดทีมงาน</h1>
         <p class="lead">รวมทุกคำขอที่ลูกค้ากรอกหรือติดต่อเข้ามา ไว้ในหน้าเดียว</p>
@@ -30,7 +30,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         <p class="more"><a class="btn" href="/login/">เข้าสู่ระบบ</a></p>
       </div>
       <div class="dash">
-        <p class="note warn" id="dnote">ข้อมูลในหน้านี้เป็นข้อมูลส่วนบุคคลของลูกค้า (PDPA) ใช้เพื่อติดต่อกลับเรื่องคำขอเท่านั้น ห้ามคัดลอกออกนอกระบบ · รายการที่มีป้าย "ทดสอบ" เป็นข้อมูลทดลอง ลบได้ · <span id="dstat">กำลังโหลด…</span></p>
+        <div class="note warn pdpa" id="dnote"><span>🔒 ข้อมูลส่วนบุคคลของลูกค้า ห้ามคัดลอกออกนอกระบบ · <span id="dstat">กำลังโหลด…</span></span><details class="info"><summary aria-label="อ่านรายละเอียด">i</summary><div class="infob">รวมทุกคำขอที่ลูกค้ากรอกหรือติดต่อเข้ามา ไว้ในหน้าเดียว<br>ข้อมูลในหน้านี้เป็นข้อมูลส่วนบุคคลของลูกค้า (PDPA) ใช้เพื่อติดต่อกลับเรื่องคำขอเท่านั้น ห้ามคัดลอกออกนอกระบบ · รายการที่มีป้าย "ทดสอบ" เป็นข้อมูลทดลอง ลบได้</div></details></div>
         <div class="cards" role="tablist" aria-label="ประเภทคำขอ">
           {kinds.map((x, i) => (
             <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
@@ -56,16 +56,18 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         <details class="legend"><summary>ความหมายของตัวเลข</summary><p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง · ตัวแทนเอเจนต์ = ใบสมัครเป็นเอเจนต์ (รอตรวจ / กำลังตรวจ)</p></details>
         {kinds.map((x, i) => (
           <section class="panel" data-panel={x.k} hidden={i !== 0}>
-            <h2>{x.t}</h2>
+            <h2 class={MX.includes(x.k) ? 'sr' : ''}>{x.t}</h2>
             {MX.includes(x.k) ? (
               <div class="mxk" data-mxk={x.k}>
-                <p class="mx-key"><span><i></i>เทา = ยังว่าง</span><span><i class="y"></i>เหลือง = แบบร่าง</span><span><i class="gr"></i>เขียว ✓ = เรียบร้อย</span><span><i class="mx-dot"></i>จุดแดง = เข้ามาใหม่ ยังไม่ได้ทำ</span></p>
                 <div class="mx-tabs">
                   <button type="button" data-v="open" aria-selected="true">งานค้าง <b data-n="open">0</b></button>
                   <button type="button" data-v="closed" aria-selected="false">ปิดแล้ว <b data-n="closed">0</b></button>
+                  <details class="mx-help"><summary aria-label="คำอธิบายสีและวิธีใช้">i</summary><div class="mx-helpb">
+                    <p class="mx-key"><span><i></i>เทา = ยังว่าง</span><span><i class="y"></i>เหลือง = แบบร่าง</span><span><i class="gr"></i>เขียว ✓ = เรียบร้อย</span><span><i class="mx-dot"></i>จุดแดง = เข้ามาใหม่ ยังไม่ได้ทำ</span></p>
+                    <p>ใหม่สุดอยู่บนสุด · กดช่องถัดไป (พื้นฟ้าอ่อน) เพื่อทำขั้นนั้น · กดชื่อเพื่อดูรายละเอียดลูกค้า · กดช่องที่ทำแล้วเพื่อดู/แก้ข้อความ · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว"</p>
+                  </div></details>
                 </div>
                 <div class="mx-wrap"><table class="mx-t" data-mx={x.k}></table></div>
-                <p class="hint">ใหม่สุดอยู่บนสุด · กดช่องถัดไป (พื้นฟ้าอ่อน) เพื่อทำขั้นนั้น · กดชื่อเพื่อดูรายละเอียดลูกค้า · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว"</p>
               </div>
             ) : (<>
             <div class="tw">
@@ -89,18 +91,18 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option value="won">สำเร็จ</option><option value="lost">ไม่สำเร็จ</option><option value="not_interested">ไม่สนใจ</option><option value="spam">สแปม</option></select></label>
             <label id="mx-ln"><span id="mx-lnt">บันทึกภายใน (ลูกค้าไม่เห็น)</span><textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
             <p class="mx-err" id="mx-e" role="alert"></p>
-            <div class="mx-btns"><button type="button" class="b1" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="b2" id="mx-dr">บันทึกเป็นแบบร่าง</button><button type="button" class="b3" id="mx-undo" hidden>ย้อนกลับเป็นแบบร่าง</button><button type="button" class="b3" id="mx-del" hidden>ลบ (ข้อมูลทดสอบ)</button><button type="button" class="b4" id="mx-x">ปิด</button></div>
+            <div class="mx-btns"><button type="button" class="b1" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="b2" id="mx-dr">บันทึกเป็นแบบร่าง</button><button type="button" class="b5" id="mx-edit" hidden>✏️ แก้ไขข้อความของขั้นนี้</button><button type="button" class="b1" id="mx-se" hidden>บันทึกการแก้ไข</button><button type="button" class="b3" id="mx-undo" hidden>ย้อนกลับเป็นแบบร่าง</button><button type="button" class="b3" id="mx-del" hidden>ลบ (ข้อมูลทดสอบ)</button><button type="button" class="b4" id="mx-x">ปิด</button></div>
           </form>
         </dialog>
-        <section class="block">
-          <h2>งานหลังบ้านที่วางแผนไว้</h2>
+        <details class="block plan">
+          <summary>งานหลังบ้านที่วางแผนไว้</summary>
           <ul class="list">
             <li>ตรวจและอนุมัติประกาศก่อนเผยแพร่ (ขาย / เช่า) · <a href="/listing-demo/">ดูหน้าตัวอย่างขั้นตอน (ข้อมูลสมมติ)</a></li>
             <li>จัดการเอเจนต์: รับสมัคร ตรวจเอกสาร ออกรหัสเอเจนต์</li>
             <li>จัดการลูกค้าและติดตามการประสานงาน</li>
             <li>ตั้งค่าเว็บ ภาษา และข้อความตรวจสอบการแปล</li>
           </ul>
-        </section>
+        </details>
       </div>
     </div>
   </main>
@@ -192,6 +194,20 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .ctl .fld small { color:var(--muted); font-size:.78rem; line-height:1.35; }
   .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
   /* tick-matrix (buy / rent) */
+  .hero.sub.cm { padding:12px 0 14px; } .hero.sub.cm h1 { margin:0; font-size:1.45rem; } .hero.sub.cm .lead { display:none; }
+  .dash .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .dash .pdpa { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; margin:0 0 6px; font-size:.84rem; line-height:1.35; }
+  .dash .pdpa > span { flex:1 1 0; min-width:0; }
+  .dash details.info, .dash details.mx-help { position:relative; }
+  .dash details.info > summary, .dash details.mx-help > summary { list-style:none; cursor:pointer; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--green); color:var(--green); font:italic 700 .95rem/23px Georgia,serif; text-align:center; background:#fff; flex:none; }
+  .dash details.info > summary::-webkit-details-marker, .dash details.mx-help > summary::-webkit-details-marker { display:none; }
+  .dash details.info[open], .dash details.mx-help[open] { flex-basis:100%; }
+  .dash .infob, .dash .mx-helpb { margin:6px 0 2px; padding:8px 10px; background:#fff; border:1px solid var(--line); border-radius:10px; font-size:.84rem; color:var(--ink); }
+  .dash .mx-helpb p { margin:0 0 6px; } .dash .mx-helpb p:last-child { margin:0; }
+  .dash .mx-tabs details.mx-help { margin-left:auto; }
+  .dash details.plan { margin:14px 0 24px; } .dash details.plan > summary { cursor:pointer; color:var(--muted); font-size:.9rem; }
+  .dash .mx-hist .ed { font-size:.78rem; color:#7a5a00; margin-top:6px; } .dash .mx-hist .ed summary { cursor:pointer; } .dash .mx-hist .ed div { margin:3px 0 0 8px; padding-left:8px; border-left:3px solid #d9a21b; color:#4a4030; word-break:break-word; }
+  .dash .mx-btns .b5 { background:#e8eefc; color:#1b2a55; }
   .dash .mx-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.8rem; color:var(--muted); margin:0 0 8px; }
   .dash .mx-key span { display:inline-flex; align-items:center; gap:5px; }
   .dash .mx-key i { width:16px; height:16px; border-radius:5px; border:2px solid #dfe5f2; background:#fff; display:inline-block; }
@@ -357,6 +373,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   };
   const mxView: Record<string, 'open' | 'closed'> = {};
   let mxCur: { l: Lead; i: number; k: string } | null = null;
+  let mxMode: '' | 'edit' | 'undo' = '';
+  const WHO = 'เจ้าของ'; // until staff accounts exist, every change is made by the owner account (byUid is stored in the history entry)
   const stOf = (l: Lead, i: number) => l.steps?.[String(i + 1)]?.s ?? '';
   const doneN = (l: Lead, k: string) => { const n = MXS[k].steps.length; let c = 0; while (c < n && stOf(l, c) === 'o') c++; return c; };
   const isClosed = (l: Lead, k: string) => l.status === 'closed' || doneN(l, k) >= MXS[k].steps.length;
@@ -462,7 +480,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   function mxOpen(l: Lead, i: number, k: string) {
     const s = MXS[k].steps[i]; const st = stOf(l, i); const dc = doneN(l, k); const isDone = st === 'o'; const last = isDone && i === dc - 1;
     const final = i === MXS[k].steps.length - 1;
-    mxCur = { l, i, k };
+    mxCur = { l, i, k }; mxMode = '';
     D('mx-dt').textContent = 'ขั้น ' + (i + 1) + ' · ' + s.t; D('mx-dh').textContent = s.hint; D('mx-e').textContent = '';
     const w = D('mx-dw'); w.replaceChildren(); w.append(el('span', 'tag t', l.contact.name), el('span', 'tag ' + (l.verified ? 'v' : 'u'), l.verified ? 'ยืนยันแล้ว' : 'ยังไม่ยืนยัน'));
     const who = D('mx-who'); who.replaceChildren(); const dl = el('dl'); const add = (a: string, b: string) => dl.append(el('dt', undefined, a), el('dd', undefined, b));
@@ -475,7 +493,13 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       hist.append(el('h4', undefined, '📝 สิ่งที่ทำไว้แล้ว (' + done0.length + ' ขั้น)'));
       done0.forEach(({ q, j, x }) => {
         const r = el('div', 'hr ' + x.s + (j === i ? ' cur' : '')); r.append(el('b', undefined, 'ขั้น ' + (j + 1) + ' ' + q.t + (x.s === 'o' ? ' ✓' : ' (แบบร่าง)')), el('small', undefined, fmt(x.at)));
-        r.append(el('q', x.note ? undefined : 'none', x.note ? x.note : 'ไม่มีข้อความบันทึก')); hist.append(r);
+        r.append(el('q', x.note ? undefined : 'none', x.note ? x.note : 'ไม่มีข้อความบันทึก'));
+        if (x.edits?.length) {
+          const lastE = x.edits[x.edits.length - 1]; const dt = el('details', 'ed'); dt.append(el('summary', undefined, '✏️ แก้ไข/ย้อนกลับแล้ว ' + x.edits.length + ' ครั้ง · ล่าสุด ' + fmt(lastE.at) + ' โดย ' + lastE.by));
+          x.edits.forEach((e) => dt.append(el('div', undefined, fmt(e.at) + ' · ' + e.by + (e.why ? ' · ย้อนกลับเป็นแบบร่าง เหตุผล: ' + e.why : ' · ข้อความเดิม: ' + (e.was || '(ว่าง)')))));
+          r.append(dt);
+        }
+        hist.append(r);
       });
     }
     const info = D('mx-info'); info.replaceChildren();
@@ -486,22 +510,35 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       const x = l.steps[String(i + 1)]; info.hidden = false;
       info.append(el('b', undefined, 'ขั้นนี้เสร็จเมื่อ ' + fmt(x.at)));
       if (final && l.result) info.append(el('div', undefined, 'ผลลัพธ์: ' + (RS[l.result] ?? l.result)));
-      D('mx-ok').hidden = true; D('mx-dr').hidden = true; D('mx-undo').hidden = !last; D('mx-ln').hidden = !last;
-      D('mx-n').placeholder = 'พิมพ์เหตุผล'; D('mx-lnt').textContent = 'ต้องการย้อนกลับเป็นแบบร่าง? เขียนเหตุผลที่นี่ (บังคับ)';
+      D('mx-ok').hidden = true; D('mx-dr').hidden = true; D('mx-se').hidden = true; D('mx-edit').hidden = false; D('mx-undo').hidden = !last; D('mx-undo').textContent = 'ย้อนกลับเป็นแบบร่าง'; D('mx-ln').hidden = true;
     } else {
-      info.hidden = true; D('mx-ok').hidden = false; D('mx-dr').hidden = false; D('mx-undo').hidden = true; D('mx-ln').hidden = false; D('mx-n').placeholder = 'พิมพ์บันทึกที่นี่'; D('mx-lnt').textContent = 'บันทึกภายใน (ลูกค้าไม่เห็น)';
+      info.hidden = true; D('mx-ok').hidden = false; D('mx-dr').hidden = false; D('mx-se').hidden = true; D('mx-edit').hidden = true; D('mx-undo').hidden = true; D('mx-ln').hidden = false; D('mx-n').placeholder = 'พิมพ์บันทึกที่นี่'; D('mx-lnt').textContent = 'บันทึกภายใน (ลูกค้าไม่เห็น)';
     }
     D('mx-d').showModal(); D('mx-d').scrollTop = 0;
   }
 
-  async function mxSave(mode: 'o' | 'd' | 'undo') {
+  async function mxSave(mode: 'o' | 'd' | 'undo' | 'edit') {
     if (!mxCur) return; const { l, i, k } = mxCur; const cfg = MXS[k]; const final = i === cfg.steps.length - 1;
     const note = String(D('mx-n').value).trim(); const now = Date.now();
+    const old = l.steps?.[String(i + 1)]; const oldNote = old?.note ?? '';
     if (mode === 'o' && final && !D('mx-r').value) { D('mx-e').textContent = 'กรุณาเลือกผลลัพธ์'; return; }
     if (mode === 'undo' && note.length < 5) { D('mx-e').textContent = 'กรุณาเขียนเหตุผล (อย่างน้อย 5 ตัวอักษร)'; return; }
-    const prev = stOf(l, i);
-    const steps: Record<string, LeadStep> = { ...(l.steps || {}) };
-    steps[String(i + 1)] = note ? { s: mode === 'o' ? 'o' : 'd', at: now, note } : { s: mode === 'o' ? 'o' : 'd', at: now };
+    if (mode === 'edit' && note === oldNote) { D('mx-e').textContent = 'ข้อความยังไม่ได้เปลี่ยน'; return; }
+    const edits = [...(old?.edits ?? [])];
+    let step: LeadStep; let evNote: string | undefined = note || undefined; let evTo: string;
+    if (mode === 'edit') {
+      edits.push({ at: now, by: WHO, was: oldNote }); step = { ...old!, ...(note ? { note } : {}), edits: edits.slice(-20) }; if (!note) delete step.note;
+      evTo = 'edited'; evNote = ('เดิม: ' + oldNote + ' → ใหม่: ' + note).slice(0, 1900);
+    } else if (mode === 'undo') {
+      edits.push({ at: now, by: WHO, why: note }); step = { ...old!, s: 'd', edits: edits.slice(-20) };
+      evTo = 'undo';
+    } else {
+      if (old && oldNote && oldNote !== note) edits.push({ at: now, by: WHO, was: oldNote });
+      step = { s: mode, at: now, ...(note ? { note } : {}), ...(edits.length ? { edits: edits.slice(-20) } : {}) };
+      evTo = mode === 'o' ? 'done' : 'draft';
+    }
+    const prev = old?.s ?? '';
+    const steps: Record<string, LeadStep> = { ...(l.steps || {}), [String(i + 1)]: step };
     const tmp = { ...l, steps } as Lead; const closed = doneN(tmp, k) >= cfg.steps.length;
     let status: LeadStatus = 'pending';
     const started = Object.keys(steps).map((x) => Number(x));
@@ -511,16 +548,29 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     if (!l.firstReadAt) patch.firstReadAt = now;
     if ((status === 'doing' || status === 'closed') && !l.firstContactAt) patch.firstContactAt = now;
     patch.result = closed ? ((D('mx-r').value || l.result || null) as LeadResult | null) : null;
-    D('mx-ok').disabled = D('mx-dr').disabled = D('mx-undo').disabled = true;
+    const btns = ['mx-ok', 'mx-dr', 'mx-undo', 'mx-se'].map(D); btns.forEach((b) => (b.disabled = true));
     try {
-      await change(l, patch, { action: 'step', from: (i + 1) + ':' + (prev || 'empty'), to: (i + 1) + ':' + (mode === 'o' ? 'done' : mode === 'undo' ? 'undo' : 'draft') + (patch.result ? '/' + patch.result : ''), note: note || undefined });
+      await change(l, patch, { action: mode === 'edit' ? 'edit_note' : 'step', from: (i + 1) + ':' + (prev || 'empty'), to: (i + 1) + ':' + evTo + (patch.result && mode !== 'edit' ? '/' + patch.result : ''), note: evNote });
       D('mx-d').close(); render();
     } catch { D('mx-e').textContent = 'บันทึกไม่สำเร็จ ลองอีกครั้ง'; }
-    finally { D('mx-ok').disabled = D('mx-dr').disabled = D('mx-undo').disabled = false; }
+    finally { btns.forEach((b) => (b.disabled = false)); }
   }
   D('mx-ok').addEventListener('click', () => mxSave('o'));
   D('mx-dr').addEventListener('click', () => mxSave('d'));
-  D('mx-undo').addEventListener('click', () => mxSave('undo'));
+  D('mx-se').addEventListener('click', () => mxSave('edit'));
+  D('mx-edit').addEventListener('click', () => {
+    if (!mxCur) return; mxMode = 'edit'; D('mx-e').textContent = '';
+    D('mx-n').value = mxCur.l.steps?.[String(mxCur.i + 1)]?.note ?? ''; D('mx-n').placeholder = 'พิมพ์ข้อความที่ถูกต้อง';
+    D('mx-lnt').textContent = 'แก้ไขข้อความของขั้นนี้ (ระบบจะจดว่าแก้เมื่อไหร่ ใครแก้ และข้อความเดิมคืออะไร)';
+    D('mx-ln').hidden = false; D('mx-edit').hidden = true; D('mx-undo').hidden = true; D('mx-se').hidden = false; D('mx-n').focus();
+  });
+  D('mx-undo').addEventListener('click', () => {
+    if (mxMode !== 'undo') {
+      mxMode = 'undo'; D('mx-e').textContent = ''; D('mx-n').value = ''; D('mx-n').placeholder = 'พิมพ์เหตุผล';
+      D('mx-lnt').textContent = 'ย้อนกลับเป็นแบบร่าง: เขียนเหตุผลที่นี่ (บังคับ) ข้อความเดิมของขั้นนี้จะยังอยู่'; D('mx-ln').hidden = false; D('mx-edit').hidden = true; D('mx-undo').textContent = 'ยืนยันย้อนกลับเป็นแบบร่าง'; D('mx-n').focus(); return;
+    }
+    mxSave('undo');
+  });
   D('mx-x').addEventListener('click', () => D('mx-d').close());
   D('mx-del').addEventListener('click', async () => {
     if (!mxCur || !confirm('ลบรายการทดสอบนี้?')) return; const id = mxCur.l.id;

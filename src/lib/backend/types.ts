@@ -54,7 +54,8 @@ export type LeadInput = {
   user?: { uid: string; email: string; emailVerified: boolean } | null;
 };
 /** Tick-matrix step: s = 'd' draft (yellow) | 'o' done (green). Key = step number as text ('1'..). */
-export type LeadStep = { s: 'd' | 'o'; at: number; note?: string };
+export type LeadStepEdit = { at: number; by: string; was?: string; why?: string };
+export type LeadStep = { s: 'd' | 'o'; at: number; note?: string; edits?: LeadStepEdit[] };
 export type Lead = {
   id: string; type: LeadType; status: LeadStatus; result: LeadResult | null; contact: LeadContact; payload: LeadPayload;
   marketing: boolean; consentVersion: string; consentAt: number; verified: boolean; createdByUid: string | null;
