@@ -124,7 +124,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash td.det dt { color:var(--muted); } .dash td.det dd { margin:0; word-break:break-word; white-space:pre-wrap; }
   .dash .ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
   .dash .ctl select, .dash .ctl textarea { font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-  .dash .ctl textarea { flex:1 1 220px; min-height:38px; }
+  .dash .ctl textarea { display:block; width:100%; box-sizing:border-box; height:96px; min-height:72px; max-height:220px; resize:vertical; }
   .dash .ctl button { font:inherit; font-weight:700; padding:8px 14px; border-radius:999px; border:0; cursor:pointer; background:var(--gold); color:var(--green); }
   .dash .ctl button.danger { background:#f4d6d6; color:#7a1f1f; }
   .dash tr[hidden] { display:none; }
@@ -142,7 +142,6 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     .dash td.det dl { grid-template-columns:6.5em 1fr; }
     .dash .ctl { display:grid; grid-template-columns:1fr; gap:10px; }
     .dash .ctl select, .dash .ctl textarea { width:100%; box-sizing:border-box; min-height:44px; }
-    .dash .ctl textarea { min-height:84px; }
     .dash .ctl .fld { flex:none; }
     .dash .ctl button { width:100%; min-height:46px; }
   }
