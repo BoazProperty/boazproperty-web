@@ -39,5 +39,5 @@ const isValues = slug === 'about';
       {slug !== 'contact' && <p class="more"><a class="btn" href={`/${lang.code}/contact/`}>{t.nav[6]}</a></p>}
     </div>
   </main>
-  <SiteFooter lang={lang} />
+  <SiteFooter lang={lang} slug={slug} />
 </Base>

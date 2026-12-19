@@ -2,10 +2,20 @@
 import { UI_TEXT } from '../i18n/ui';
 import { SLUGS } from '../i18n/pages';
 import type { Lang } from '../i18n/langs';
-interface Props { lang: Lang }
+interface Props { lang: Lang; slug?: string }
 const { lang } = Astro.props;
 const t = UI_TEXT[lang.code];
 const order = ['', ...SLUGS];
+const NOTICE: Record<string, { m: string; l: string }> = {
+  ru: { m: 'Эта страница переведена с помощью ИИ и ещё не проверена человеком. При расхождениях приоритет имеет тайская версия.', l: 'Открыть тайскую версию' },
+  zh: { m: '本页面由 AI 翻译，尚未经过人工审核。如有差异，以泰语版本为准。', l: '查看泰语版' },
+  de: { m: 'Diese Seite wurde mit KI übersetzt und noch nicht von einem Menschen geprüft. Bei Abweichungen gilt die thailändische Fassung.', l: 'Thailändische Version öffnen' },
+  no: { m: 'Denne siden er oversatt med KI og er ennå ikke kontrollert av et menneske. Ved avvik gjelder den thailandske versjonen.', l: 'Åpne den thailandske versjonen' },
+  fr: { m: "Cette page a été traduite par IA et n'a pas encore été relue par un humain. En cas de divergence, la version thaïlandaise fait foi.", l: 'Ouvrir la version thaïlandaise' },
+  it: { m: 'Questa pagina è stata tradotta con IA e non è ancora stata revisionata da una persona. In caso di differenze prevale la versione thailandese.', l: 'Apri la versione thailandese' },
+};
+const notice = lang.indexed ? undefined : NOTICE[lang.code];
+const suffix = Astro.props.slug ? `${Astro.props.slug}/` : '';
 const year = new Date().getFullYear();
 ---
 <footer>
@@ -17,6 +27,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       {order.map((s, i) => <a href={`/${lang.code}/${s ? `${s}/` : ''}`}>{t.nav[i]}</a>)}
     </nav>
+    {notice && <p class="trnote" role="note">{notice.m} <a href={`/th/${suffix}`} hreflang="th">{notice.l}</a></p>}
     <div class="copy">© {year} BOAZ PROPERTY. {t.rights}.</div>
   </div>
 </footer>
