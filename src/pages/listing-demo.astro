@@ -108,7 +108,7 @@ const lang = langByCode('th')!;
 
       <section class="mx" id="mx">
         <h2>ตารางติ๊กงาน (ตัวอย่างหน้าแดชบอร์ดแบบใหม่)</h2>
-        <p class="hint">ใหม่สุดอยู่บนสุด · กดช่องที่มีกรอบเหลืองเพื่อทำขั้นนั้นในหน้าต่างป๊อปอัป · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว" · ช่องที่ติ๊กแล้วกดดูรายละเอียดได้</p>
+        <p class="hint">ใหม่สุดอยู่บนสุด · กดช่องถัดไปที่พื้นฟ้าอ่อนเพื่อทำขั้นนั้นในหน้าต่างป๊อปอัป (บันทึกเป็นแบบร่างก่อนได้) · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว" · ช่องที่ติ๊กแล้วกดดูรายละเอียดได้</p>
         <div class="mx-tabs" id="mx-g" role="tablist">
           <button type="button" role="tab" data-g="br" aria-selected="true">หาซื้อ / หาเช่า (4 ขั้น)</button>
           <button type="button" role="tab" data-g="ls" aria-selected="false">ฝากขาย / ฝากให้เช่า (7 ขั้น)</button>
@@ -117,6 +117,7 @@ const lang = langByCode('th')!;
           <button type="button" role="tab" data-v="open" aria-selected="true">งานค้าง <b id="mx-n-open">0</b></button>
           <button type="button" role="tab" data-v="closed" aria-selected="false">ปิดแล้ว <b id="mx-n-closed">0</b></button>
         </div>
+        <p class="mx-key"><span><i></i>เทา = ยังว่าง</span><span><i class="y"></i>เหลือง = แบบร่าง ยังไม่เรียบร้อย</span><span><i class="gr"></i>เขียว ✓ = เรียบร้อย</span><span><i class="mx-dot" style="border:0;width:10px;height:10px;background:#d92d20"></i>จุดแดง = เข้ามาใหม่ ยังไม่ได้ทำ</span></p>
         <div class="mx-wrap"><table class="mx-t" id="mx-t"></table></div>
         <p class="ld-msg" id="mx-m"></p>
         <dialog id="mx-d" class="mx-d">
@@ -128,7 +129,7 @@ const lang = langByCode('th')!;
             <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option>สำเร็จ</option><option>ไม่สำเร็จ</option><option>ไม่สนใจ</option><option>สแปม</option></select></label>
             <label id="mx-ln">บันทึกภายใน (ลูกค้าไม่เห็น)<textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
             <p class="ld-msg err" id="mx-e"></p>
-            <div class="ld-btns"><button type="button" class="btn" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="btn danger" id="mx-undo" hidden>ยกเลิกการติ๊ก</button><button type="button" class="btn ghost" id="mx-x">ปิด</button></div>
+            <div class="ld-btns"><button type="button" class="btn" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="btn ghost mx-drb" id="mx-dr">บันทึกเป็นแบบร่าง</button><button type="button" class="btn danger" id="mx-undo" hidden>ย้อนกลับเป็นแบบร่าง</button><button type="button" class="btn ghost" id="mx-x">ปิด</button></div>
           </form>
         </dialog>
       </section>
@@ -220,9 +221,15 @@ const lang = langByCode('th')!;
   .mx-t tr.dn td { background:#e8f5ec; } .mx-t tr.dn td.nm b { text-decoration:line-through; color:#4a6b55; }
   .mx-c { width:100%; max-width:34px; height:32px; border-radius:7px; border:2px solid #dfe5f2; background:#fff; padding:0; cursor:default; font:inherit; font-size:1.05rem; line-height:1; color:#fff; }
   .mx-c.ok { background:#1d7a3e; border-color:#1d7a3e; cursor:pointer; }
-  .mx-c.nx { border-color:#d9a21b; background:#fff7dc; cursor:pointer; box-shadow:0 0 0 2px rgba(217,162,27,.25); }
+  .mx-c.dr { border-color:#d9a21b; background:#fff7dc; cursor:pointer; }
+  .mx-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#d92d20; margin-right:6px; vertical-align:middle; }
+  .mx-key { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.8rem; color:var(--muted); margin:0 0 8px; }
+  .mx-key span { display:inline-flex; align-items:center; gap:5px; }
+  .mx-key i { width:16px; height:16px; border-radius:5px; border:2px solid #dfe5f2; background:#fff; display:inline-block; }
+  .mx-key i.y { border-color:#d9a21b; background:#fff7dc; } .mx-key i.gr { border-color:#1d7a3e; background:#1d7a3e; }
+  .mx-c.nx { border-color:#9aa5bd; background:#fff; cursor:pointer; }
   .mx-c:disabled { opacity:.55; }
-  .mx-t td.nxc { background:#fff9e6; }
+  .mx-t td.nxc { background:#f3f6fc; }
   .mx-empty { padding:22px 12px; text-align:center; color:var(--muted); }
   .mx-d { border:0; border-radius:16px; padding:18px; width:min(92vw,460px); box-shadow:0 14px 50px rgba(0,0,0,.35); }
   .mx-d::backdrop { background:rgba(0,0,0,.45); }
@@ -412,24 +419,26 @@ const lang = langByCode('th')!;
       { n: 'ขึ้นเว็บ', t: 'เผยแพร่ แล้วปิดงาน', who: 'ทีมงาน', hint: 'กดเผยแพร่ขึ้นเว็บและปิดงาน', result: true }
     ] }
   };
-  function d(n) { var a = []; for (var i = 0; i < n; i++) a.push({ at: '19 ธ.ค. 20:' + (10 + i), by: 'ทีมงาน (ตัวอย่าง)', note: i === 1 ? 'โทรแล้ว คุยรายละเอียดเบื้องต้น (ตัวอย่าง)' : '' }); return a; }
+  function mk(n, draft, fresh) { var a = [], s = []; for (var i = 0; i < n; i++) { s.push(2); a.push({ at: '19 ธ.ค. 20:' + (10 + i), by: 'ทีมงาน (ตัวอย่าง)', note: i === 1 ? 'โทรแล้ว คุยรายละเอียดเบื้องต้น (ตัวอย่าง)' : '' }); } if (draft) { s.push(1); a.push({ at: '19 ธ.ค. 20:30', by: 'ทีมงาน (ตัวอย่าง)', note: 'เริ่มทำแล้ว ยังไม่เสร็จ (ตัวอย่าง)' }); } return { st: s, info: a, fresh: !!fresh }; }
+  function row(name, kind, when, n, draft, fresh, result) { var m = mk(n, draft, fresh); m.name = name; m.kind = kind; m.when = when; if (result) m.result = result; return m; }
   var ROWS = {
     br: [
-      { name: 'ลูกค้าตัวอย่าง ก.', kind: 'ซื้อ', when: '19 ธ.ค. 20:05', done: d(0) },
-      { name: 'ลูกค้าตัวอย่าง ข.', kind: 'เช่า', when: '19 ธ.ค. 19:40', done: d(1) },
-      { name: 'ลูกค้าตัวอย่าง ค.', kind: 'ซื้อ', when: '19 ธ.ค. 18:10', done: d(2) },
-      { name: 'ลูกค้าตัวอย่าง ง.', kind: 'เช่า', when: '18 ธ.ค. 16:20', done: d(3) },
-      { name: 'ลูกค้าตัวอย่าง จ.', kind: 'ซื้อ', when: '17 ธ.ค. 11:00', done: d(4), result: 'สำเร็จ' }
+      row('ลูกค้าตัวอย่าง ก.', 'ซื้อ', '19 ธ.ค. 20:05', 0, false, true),
+      row('ลูกค้าตัวอย่าง ข.', 'เช่า', '19 ธ.ค. 19:40', 1, true, false),
+      row('ลูกค้าตัวอย่าง ค.', 'ซื้อ', '19 ธ.ค. 18:10', 2, false, false),
+      row('ลูกค้าตัวอย่าง ง.', 'เช่า', '18 ธ.ค. 16:20', 3, true, false),
+      row('ลูกค้าตัวอย่าง จ.', 'ซื้อ', '17 ธ.ค. 11:00', 4, false, false, 'สำเร็จ')
     ],
     ls: [
-      { name: 'เจ้าของตัวอย่าง ก.', kind: 'ฝากขาย', when: '19 ธ.ค. 20:01', done: d(0) },
-      { name: 'เจ้าของตัวอย่าง ข.', kind: 'ฝากเช่า', when: '19 ธ.ค. 17:30', done: d(2) },
-      { name: 'เจ้าของตัวอย่าง ค.', kind: 'ฝากขาย', when: '18 ธ.ค. 14:45', done: d(4) },
-      { name: 'เจ้าของตัวอย่าง ง.', kind: 'ฝากขาย', when: '17 ธ.ค. 10:15', done: d(6) },
-      { name: 'เจ้าของตัวอย่าง จ.', kind: 'ฝากเช่า', when: '15 ธ.ค. 09:30', done: d(7), result: 'สำเร็จ' }
+      row('เจ้าของตัวอย่าง ก.', 'ฝากขาย', '19 ธ.ค. 20:01', 0, false, true),
+      row('เจ้าของตัวอย่าง ข.', 'ฝากเช่า', '19 ธ.ค. 17:30', 2, true, false),
+      row('เจ้าของตัวอย่าง ค.', 'ฝากขาย', '18 ธ.ค. 14:45', 4, false, false),
+      row('เจ้าของตัวอย่าง ง.', 'ฝากขาย', '17 ธ.ค. 10:15', 6, true, false),
+      row('เจ้าของตัวอย่าง จ.', 'ฝากเช่า', '15 ธ.ค. 09:30', 7, false, false, 'สำเร็จ')
     ]
   };
   var g = 'br', v = 'open', cur = null;
+  function doneCount(r) { var c = 0; while (c < r.st.length && r.st[c] === 2) c++; return c; }
 
   function render() {
     var steps = G[g].steps, t = $('mx-t'); t.replaceChildren();
@@ -438,16 +447,18 @@ const lang = langByCode('th')!;
     t.append(hr);
     var open = 0, closed = 0, shown = 0;
     ROWS[g].forEach(function (r) {
-      var isDone = r.done.length >= steps.length; if (isDone) closed++; else open++;
+      var dc = doneCount(r), isDone = dc >= steps.length; if (isDone) closed++; else open++;
       if ((v === 'closed') !== isDone) return;
       shown++;
       var tr = el('tr', isDone ? 'dn' : '');
-      var nm = el('td', 'nm'); nm.append(el('b', undefined, r.name), el('small', undefined, r.kind + ' · ' + r.when)); tr.append(nm);
+      var nm = el('td', 'nm'); var b1 = el('b'); if (r.fresh) { var dot = el('i', 'mx-dot'); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', 'ใหม่ ยังไม่ได้ทำ'); b1.append(dot); } b1.append(document.createTextNode(r.name));
+      nm.append(b1, el('small', undefined, r.kind + ' · ' + r.when)); tr.append(nm);
       steps.forEach(function (s, i) {
-        var td = el('td', i === r.done.length ? 'nxc' : '');
+        var st = r.st[i] || 0, td = el('td', i === dc ? 'nxc' : '');
         var b = el('button', 'mx-c'); b.type = 'button';
-        if (i < r.done.length) { b.className = 'mx-c ok'; b.textContent = '✓'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' เสร็จแล้ว ดูรายละเอียด'); b.addEventListener('click', function () { openDlg(r, i); }); }
-        else if (i === r.done.length) { b.className = 'mx-c nx'; b.setAttribute('aria-label', 'ทำขั้น ' + (i + 1) + ' ' + s.t); b.addEventListener('click', function () { openDlg(r, i); }); }
+        if (st === 2) { b.className = 'mx-c ok'; b.textContent = '✓'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' เสร็จแล้ว ดูรายละเอียด'); b.addEventListener('click', function () { openDlg(r, i); }); }
+        else if (st === 1) { b.className = 'mx-c dr'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' แบบร่าง ยังไม่เสร็จ'); b.addEventListener('click', function () { openDlg(r, i); }); }
+        else if (i === dc) { b.className = 'mx-c nx'; b.setAttribute('aria-label', 'ทำขั้น ' + (i + 1) + ' ' + s.t); b.addEventListener('click', function () { openDlg(r, i); }); }
         else { b.disabled = true; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ยังไม่ถึง'); }
         td.append(b); tr.append(td);
       });
@@ -457,39 +468,41 @@ const lang = langByCode('th')!;
     $('mx-n-open').textContent = open; $('mx-n-closed').textContent = closed;
   }
   function openDlg(r, i) {
-    var s = G[g].steps[i]; var isDone = i < r.done.length; cur = { r: r, i: i, done: isDone };
+    var s = G[g].steps[i], st = r.st[i] || 0, dc = doneCount(r); cur = { r: r, i: i, st: st };
+    var isDone = st === 2, last = isDone && i === dc - 1;
     $('mx-dt').textContent = 'ขั้น ' + (i + 1) + ' · ' + s.t;
     var w = $('mx-dw'); w.replaceChildren(); w.append(el('span', 'tg t', s.who), document.createTextNode(' '), el('span', 'tg a', 'ลูกค้า: ' + r.name));
     $('mx-dh').textContent = s.hint; $('mx-e').textContent = '';
     var info = $('mx-info'); info.replaceChildren();
     $('mx-lr').hidden = !s.result || isDone; $('mx-r').value = '';
-    $('mx-ln').hidden = isDone && i < r.done.length - 1 ? true : false;
-    $('mx-n').value = '';
+    $('mx-n').value = st === 1 && r.info[i] ? r.info[i].note : '';
     if (isDone) {
-      info.hidden = false; var x = r.done[i];
-      info.append(el('b', undefined, 'บันทึกเมื่อ ' + x.at), el('div', undefined, 'โดย ' + x.by), el('div', undefined, x.note ? 'บันทึก: ' + x.note : 'ไม่มีบันทึก'));
+      info.hidden = false; var x = r.info[i];
+      info.append(el('b', undefined, 'เสร็จเมื่อ ' + x.at), el('div', undefined, 'โดย ' + x.by), el('div', undefined, x.note ? 'บันทึก: ' + x.note : 'ไม่มีบันทึก'));
       if (s.result && r.result) info.append(el('div', undefined, 'ผลลัพธ์: ' + r.result));
-      var last = i === r.done.length - 1;
-      $('mx-ok').hidden = true; $('mx-undo').hidden = !last; $('mx-ln').hidden = !last;
-      $('mx-n').placeholder = 'เหตุผลที่ยกเลิกการติ๊ก (บังคับ)';
+      $('mx-ok').hidden = true; $('mx-dr').hidden = true; $('mx-undo').hidden = !last; $('mx-ln').hidden = !last;
+      $('mx-n').placeholder = 'เหตุผลที่ย้อนกลับเป็นแบบร่าง (บังคับ)';
     } else {
-      info.hidden = true; $('mx-ok').hidden = false; $('mx-undo').hidden = true; $('mx-n').placeholder = 'พิมพ์บันทึกที่นี่';
+      info.hidden = true; $('mx-ok').hidden = false; $('mx-dr').hidden = false; $('mx-undo').hidden = true; $('mx-ln').hidden = false; $('mx-n').placeholder = 'พิมพ์บันทึกที่นี่';
     }
     $('mx-d').showModal();
   }
-  $('mx-ok').addEventListener('click', function () {
+  function save(final) {
     var s = G[g].steps[cur.i];
-    if (s.result && !$('mx-r').value) { $('mx-e').textContent = 'กรุณาเลือกผลลัพธ์'; return; }
-    cur.r.done.push({ at: 'ตอนนี้ (ตัวอย่าง)', by: 'คุณ (ตัวอย่าง)', note: $('mx-n').value.trim() });
-    if (s.result) cur.r.result = $('mx-r').value;
-    var closedNow = cur.r.done.length >= G[g].steps.length;
+    if (final && s.result && !$('mx-r').value) { $('mx-e').textContent = 'กรุณาเลือกผลลัพธ์'; return; }
+    cur.r.st[cur.i] = final ? 2 : 1; cur.r.fresh = false;
+    cur.r.info[cur.i] = { at: 'ตอนนี้ (ตัวอย่าง)', by: 'คุณ (ตัวอย่าง)', note: $('mx-n').value.trim() };
+    if (final && s.result) cur.r.result = $('mx-r').value;
+    var closedNow = final && doneCount(cur.r) >= G[g].steps.length;
     $('mx-d').close(); render();
-    var m = $('mx-m'); m.className = 'ld-msg okk'; m.textContent = closedNow ? 'ปิดงานแล้ว ย้ายไปแท็บ "ปิดแล้ว" (ตัวอย่าง)' : 'บันทึกขั้น ' + (cur.i + 1) + ' แล้ว (ตัวอย่าง ไม่ได้ส่งไปที่ใด)';
-  });
+    var m = $('mx-m'); m.className = 'ld-msg okk'; m.textContent = closedNow ? 'ปิดงานแล้ว ย้ายไปแท็บ "ปิดแล้ว" (ตัวอย่าง)' : (final ? 'ขั้น ' + (cur.i + 1) + ' เสร็จแล้ว' : 'บันทึกแบบร่างขั้น ' + (cur.i + 1) + ' แล้ว') + ' (ตัวอย่าง ไม่ได้ส่งไปที่ใด)';
+  }
+  $('mx-ok').addEventListener('click', function () { save(true); });
+  $('mx-dr').addEventListener('click', function () { save(false); });
   $('mx-undo').addEventListener('click', function () {
-    if ($('mx-n').value.trim().length < 5) { $('mx-e').textContent = 'กรุณาเขียนเหตุผลที่ยกเลิก (อย่างน้อย 5 ตัวอักษร)'; return; }
-    cur.r.done.pop(); delete cur.r.result; $('mx-d').close(); render();
-    var m = $('mx-m'); m.className = 'ld-msg'; m.textContent = 'ยกเลิกการติ๊กแล้ว บันทึกเหตุผลไว้ในประวัติ (ตัวอย่าง)';
+    if ($('mx-n').value.trim().length < 5) { $('mx-e').textContent = 'กรุณาเขียนเหตุผล (อย่างน้อย 5 ตัวอักษร)'; return; }
+    cur.r.st[cur.i] = 1; delete cur.r.result; cur.r.info[cur.i].note = $('mx-n').value.trim(); $('mx-d').close(); render();
+    var m = $('mx-m'); m.className = 'ld-msg'; m.textContent = 'ย้อนกลับเป็นแบบร่างแล้ว บันทึกเหตุผลไว้ในประวัติ (ตัวอย่าง)';
   });
   $('mx-x').addEventListener('click', function () { $('mx-d').close(); });
   Array.prototype.forEach.call(document.querySelectorAll('#mx-g button'), function (b) { b.addEventListener('click', function () { g = b.getAttribute('data-g'); Array.prototype.forEach.call(document.querySelectorAll('#mx-g button'), function (x) { x.setAttribute('aria-selected', String(x === b)); }); $('mx-m').textContent = ''; render(); }); });
