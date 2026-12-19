@@ -131,6 +131,23 @@ const profile: ProfileApi = {
     const { app } = await load(); const f = await import('firebase/firestore');
     try { await f.setDoc(f.doc(f.getFirestore(app), 'users', uid), { ...p, updatedAt: Date.now() }, { merge: true }); } catch (e) { wrap(e); }
   },
+  async getConsent(uid) {
+    const { app } = await load(); const f = await import('firebase/firestore');
+    try {
+      const s = await f.getDoc(f.doc(f.getFirestore(app), 'users', uid));
+      const d = (s.exists() ? s.data() : {}) as { consent?: { pdpa?: boolean; version?: string; at?: number }; marketing?: boolean };
+      return { accepted: d.consent?.pdpa === true, version: d.consent?.version ?? '', at: d.consent?.at ?? 0, marketing: d.marketing === true };
+    } catch (e) { return wrap(e); }
+  },
+  async saveConsent(uid, version, marketing) {
+    const { app } = await load(); const f = await import('firebase/firestore');
+    const now = Date.now();
+    try { await f.setDoc(f.doc(f.getFirestore(app), 'users', uid), { consent: { pdpa: true, version, at: now }, marketing, updatedAt: now }, { merge: true }); } catch (e) { wrap(e); }
+  },
+  async setMarketing(uid, marketing) {
+    const { app } = await load(); const f = await import('firebase/firestore');
+    try { await f.setDoc(f.doc(f.getFirestore(app), 'users', uid), { marketing, updatedAt: Date.now() }, { merge: true }); } catch (e) { wrap(e); }
+  },
 };
 
 // Owner check: config/owner can be read only by the uid stored inside it (see firestore.rules), so a successful read = owner.

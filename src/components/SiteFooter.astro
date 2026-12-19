@@ -1,6 +1,7 @@
 ---
 import { UI_TEXT } from '../i18n/ui';
 import { SLUGS } from '../i18n/pages';
+import { LEGAL_NAV } from '../i18n/legal';
 import type { Lang } from '../i18n/langs';
 interface Props { lang: Lang; slug?: string }
 const { lang } = Astro.props;
@@ -26,6 +27,10 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label="Footer">
       {order.map((s, i) => <a href={`/${lang.code}/${s ? `${s}/` : ''}`}>{t.nav[i]}</a>)}
+    </nav>
+    <nav class="legal" aria-label="Legal">
+      <a href={`/${lang.code}/privacy/`}>{LEGAL_NAV[lang.code].privacy}</a>
+      <a href={`/${lang.code}/terms/`}>{LEGAL_NAV[lang.code].terms}</a>
     </nav>
     {notice && <p class="trnote" role="note">{notice.m} <a href={`/th/${suffix}`} hreflang="th">{notice.l}</a></p>}
     <div class="copy">© {year} BOAZ PROPERTY. {t.rights}.</div>

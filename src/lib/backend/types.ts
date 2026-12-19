@@ -9,6 +9,8 @@ export class BackendAuthError extends Error {
   constructor(code: AuthErrorCode) { super(code); this.code = code; }
 }
 export type Profile = { displayName: string; phone: string; lineId: string; photo: string };
+/** PDPA consent record kept with the profile (version = text version the person accepted). */
+export type Consent = { accepted: boolean; version: string; at: number; marketing: boolean };
 export interface AuthApi {
   signUp(email: string, password: string): Promise<AuthUser>;
   signIn(email: string, password: string): Promise<AuthUser>;
@@ -28,6 +30,11 @@ export interface AuthApi {
 export interface ProfileApi {
   get(uid: string): Promise<Profile>;
   save(uid: string, p: Partial<Profile>): Promise<void>;
+  getConsent(uid: string): Promise<Consent>;
+  /** Records acceptance of the privacy notice (time + version) and the marketing choice. */
+  saveConsent(uid: string, version: string, marketing: boolean): Promise<void>;
+  /** Changes only the marketing choice (withdrawing or giving marketing consent). */
+  setMarketing(uid: string, marketing: boolean): Promise<void>;
 }
 /** Role checks answered by the server (the database rules decide; the browser only asks). */
 export interface AccessApi {

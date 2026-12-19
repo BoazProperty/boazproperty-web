@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CONTENT_UPDATED, LANGS, LAUNCHED, SITE } from '../i18n/langs';
 import { SLUGS } from '../i18n/pages';
+import { LEGAL_SLUGS } from '../i18n/legal';
 
 export function getStaticPaths() {
   return LANGS.filter((l) => l.indexed).map((l) => ({ params: { lang: l.code } }));
@@ -10,7 +11,7 @@ export const GET: APIRoute = ({ params }) => {
   const code = params.lang!;
   const alts = LANGS.filter((l) => l.indexed);
   const urls = LAUNCHED
-    ? ['', ...SLUGS].map(
+    ? ['', ...SLUGS, ...LEGAL_SLUGS].map(
         (s) =>
           `  <url>\n    <loc>${SITE}/${code}/${s ? `${s}/` : ''}</loc>\n    <lastmod>${CONTENT_UPDATED}</lastmod>\n${alts
             .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.htmlLang}" href="${SITE}/${a.code}/${s ? `${s}/` : ''}"/>`)

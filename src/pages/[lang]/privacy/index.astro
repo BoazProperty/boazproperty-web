@@ -1,0 +1,9 @@
+---
+import LegalPage from '../../../components/LegalPage.astro';
+import { LANGS, type Lang } from '../../../i18n/langs';
+export function getStaticPaths() {
+  return LANGS.map((l) => ({ params: { lang: l.code }, props: { lang: l } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+---
+<LegalPage lang={lang} slug="privacy" />
