@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import LeadForm from '../../../components/LeadForm.astro';
 import { LANGS, type Lang } from '../../../i18n/langs';
 import { UI_TEXT } from '../../../i18n/ui';
 import { PAGES, SLUGS, type Slug } from '../../../i18n/pages';
@@ -14,6 +15,7 @@ const t = UI_TEXT[lang.code];
 const p = PAGES[lang.code][slug];
 const path = `/${lang.code}/${slug}/`;
 const isValues = slug === 'about';
+const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'contact' ? 'other' : null;
 ---
 <Base title={p.title} description={p.description} path={path} lang={lang} slug={slug}>
   <SiteHeader lang={lang} slug={slug} />
@@ -35,6 +37,7 @@ const isValues = slug === 'about';
               : <ul class="list">{s.items.map((i) => <li>{i}</li>)}</ul>}
         </section>
       ))}
+      {formKind && <LeadForm lang={lang} kind={formKind} />}
       {p.note && <p class="note">{p.note}</p>}
       {slug !== 'contact' && <p class="more"><a class="btn" href={`/${lang.code}/contact/`}>{t.nav[6]}</a></p>}
     </div>

@@ -42,4 +42,33 @@ export interface AccessApi {
   isOwner(): Promise<boolean>;
 }
 
-export interface Backend { auth: AuthApi; profile: ProfileApi; access: AccessApi }
+export type LeadType = 'buy' | 'rent' | 'other' | 'viewing' | 'sell' | 'lease' | 'agent';
+export type LeadStatus = 'new' | 'pending' | 'doing' | 'closed';
+export type LeadResult = 'won' | 'lost' | 'not_interested' | 'spam' | 'approved' | 'rejected';
+export type LeadContact = { name: string; phone?: string; email?: string; line?: string; lang?: string };
+export type LeadPayload = { listingId?: string; dealType?: 'buy' | 'rent'; propertyType?: string; area?: string; budgetMin?: number; budgetMax?: number; message?: string; preferredAt?: string };
+/** What a form sends. `user` = the signed-in person (if any) so the request is linked to their account. */
+export type LeadInput = {
+  type: LeadType; contact: LeadContact; payload: LeadPayload;
+  consentVersion: string; marketing: boolean; isTest: boolean;
+  user?: { uid: string; email: string; emailVerified: boolean } | null;
+};
+export type Lead = {
+  id: string; type: LeadType; status: LeadStatus; result: LeadResult | null; contact: LeadContact; payload: LeadPayload;
+  marketing: boolean; consentVersion: string; consentAt: number; verified: boolean; createdByUid: string | null;
+  assignedTo: string | null; createdAt: number; firstReadAt: number | null; firstContactAt: number | null; isTest: boolean;
+};
+export type LeadPatch = { status?: LeadStatus; result?: LeadResult | null; assignedTo?: string | null; firstReadAt?: number; firstContactAt?: number };
+export type LeadEvent = { action: string; from?: string; to?: string; note?: string };
+export interface LeadApi {
+  /** Saves a request. Resolves only after the server confirmed it; rejects (BackendAuthError) otherwise. */
+  create(input: LeadInput): Promise<void>;
+  /** Owner only: newest first (max 300). */
+  listAll(): Promise<Lead[]>;
+  /** Owner only: change workflow fields and append a history entry. */
+  update(id: string, patch: LeadPatch, event: LeadEvent): Promise<void>;
+  /** Owner only, test data only (isTest = true). */
+  removeTest(id: string): Promise<void>;
+}
+
+export interface Backend { auth: AuthApi; profile: ProfileApi; access: AccessApi; leads: LeadApi }

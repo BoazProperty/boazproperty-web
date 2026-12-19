@@ -1,0 +1,55 @@
+---
+import type { Lang } from '../i18n/langs';
+import { LAUNCHED } from '../i18n/langs';
+import { LEAD_TEXT } from '../i18n/leadform';
+import { POLICY_VERSION } from '../i18n/legal';
+
+interface Props { lang: Lang; kind: 'buy' | 'rent' | 'other' }
+const { lang, kind } = Astro.props;
+const t = LEAD_TEXT[lang.code];
+const wide = kind !== 'other';
+---
+<section class="block leadform" id="request"
+  data-kind={kind} data-lang={lang.code} data-v={POLICY_VERSION} data-test={LAUNCHED ? '0' : '1'} data-err={JSON.stringify(t.err)}>
+  <h2>{t.title[kind]}</h2>
+  <p>{t.intro}</p>
+  <form novalidate autocomplete="on">
+    <p class="lf-msg" role="status" aria-live="polite" hidden></p>
+    <label>{t.name} *<input name="name" type="text" required maxlength="80" autocomplete="name" /></label>
+    <p class="lf-hint">{t.hint}</p>
+    <label>{t.phone}<input name="phone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" /></label>
+    <label>{t.email}<input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" /></label>
+    <label>{t.line}<input name="line" type="text" maxlength="60" autocapitalize="off" spellcheck="false" /></label>
+    {wide && <label>{t.area}<input name="area" type="text" maxlength="120" /></label>}
+    {wide && <label>{t.budget}<input name="budget" type="text" inputmode="numeric" maxlength="14" /></label>}
+    <label>{t.message}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+    <div class="lf-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="chk"><input type="checkbox" name="consent" /> <span>{t.consent[0]} <a href={`/${lang.code}/privacy/`} target="_blank" rel="noopener">{t.consent[1]}</a> {t.consent[2]}</span></label>
+    <label class="chk"><input type="checkbox" name="marketing" /> <span>{t.marketing}</span></label>
+    <button type="submit" class="btn">{t.submit}</button>
+  </form>
+  <div class="lf-done" hidden>
+    <p class="lf-ok"><strong>{t.ok}</strong></p>
+    <p>{t.okSub}</p>
+    <button type="button" class="linkbtn lf-again">{t.again}</button>
+  </div>
+  <script define:vars={{ sending: t.sending, submit: t.submit }} is:inline>window.__lfText = { sending: sending, submit: submit };</script>
+</section>
+<style is:global>
+  .leadform form { display:grid; gap:12px; max-width:560px; }
+  .leadform label { display:grid; gap:4px; font-size:.95rem; font-weight:600; color:var(--green); }
+  .leadform input[type=text], .leadform input[type=tel], .leadform input[type=email], .leadform textarea {
+    font:inherit; font-weight:400; color:var(--ink); padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; width:100%; box-sizing:border-box; }
+  .leadform input:focus, .leadform textarea:focus { outline:2px solid var(--gold); outline-offset:1px; }
+  .leadform .lf-hint { margin:-4px 0 0; font-size:.85rem; color:var(--muted); }
+  .leadform label.chk { display:flex; gap:10px; align-items:flex-start; font-weight:400; color:var(--ink); font-size:.9rem; line-height:1.5; }
+  .leadform label.chk input { margin-top:4px; width:18px; height:18px; flex:none; }
+  .leadform .lf-trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .leadform .lf-msg { margin:0; padding:10px 12px; border-radius:10px; background:#fbeaea; color:#7a1f1f; font-size:.92rem; }
+  .leadform .lf-done { max-width:560px; padding:16px; border:1px solid var(--gold); border-radius:12px; background:#fbf6e6; }
+  .leadform .lf-ok { color:var(--green); margin:0 0 6px; }
+  .leadform button[disabled] { opacity:.6; cursor:progress; }
+</style>
+<script>
+  import '../scripts/leadform';
+</script>

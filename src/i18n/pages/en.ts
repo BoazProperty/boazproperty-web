@@ -3,9 +3,9 @@ import type { PageSet } from './types';
 // en = to be human-reviewed before indexing.
 export const en: PageSet = {
   buy: {
-    title: 'Buy Property in Thailand | BOAZ PROPERTY',
+    title: 'Looking to Buy Property in Thailand | BOAZ PROPERTY',
     description: 'Buy houses, condos, villas and land in Thailand with BOAZ PROPERTY. Every listing is checked and approved by our team before it is published.',
-    h1: 'Buy property in Thailand',
+    h1: 'Looking to buy property in Thailand',
     lead: 'Search houses, condos, villas and land with clear information, and make contact through the BOAZ PROPERTY team.',
     sections: [
       {
@@ -31,9 +31,9 @@ export const en: PageSet = {
     note: 'Search and listings are still under development and are not open yet. Purchases by foreigners are subject to legal requirements; always seek professional legal advice.',
   },
   sell: {
-    title: 'Sell Your Property in Thailand | BOAZ PROPERTY',
+    title: 'List Your Property for Sale in Thailand | BOAZ PROPERTY',
     description: 'List your house, condo, villa or land through vetted BOAZ PROPERTY agents. Multilingual listings and control over how your location is shown.',
-    h1: 'Sell your property with us',
+    h1: 'List your property for sale with us',
     lead: 'List your house, condo, villa or land through a vetted agent so buyers in Thailand and abroad can find it.',
     sections: [
       {
@@ -59,9 +59,9 @@ export const en: PageSet = {
     note: 'The listing service is not open yet. Service fee details will be announced when the service opens.',
   },
   rent: {
-    title: 'Rent Houses and Condos in Thailand | BOAZ PROPERTY',
+    title: 'Looking to Rent or List for Rent in Thailand | BOAZ PROPERTY',
     description: 'Find houses, condos and villas to rent in Thailand, or list your property for rent with BOAZ PROPERTY through vetted agents.',
-    h1: 'Rent and let property',
+    h1: 'Looking to rent, or list for rent',
     lead: 'Tenants search by area and budget; owners list their property for rent through vetted agents.',
     sections: [
       {

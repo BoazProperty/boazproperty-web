@@ -6,6 +6,7 @@ const lang = langByCode('th')!;
 const kinds = [
   { k: 'buy', t: 'ต้องการซื้อ' },
   { k: 'rent', t: 'ต้องการเช่า' },
+  { k: 'viewing', t: 'นัดชมทรัพย์' },
   { k: 'sell', t: 'ฝากขาย' },
   { k: 'lease', t: 'ฝากเช่า' },
   { k: 'other', t: 'ติดต่อทั่วไป' },
@@ -28,7 +29,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         <p class="more"><a class="btn" href="/login/">เข้าสู่ระบบ</a></p>
       </div>
       <div class="dash">
-        <p class="note warn">⚠ ตัวอย่างโครงหน้า ยังไม่เชื่อมกับระบบรับข้อมูลจริง จึงยังไม่มีรายการและตัวเลขใด ๆ แสดง · หน้านี้เปิดให้เฉพาะเจ้าของที่ตรวจสิทธิ์กับเซิร์ฟเวอร์แล้ว (บทบาททีมงานอื่นยังไม่เปิดใช้) ห้ามนำข้อมูลลูกค้าจริงมาไว้จนกว่าจะมีกฎและการทดสอบรองรับครบ</p>
+        <p class="note warn" id="dnote">ข้อมูลในหน้านี้เป็นข้อมูลส่วนบุคคลของลูกค้า (PDPA) ใช้เพื่อติดต่อกลับเรื่องคำขอเท่านั้น ห้ามคัดลอกออกนอกระบบ · รายการที่มีป้าย "ทดสอบ" เป็นข้อมูลทดลอง ลบได้ · <span id="dstat">กำลังโหลด…</span></p>
         <div class="cards" role="tablist" aria-label="ประเภทคำขอ">
           {kinds.map((x, i) => (
             <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
@@ -58,10 +59,10 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             <div class="tw">
               <table>
                 <thead><tr>{(x.cols ?? cols).map((c) => <th>{c}</th>)}</tr></thead>
-                <tbody><tr><td colspan={(x.cols ?? cols).length} class="empty">ยังไม่มีรายการ · ระบบรับข้อมูลจากฟอร์มยังไม่เชื่อมต่อ</td></tr></tbody>
+                <tbody data-body={x.k}><tr><td colspan={(x.cols ?? cols).length} class="empty">ยังไม่มีรายการ</td></tr></tbody>
               </table>
             </div>
-            <p class="hint">{x.hint ?? 'สถานะที่วางแผนไว้: ใหม่ → กำลังติดต่อ → นัดหมาย → ปิดแล้ว / ไม่สนใจ'}</p>
+            <p class="hint">{x.hint ?? 'กดที่แถวเพื่อเปิดรายละเอียด · เปิดอ่านครั้งแรกระบบจะเปลี่ยนสถานะเป็น "รอติดต่อ" ให้อัตโนมัติ'}</p>
           </section>
         ))}
         <section class="block">
@@ -116,6 +117,17 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash th { background:#f4f1e8; color:var(--green); white-space:nowrap; }
   .dash td.empty { text-align:center; color:var(--muted); padding:28px 12px; }
   .dash .hint { color:var(--muted); font-size:.88rem; margin:8px 2px 0; }
+  .dash tr.row { cursor:pointer; } .dash tr.row:hover { background:#faf7ee; } .dash tr.unread td { font-weight:700; }
+  .dash .tag { display:inline-block; font-size:.72rem; padding:1px 7px; border-radius:999px; background:#f1ece0; color:var(--muted); margin-left:6px; font-weight:600; }
+  .dash .tag.t { background:#e8eefc; color:#2a4a9a; } .dash .tag.v { background:#e3f3e6; color:#1d6b32; } .dash .tag.u { background:#fdf0dc; color:#8a5a00; }
+  .dash td.det { background:#fbf9f2; padding:14px 16px; } .dash td.det dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:0 0 12px; }
+  .dash td.det dt { color:var(--muted); } .dash td.det dd { margin:0; word-break:break-word; white-space:pre-wrap; }
+  .dash .ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .dash .ctl select, .dash .ctl textarea { font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .dash .ctl textarea { flex:1 1 220px; min-height:38px; }
+  .dash .ctl button { font:inherit; font-weight:700; padding:8px 14px; border-radius:999px; border:0; cursor:pointer; background:var(--gold); color:var(--green); }
+  .dash .ctl button.danger { background:#f4d6d6; color:#7a1f1f; }
+  .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
 </style>
 <script is:inline>
   document.addEventListener('boaz:owner', function (e) {
@@ -163,4 +175,115 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       });
     });
   })();
+</script>
+
+<script>
+  import { backend, type Lead, type LeadStatus, type LeadResult } from '../lib/backend';
+
+  const ST: Record<LeadStatus, string> = { new: 'ใหม่', pending: 'รอติดต่อ', doing: 'กำลังทำ', closed: 'ปิดแล้ว' };
+  const RS: Record<string, string> = { '': '—', won: 'สำเร็จ', lost: 'ไม่สำเร็จ', not_interested: 'ไม่สนใจ', spam: 'สแปม', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' };
+  const DAY = 24 * 3600 * 1000;
+  let leads: Lead[] = [];
+  let started = false;
+  const openIds = new Set<string>();
+  const flash = new Map<string, string>();
+  const $ = (sel: string, r: ParentNode = document) => r.querySelector(sel);
+  const el = (tag: string, cls?: string, text?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const fmt = (t: number) => { const d = new Date(t); return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) + ' ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }); };
+  const stat = (m: string) => { const s = $('#dstat'); if (s) s.textContent = m; };
+  const overdue = (l: Lead) => l.status !== 'closed' && !l.firstContactAt && Date.now() - l.createdAt > DAY;
+
+  function counts() {
+    const kinds = new Set(Array.from(document.querySelectorAll('.dash .card[data-k]')).map((c) => c.getAttribute('data-k')!));
+    kinds.forEach((k) => {
+      const a = leads.filter((l) => l.type === k && !l.isTest);
+      const all = leads.filter((l) => l.type === k);
+      // counts include test items too while the site is not launched (they are the only data there is)
+      const n = (f: (l: Lead) => boolean) => all.filter(f).length;
+      void a;
+      (window as any).boazDash.set(k, { total: all.length, unread: n((l) => l.status === 'new'), pending: n((l) => l.status === 'pending'), doing: n((l) => l.status === 'doing'), overdue: n(overdue) });
+    });
+  }
+
+  function contactCell(l: Lead) {
+    const td = el('td'); const c = l.contact;
+    [c.phone, c.email, c.line ? 'LINE: ' + c.line : ''].filter(Boolean).forEach((x, i) => { if (i) td.append(el('br')); td.append(document.createTextNode(x as string)); });
+    if (l.verified) td.append(el('span', 'tag v', 'ยืนยันแล้ว')); else td.append(el('span', 'tag u', 'ยังไม่ยืนยัน'));
+    return td;
+  }
+
+  function render() {
+    document.querySelectorAll<HTMLElement>('tbody[data-body]').forEach((tb) => {
+      const k = tb.getAttribute('data-body')!;
+      const rows = leads.filter((l) => l.type === k);
+      tb.replaceChildren();
+      const cols = tb.closest('table')!.querySelectorAll('th').length;
+      if (!rows.length) { const tr = el('tr'); const td = el('td', 'empty', 'ยังไม่มีรายการ'); td.setAttribute('colspan', String(cols)); tr.append(td); tb.append(tr); return; }
+      rows.forEach((l) => {
+        const tr = el('tr', 'row' + (l.status === 'new' ? ' unread' : ''));
+        const d = el('td', undefined, fmt(l.createdAt)); tr.append(d);
+        const n = el('td', undefined, l.contact.name); if (l.isTest) n.append(el('span', 'tag t', 'ทดสอบ')); tr.append(n);
+        tr.append(contactCell(l));
+        const what = [l.payload.area, l.payload.budgetMax ? 'งบ ≤ ' + l.payload.budgetMax.toLocaleString('th-TH') : '', l.payload.message ? l.payload.message.slice(0, 60) : ''].filter(Boolean).join(' · ');
+        tr.append(el('td', undefined, what || '—'));
+        tr.append(el('td', undefined, (l.contact.lang || '—').toUpperCase()));
+        tr.append(el('td', undefined, ST[l.status] + (l.result ? ' · ' + (RS[l.result] ?? l.result) : '')));
+        tr.append(el('td', undefined, l.assignedTo ? 'ระบุแล้ว' : 'เจ้าของ'));
+        const dr = el('tr'); dr.hidden = true; const dd = el('td', 'det'); dd.setAttribute('colspan', String(cols)); dr.append(dd);
+        tr.addEventListener('click', () => { dr.hidden = !dr.hidden; if (dr.hidden) openIds.delete(l.id); else { openIds.add(l.id); open(l, dd); } });
+        tb.append(tr, dr);
+        if (openIds.has(l.id)) { dr.hidden = false; open(l, dd); }
+      });
+    });
+    counts();
+  }
+
+  async function change(l: Lead, patch: Parameters<typeof backend.leads.update>[1], ev: Parameters<typeof backend.leads.update>[2]) {
+    await backend.leads.update(l.id, patch, ev);
+    Object.assign(l, patch);
+  }
+
+  async function open(l: Lead, dd: HTMLElement) {
+    dd.replaceChildren();
+    const dl = el('dl');
+    const add = (k: string, v: string) => { dl.append(el('dt', undefined, k), el('dd', undefined, v)); };
+    add('ชื่อ', l.contact.name); if (l.contact.phone) add('โทร', l.contact.phone); if (l.contact.email) add('อีเมล', l.contact.email); if (l.contact.line) add('LINE', l.contact.line);
+    if (l.payload.area) add('ทำเล', l.payload.area); if (l.payload.budgetMax) add('งบสูงสุด', l.payload.budgetMax.toLocaleString('th-TH') + ' บาท'); if (l.payload.message) add('ข้อความ', l.payload.message);
+    add('ผู้ส่ง', l.createdByUid ? 'สมาชิก (ล็อกอิน)' : 'ผู้เยี่ยมชม (ไม่ได้ล็อกอิน)');
+    add('ความยินยอม PDPA', 'รับนโยบายเวอร์ชัน ' + l.consentVersion + ' เมื่อ ' + fmt(l.consentAt) + ' · การตลาด: ' + (l.marketing ? 'ยินยอม' : 'ไม่ยินยอม'));
+    dd.append(dl);
+    const ctl = el('div', 'ctl'); const note = el('span');
+    const st = el('select') as HTMLSelectElement; (Object.keys(ST) as LeadStatus[]).forEach((k) => { const o = el('option', undefined, ST[k]) as HTMLOptionElement; o.value = k; st.append(o); }); st.value = l.status;
+    const rs = el('select') as HTMLSelectElement; Object.keys(RS).forEach((k) => { const o = el('option', undefined, RS[k]) as HTMLOptionElement; o.value = k; rs.append(o); }); rs.value = l.result ?? '';
+    const nt = el('textarea') as HTMLTextAreaElement; nt.placeholder = 'บันทึกภายใน (ไม่แสดงให้ลูกค้า)'; nt.maxLength = 2000;
+    const save = el('button', undefined, 'บันทึก'); (save as HTMLButtonElement).type = 'button';
+    ctl.append(st, rs, nt, save);
+    if (l.isTest) { const del = el('button', 'danger', 'ลบ (ข้อมูลทดสอบ)'); (del as HTMLButtonElement).type = 'button';
+      del.addEventListener('click', async (e) => { e.stopPropagation(); if (!confirm('ลบรายการทดสอบนี้?')) return; try { await backend.leads.removeTest(l.id); leads = leads.filter((x) => x.id !== l.id); openIds.delete(l.id); render(); } catch { note.className = 'bad'; note.textContent = 'ลบไม่สำเร็จ'; } });
+      ctl.append(del); }
+    ctl.append(note); dd.append(ctl);
+    const fm = flash.get(l.id); if (fm) { note.className = 'ok'; note.textContent = fm; flash.delete(l.id); }
+    ['click', 'keydown'].forEach((ev) => ctl.addEventListener(ev, (e) => e.stopPropagation()));
+    save.addEventListener('click', async () => {
+      const now = Date.now(); const patch: any = { status: st.value as LeadStatus, result: (rs.value || null) as LeadResult | null };
+      if (patch.status !== 'new' && !l.firstReadAt) patch.firstReadAt = now;
+      if ((patch.status === 'doing' || patch.status === 'closed') && !l.firstContactAt) patch.firstContactAt = now;
+      try {
+        await change(l, patch, { action: 'update', from: l.status, to: st.value + (rs.value ? '/' + rs.value : ''), note: nt.value.trim() || undefined });
+        flash.set(l.id, 'บันทึกแล้ว'); render();
+      } catch { note.className = 'bad'; note.textContent = 'บันทึกไม่สำเร็จ'; }
+    });
+    // first open of a new request = "read"
+    if (l.status === 'new') {
+      try { const now = Date.now(); await change(l, { status: 'pending', firstReadAt: now }, { action: 'read', from: 'new', to: 'pending' }); render(); } catch { /* keep as new */ }
+    }
+  }
+
+  async function load() {
+    if (started) return; started = true;
+    stat('กำลังโหลด…');
+    try { leads = await backend.leads.listAll(); stat(leads.length ? 'โหลดแล้ว ' + leads.length + ' รายการ' : 'ยังไม่มีคำขอ'); render(); }
+    catch { started = false; stat('โหลดไม่สำเร็จ ลองรีเฟรชหน้านี้'); }
+  }
+  document.addEventListener('boaz:owner', (e) => { const d = (e as CustomEvent).detail; if (d?.owner && d.checked) load(); });
 </script>
