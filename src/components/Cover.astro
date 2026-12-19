@@ -22,7 +22,7 @@ const blocks = lang ? [DEV[lang.code]] : [DEV.th, DEV.en]; // 404 page has no la
 <div class="cover" role="status">
   <div class="cover-top"><LangMenu lang={menuLang} slug={lang ? slug : ''} /></div>
   <div class="cover-in">
-    <img src="/brand/boaz-mark-720.webp" width="300" height="158" alt="BOAZ PROPERTY" />
+    <img src="/brand/logo-1280.webp" srcset="/brand/logo-640.webp 640w, /brand/logo-1280.webp 1280w" sizes="(max-width:520px) 86vw, 420px" width="420" height="104" alt="BOAZ PROPERTY" />
     {blocks.map((b) => (
       <div class="cover-block">
         <p class="cover-title">{b.t}</p>

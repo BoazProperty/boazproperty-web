@@ -1,12 +1,12 @@
 {
   "name": "BOAZ PROPERTY",
   "short_name": "BOAZ",
-  "description": "Built on Trust, Rooted in Faith.",
+  "description": "Beyond Property. Beyond Expectations.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#012E21",
-  "theme_color": "#012E21",
+  "background_color": "#052E25",
+  "theme_color": "#052E25",
   "icons": [
     { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
