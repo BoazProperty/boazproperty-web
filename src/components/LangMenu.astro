@@ -1,13 +1,36 @@
 ---
-import { LANGS, type Lang } from '../i18n/langs';
+import { LANGS, type Lang, type LangCode } from '../i18n/langs';
 import Flag from './Flag.astro';
 interface Props { lang: Lang; slug?: string }
 const { lang, slug = '' } = Astro.props;
 const suffix = slug ? `${slug}/` : '';
+// "Other languages" = optional Google Translate widget, loaded only when the visitor chooses it (see Base.astro).
+const GT: Record<LangCode, { label: string; note: string; fail: string }> = {
+  th: { label: 'ภาษาอื่น ๆ (Google แปล)', note: 'แปลโดยเครื่องด้วย Google อาจไม่แม่นยำ ฉบับภาษาไทยเป็นฉบับหลัก', fail: 'ไม่สามารถโหลดบริการแปลของ Google ได้ในขณะนี้' },
+  en: { label: 'Other languages (Google Translate)', note: 'Machine translation by Google, may be inaccurate. The Thai version prevails.', fail: 'Google Translate could not be loaded right now.' },
+  ru: { label: 'Другие языки (Google Переводчик)', note: 'Машинный перевод Google, возможны неточности. Приоритет имеет тайская версия.', fail: 'Сейчас не удалось загрузить Google Переводчик.' },
+  zh: { label: '其他语言（Google 翻译）', note: 'Google 机器翻译，可能不准确。以泰文版本为准。', fail: '暂时无法加载 Google 翻译。' },
+  de: { label: 'Weitere Sprachen (Google Übersetzer)', note: 'Maschinelle Übersetzung durch Google, kann ungenau sein. Maßgeblich ist die thailändische Fassung.', fail: 'Google Übersetzer konnte gerade nicht geladen werden.' },
+  no: { label: 'Andre språk (Google Oversetter)', note: 'Maskinoversettelse fra Google, kan være unøyaktig. Den thailandske versjonen gjelder.', fail: 'Google Oversetter kunne ikke lastes akkurat nå.' },
+  fr: { label: 'Autres langues (Google Traduction)', note: 'Traduction automatique par Google, parfois inexacte. La version thaïe fait foi.', fail: 'Google Traduction n’a pas pu être chargé pour le moment.' },
+  it: { label: 'Altre lingue (Google Traduttore)', note: 'Traduzione automatica di Google, può essere imprecisa. Fa fede la versione thailandese.', fail: 'Impossibile caricare Google Traduttore in questo momento.' },
+};
+const g = GT[lang.code];
 ---
 <details class="langmenu">
-  <summary aria-label="Language"><Flag code={lang.code} /><span>{lang.name}</span><i aria-hidden="true"></i></summary>
-  <ul>
+  <summary aria-label="Language"><Flag code={lang.code} /><span translate="no">{lang.name}</span><i aria-hidden="true"></i></summary>
+  <ul translate="no">
     {LANGS.map((l) => <li><a href={`/${l.code}/${suffix}`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}><Flag code={l.code} /><span>{l.name}</span></a></li>)}
+    <li class="gt" data-gt-fail={g.fail} data-gt-lang={lang.htmlLang}>
+      <button type="button" class="gt-btn" aria-expanded="false">
+        <svg class="gt-ic" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#D9BA72"/><text x="4" y="15" font-size="12" font-weight="700" fill="#052E25" font-family="system-ui,sans-serif">文</text><text x="17" y="15" font-size="12" font-weight="700" fill="#052E25" font-family="system-ui,sans-serif">A</text></svg>
+        <span>{g.label}</span>
+      </button>
+      <div class="gt-box" hidden>
+        <p class="gt-note">{g.note}</p>
+        <div class="gt-el"></div>
+        <p class="gt-msg" role="status" hidden></p>
+      </div>
+    </li>
   </ul>
 </details>

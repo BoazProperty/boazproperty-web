@@ -113,6 +113,14 @@ const ogImage = SITE + '/brand/og-image.png';
       details.langmenu li a { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:1rem; }
       details.langmenu li a:hover { background:#f1ece0; }
       details.langmenu li a[aria-current="page"] { background:var(--cream); font-weight:700; color:var(--green); }
+      details.langmenu li.gt { border-top:1px solid #eee7d4; margin-top:4px; padding-top:4px; }
+      .gt-btn { width:100%; display:flex; align-items:center; gap:12px; padding:10px 12px; border:0; border-radius:8px; background:transparent; font:inherit; font-size:.92rem; color:var(--ink); text-align:left; cursor:pointer; }
+      .gt-btn:hover { background:#f1ece0; }
+      .gt-ic { width:30px; height:20px; flex:none; }
+      .gt-box { padding:4px 12px 10px; }
+      .gt-note { margin:0 0 8px; font-size:.78rem; color:var(--muted); line-height:1.4; }
+      .gt-msg { margin:6px 0 0; font-size:.82rem; color:#8a3b2d; }
+      .gt-el select { max-width:100%; width:100%; height:44px; border:1px solid #d9d4c4; border-radius:8px; padding:0 8px; font:inherit; }
       nav.menu { background:var(--green2); color:var(--cream); }
       nav.menu ul { list-style:none; margin:0 auto; padding:0 20px; max-width:1080px; display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; min-height:46px; }
       nav.menu li { opacity:.9; font-size:.95rem; }
@@ -196,6 +204,35 @@ const ogImage = SITE + '/brand/og-image.png';
           document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (o) { if (o !== d) o.open = false; });
         });
       });
+      // Optional Google Translate widget: loaded only after the visitor taps "Other languages" (or already chose it in this tab).
+      (function () {
+        var loaded = false, boxEl = null;
+        function failMsg(li, show) { var m = li.querySelector('.gt-msg'); m.textContent = li.getAttribute('data-gt-fail'); m.hidden = !show; }
+        function load(li) {
+          var box = li.querySelector('.gt-box'); box.hidden = false; li.querySelector('.gt-btn').setAttribute('aria-expanded', 'true');
+          if (loaded) return;
+          loaded = true;
+          // translation must be allowed on the page for the widget to work; only done after the visitor opted in
+          document.documentElement.setAttribute('translate', 'yes');
+          document.querySelectorAll('meta[name="google"]').forEach(function (m) { m.remove(); });
+          try { sessionStorage.setItem('boaz_gt', '1'); } catch (e) {}
+          boxEl = li.querySelector('.gt-el'); boxEl.id = 'google_translate_element';
+          window.boazGT = function () {
+            try { new google.translate.TranslateElement({ pageLanguage: li.getAttribute('data-gt-lang'), layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false }, 'google_translate_element'); }
+            catch (e) { failMsg(li, true); loaded = false; }
+          };
+          var sc = document.createElement('script');
+          sc.src = 'https://translate.google.com/translate_a/element.js?cb=boazGT';
+          sc.async = true;
+          sc.onerror = function () { failMsg(li, true); loaded = false; };
+          document.head.appendChild(sc);
+        }
+        document.querySelectorAll('li.gt .gt-btn').forEach(function (b) {
+          b.addEventListener('click', function () { load(b.closest('li.gt')); });
+        });
+        var again = false; try { again = sessionStorage.getItem('boaz_gt') === '1'; } catch (e) {}
+        if (again) { var first = document.querySelector('li.gt'); if (first) load(first); }
+      })();
       var mb = document.getElementById('modebtn');
       if (mb) {
         var h = document.documentElement, drag = null, moved = false;

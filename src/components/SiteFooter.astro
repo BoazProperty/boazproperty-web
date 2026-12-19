@@ -12,8 +12,8 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="f-brand">
       <img src="/brand/boaz-mark-360.webp" width="120" height="63" alt="BOAZ PROPERTY" loading="lazy" />
-      <div class="dom">BOAZPROPERTY.COM</div>
-      <div class="tag">{t.tagline}</div>
+      <div class="dom notranslate" translate="no">BOAZPROPERTY.COM</div>
+      <div class="tag notranslate" translate="no">{t.tagline}</div>
     </div>
     <nav aria-label="Footer">
       {order.map((s, i) => <a href={`/${lang.code}/${s ? `${s}/` : ''}`}>{t.nav[i]}</a>)}
