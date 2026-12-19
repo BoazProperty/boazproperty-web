@@ -15,12 +15,12 @@ const kinds = [
 const MX = ['buy', 'rent', 'sell', 'lease', 'viewing', 'other', 'agent'];
 const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
 ---
-<Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
+<Base title="งานของเรา | BOAZ PROPERTY" description="หน้างานของทีม BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
   <SiteHeader lang={lang} />
   <main>
     <section class="hero sub cm">
       <div class="wrap">
-        <h1>แดชบอร์ดทีมงาน</h1>
+        <h1>งานของเรา</h1>
         <p class="lead">รวมทุกคำขอที่ลูกค้ากรอกหรือติดต่อเข้ามา ไว้ในหน้าเดียว</p>
       </div>
     </section>
@@ -285,7 +285,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     var signed = false; try { signed = localStorage.getItem('boaz_signed') === '1'; } catch (x) {}
     if (e.detail.owner) g.textContent = 'ตรวจสิทธิ์แล้ว: เจ้าของ';
     else if (!e.detail.checked) g.textContent = 'ตรวจสิทธิ์ไม่สำเร็จ (เครือข่ายขัดข้อง) กรุณาลองรีเฟรชหน้านี้';
-    else if (signed) g.textContent = 'บัญชีนี้ยังไม่มีสิทธิ์เข้าแดชบอร์ด (ต้องยืนยันอีเมลและเป็นบัญชีที่เจ้าของกำหนดไว้)';
+    else if (signed) g.textContent = 'บัญชีนี้ยังไม่มีสิทธิ์เข้าหน้างานของเรา (ต้องยืนยันอีเมลและเป็นบัญชีที่เจ้าของกำหนดไว้)';
   });
 </script>
 <script is:inline>

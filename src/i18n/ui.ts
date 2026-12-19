@@ -8,7 +8,7 @@ export interface UI {
   heroTitle: string;
   heroText: string;
   book: string;
-  acct: [string, string, string, string]; // sign in, dashboard, sign out, my profile
+  acct: [string, string, string, string]; // sign in, work page ("Our Tasks"), sign out, my profile
   nav: [string, string, string, string, string, string, string, string]; // home, buy, rent, sell, lease, services, about, contact
   valuesTitle: string;
   values: [string, string, string, string];
@@ -28,7 +28,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'อสังหาริมทรัพย์เพื่อความมั่นคงของชีวิต',
     heroText: 'หาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน และฝากให้เช่าทรัพย์สินทั่วประเทศไทย ผ่านเอเจนต์ที่ผ่านการตรวจสอบ และทีมงานที่ดูแลคุณตลอดขั้นตอน',
     book: 'นัดหมายชมทรัพย์',
-    acct: ['เข้าสู่ระบบ', 'แดชบอร์ด', 'ออกจากระบบ', 'โปรไฟล์ของฉัน'],
+    acct: ['เข้าสู่ระบบ', 'งานของเรา', 'ออกจากระบบ', 'โปรไฟล์ของฉัน'],
     nav: ['หน้าแรก', 'หาซื้อบ้าน', 'หาเช่าบ้าน', 'ฝากขายบ้าน', 'ฝากให้เช่า', 'บริการของเรา', 'เกี่ยวกับเรา', 'ติดต่อเรา'],
     valuesTitle: 'สิ่งที่เรายึดมั่น',
     values: ['ซื่อสัตย์', 'ไว้วางใจ', 'มั่นคง', 'เติบโตอย่างยั่งยืน'],
@@ -46,7 +46,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'Real estate for a secure life',
     heroText: 'Buy, sell and rent property across Thailand with vetted agents and a team that looks after you at every step.',
     book: 'Book a viewing',
-    acct: ['Sign in', 'Dashboard', 'Sign out', 'My profile'],
+    acct: ['Sign in', 'Our Tasks', 'Sign out', 'My profile'],
     nav: ['Home', 'Buy a Home', 'Rent a Home', 'List for Sale', 'List for Rent', 'Our services', 'About us', 'Contact us'],
     valuesTitle: 'What we stand for',
     values: ['Honesty', 'Trust', 'Stability', 'Sustainable growth'],
@@ -64,7 +64,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'Недвижимость для надёжной жизни',
     heroText: 'Покупайте, продавайте и арендуйте недвижимость по всему Таиланду с проверенными агентами и командой, которая сопровождает вас на каждом шаге.',
     book: 'Записаться на просмотр',
-    acct: ['Войти', 'Панель управления', 'Выйти', 'Мой профиль'],
+    acct: ['Войти', 'Наши задачи', 'Выйти', 'Мой профиль'],
     nav: ['Главная', 'Купить дом', 'Снять дом', 'Выставить на продажу', 'Сдать в аренду', 'Услуги', 'О нас', 'Контакты'],
     valuesTitle: 'Наши ценности',
     values: ['Честность', 'Доверие', 'Надёжность', 'Устойчивый рост'],
@@ -82,7 +82,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: '为安稳人生而选的房产',
     heroText: '通过经过审核的经纪人，在泰国各地买卖和租赁房产，团队全程为您提供协助。',
     book: '预约看房',
-    acct: ['登录', '控制台', '退出登录', '我的资料'],
+    acct: ['登录', '我们的工作', '退出登录', '我的资料'],
     nav: ['首页', '购买房屋', '租赁房屋', '委托出售', '委托出租', '我们的服务', '关于我们', '联系我们'],
     valuesTitle: '我们的理念',
     values: ['诚实', '信任', '稳固', '可持续成长'],
@@ -100,7 +100,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'Immobilien für ein sicheres Leben',
     heroText: 'Kaufen, verkaufen und mieten Sie Immobilien in ganz Thailand mit geprüften Maklern und einem Team, das Sie bei jedem Schritt begleitet.',
     book: 'Besichtigung vereinbaren',
-    acct: ['Anmelden', 'Dashboard', 'Abmelden', 'Mein Profil'],
+    acct: ['Anmelden', 'Unsere Aufgaben', 'Abmelden', 'Mein Profil'],
     nav: ['Startseite', 'Haus kaufen', 'Haus mieten', 'Zum Verkauf anbieten', 'Zur Vermietung anbieten', 'Leistungen', 'Über uns', 'Kontakt'],
     valuesTitle: 'Wofür wir stehen',
     values: ['Ehrlichkeit', 'Vertrauen', 'Stabilität', 'Nachhaltiges Wachstum'],
@@ -118,7 +118,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'Eiendom for et trygt liv',
     heroText: 'Kjøp, selg og lei eiendom i hele Thailand med godkjente meglere og et team som følger deg i hvert steg.',
     book: 'Bestill visning',
-    acct: ['Logg inn', 'Dashbord', 'Logg ut', 'Min profil'],
+    acct: ['Logg inn', 'Våre oppgaver', 'Logg ut', 'Min profil'],
     nav: ['Hjem', 'Kjøp bolig', 'Lei bolig', 'Legg ut for salg', 'Legg ut for utleie', 'Våre tjenester', 'Om oss', 'Kontakt oss'],
     valuesTitle: 'Dette står vi for',
     values: ['Ærlighet', 'Tillit', 'Stabilitet', 'Bærekraftig vekst'],
@@ -136,7 +136,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: "L'immobilier pour une vie sereine",
     heroText: 'Achetez, vendez et louez des biens partout en Thaïlande avec des agents vérifiés et une équipe qui vous accompagne à chaque étape.',
     book: 'Réserver une visite',
-    acct: ['Se connecter', 'Tableau de bord', 'Se déconnecter', 'Mon profil'],
+    acct: ['Se connecter', 'Nos tâches', 'Se déconnecter', 'Mon profil'],
     nav: ['Accueil', 'Acheter un logement', 'Louer un logement', 'Mettre en vente', 'Mettre en location', 'Nos services', 'À propos', 'Contact'],
     valuesTitle: 'Nos valeurs',
     values: ['Honnêteté', 'Confiance', 'Stabilité', 'Croissance durable'],
@@ -154,7 +154,7 @@ export const UI_TEXT: Record<LangCode, UI> = {
     heroTitle: 'Immobili per una vita sicura',
     heroText: 'Acquista, vendi e affitta immobili in tutta la Thailandia con agenti verificati e un team che ti accompagna in ogni passo.',
     book: 'Prenota una visita',
-    acct: ['Accedi', 'Dashboard', 'Esci', 'Il mio profilo'],
+    acct: ['Accedi', 'I nostri compiti', 'Esci', 'Il mio profilo'],
     nav: ['Home', 'Acquista casa', 'Affitta casa', 'Metti in vendita', 'Metti in affitto', 'I nostri servizi', 'Chi siamo', 'Contatti'],
     valuesTitle: 'I nostri valori',
     values: ['Onestà', 'Fiducia', 'Stabilità', 'Crescita sostenibile'],
