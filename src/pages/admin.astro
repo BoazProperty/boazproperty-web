@@ -32,7 +32,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         <div class="cards" role="tablist" aria-label="ประเภทคำขอ">
           {kinds.map((x, i) => (
             <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
-              <span class="top"><span class="l">{x.t}</span><span class="new" title={x.unreadTip ?? 'ใหม่ ยังไม่เปิดอ่าน'}><i></i>ใหม่ <b data-s="unread">—</b></span></span>
+              <span class="top"><span class="l">{x.t}</span><span class="new" title={x.unreadTip ?? 'ใหม่ ยังไม่เปิดอ่าน'}><i></i><span class="w">ใหม่ </span><b data-s="unread">—</b></span></span>
               <span class="stats">
                 <span title="จำนวนทั้งหมด"><b data-s="total">—</b> ทั้งหมด</span>
                 <span title={x.pending ? 'รอตรวจเอกสาร' : 'อ่านแล้ว แต่ยังไม่ได้ติดต่อกลับ'}><b data-s="pending">—</b> {x.pending ?? 'รอติดต่อ'}</span>
@@ -42,7 +42,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             </button>
           ))}
           <div class="card sum" id="sumcard" aria-live="polite">
-            <span class="top"><span class="l">ภาพรวมทุกประเภท</span><span class="new" title="ใหม่ ยังไม่เปิดอ่าน รวมทุกประเภท"><i></i>ใหม่ <b data-t="unread">—</b></span></span>
+            <span class="top"><span class="l">ภาพรวมทุกประเภท</span><span class="new" title="ใหม่ ยังไม่เปิดอ่าน รวมทุกประเภท"><i></i><span class="w">ใหม่ </span><b data-t="unread">—</b></span></span>
             <span class="stats">
               <span><b data-t="total">—</b> ทั้งหมด</span>
               <span><b data-t="pending">—</b> รอติดต่อ</span>
@@ -77,7 +77,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     </div>
   </main>
 </Base>
-<style is:global>
+<style is:inline>
   .dash { display:none; }
   html.adm:not(.pv) .dash { display:block; }
   html.adm:not(.pv) .gate { display:none; }
@@ -91,9 +91,15 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .card.sum.hot .new { background:#c62828; }
   .dash .card.sum .od.warn b { color:#ffab91; }
   .dash .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 6px; }
+  @media (min-width:521px) { .dash .cards { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); } }
   .dash .card { text-align:left; font:inherit; cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; gap:8px; color:var(--ink); align-content:start; }
   .dash .card .top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-  .dash .card .l { font-size:.95rem; font-weight:700; color:var(--green); }
+  .dash .card .l { font-size:.95rem; font-weight:700; color:var(--green); white-space:nowrap; }
+  @media (max-width:520px) {
+    .dash .card:not(.sum) .w { display:none; }
+    .dash .card:not(.sum) .l { font-size:.88rem; }
+    .dash .card .new { padding:2px 7px; }
+  }
   .dash .card .new { display:inline-flex; align-items:center; gap:5px; font-size:.74rem; font-weight:600; padding:2px 8px; border-radius:999px; background:#f1ece0; color:var(--muted); white-space:nowrap; }
   .dash .card .new i { width:7px; height:7px; border-radius:50%; background:#c9c2ae; }
   .dash .card.hot .new { background:#c62828; color:#fff; }
