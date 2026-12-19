@@ -227,12 +227,18 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .mx-d textarea { height:84px; resize:vertical; }
   .dash .mx-who, .dash .mx-info { background:#fbf9f2; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:0 0 10px; font-size:.88rem; word-break:break-word; }
   .dash .mx-who dl { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; margin:0; } .dash .mx-who dt { color:var(--muted); } .dash .mx-who dd { margin:0; white-space:pre-wrap; }
-  .dash .mx-hist { margin:0 0 10px; display:grid; gap:6px; }
-  .dash .mx-hist .hr { border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:.86rem; background:#fff; word-break:break-word; }
-  .dash .mx-hist .hr.o { border-left:5px solid #1d7a3e; } .dash .mx-hist .hr.d { border-left:5px solid #d9a21b; background:#fffaf0; } .dash .mx-hist .hr.cur { box-shadow:0 0 0 2px rgba(203,164,77,.5); }
-  .dash .mx-hist .hr b { color:var(--green); } .dash .mx-hist .hr small { color:var(--muted); display:block; }
-  .dash .mx-hist .hr q { display:block; font-weight:600; color:var(--ink); quotes:none; margin-top:2px; }
-  .dash .mx-hist h4 { margin:0; font-size:.86rem; color:var(--muted); font-weight:600; }
+  .dash .mx-hist { margin:0 0 12px; display:grid; gap:8px; }
+  .dash .mx-hist h4 { margin:0; font-size:.92rem; color:var(--green); font-weight:800; }
+  .dash .mx-hist .hr { border-radius:12px; padding:8px 12px 10px; font-size:.86rem; word-break:break-word; border:2px solid; }
+  .dash .mx-hist .hr.o { background:#e6f4ea; border-color:#1d7a3e; }
+  .dash .mx-hist .hr.d { background:#fff4d6; border-color:#d9a21b; }
+  .dash .mx-hist .hr.cur { box-shadow:0 0 0 3px rgba(203,164,77,.55); }
+  .dash .mx-hist .hr b { display:block; font-size:.92rem; }
+  .dash .mx-hist .hr.o b { color:#14642f; } .dash .mx-hist .hr.d b { color:#7a5a00; }
+  .dash .mx-hist .hr small { display:block; color:#5b6470; margin:1px 0 6px; }
+  .dash .mx-hist .hr q { display:block; quotes:none; background:#fff; border-radius:8px; border-left:6px solid; padding:7px 10px; font-size:1.02rem; font-weight:700; color:#12221a; white-space:pre-wrap; }
+  .dash .mx-hist .hr.o q { border-left-color:#1d7a3e; } .dash .mx-hist .hr.d q { border-left-color:#d9a21b; }
+  .dash .mx-hist .hr q.none { font-weight:500; font-size:.88rem; color:#7a8088; }
   .dash .mx-err { color:#a4341f; font-size:.88rem; margin:0 0 6px; min-height:1em; }
   .dash .mx-btns { display:grid; gap:8px; }
   .dash .mx-btns button { font:inherit; font-weight:700; min-height:46px; border-radius:999px; border:0; cursor:pointer; }
@@ -425,10 +431,10 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     const hist = D('mx-hist'); hist.replaceChildren();
     const done0 = MXS[k].steps.map((q, j) => ({ q, j, x: l.steps?.[String(j + 1)] })).filter((e) => e.x);
     if (done0.length) {
-      hist.append(el('h4', undefined, 'สิ่งที่ทำไว้แล้ว (' + done0.length + ' ขั้น)'));
+      hist.append(el('h4', undefined, '📝 สิ่งที่ทำไว้แล้ว (' + done0.length + ' ขั้น)'));
       done0.forEach(({ q, j, x }) => {
         const r = el('div', 'hr ' + x.s + (j === i ? ' cur' : '')); r.append(el('b', undefined, 'ขั้น ' + (j + 1) + ' ' + q.t + (x.s === 'o' ? ' ✓' : ' (แบบร่าง)')), el('small', undefined, fmt(x.at)));
-        r.append(el('q', undefined, x.note ? '“' + x.note + '”' : 'ไม่มีข้อความบันทึก')); hist.append(r);
+        r.append(el('q', x.note ? undefined : 'none', x.note ? x.note : 'ไม่มีข้อความบันทึก')); hist.append(r);
       });
     }
     const info = D('mx-info'); info.replaceChildren();
