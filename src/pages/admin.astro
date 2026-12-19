@@ -54,6 +54,9 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
           </div>
         </div>
         <details class="legend"><summary>ความหมายของตัวเลข</summary><p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง · ตัวแทนเอเจนต์ = ใบสมัครเป็นเอเจนต์ (รอตรวจ / กำลังตรวจ)</p></details>
+        <dialog id="sheet" class="sheet" aria-labelledby="sh-t">
+          <div class="sh-h"><b id="sh-t">รายการ</b><button type="button" id="sh-x" aria-label="ปิดหน้ารายการ">✕ ปิด</button></div>
+          <div class="sh-b">
         {kinds.map((x, i) => (
           <section class="panel" data-panel={x.k} hidden={i !== 0}>
             <h2 class={MX.includes(x.k) ? 'sr' : ''}>{x.t}</h2>
@@ -80,6 +83,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             </>)}
           </section>
         ))}
+          </div>
+        </dialog>
         <dialog id="mx-d" class="mx-d">
           <form method="dialog" onsubmit="return false">
             <h3 id="mx-dt"></h3>
@@ -195,6 +200,14 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
   /* tick-matrix (buy / rent) */
   .hero.sub.cm { padding:12px 0 14px; } .hero.sub.cm h1 { margin:0; font-size:1.45rem; } .hero.sub.cm .lead { display:none; }
+  .dash .sheet { border:0; padding:0; margin:auto 0 0; width:100%; max-width:none; height:94vh; height:94dvh; max-height:none; border-radius:18px 18px 0 0; background:var(--bg,#faf8f1); box-shadow:0 -8px 40px rgba(0,0,0,.35); overflow:hidden; }
+  .dash .sheet[open] { display:flex; flex-direction:column; }
+  .dash .sheet::backdrop { background:rgba(0,0,0,.5); }
+  .dash .sh-h { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:var(--green); color:#fff; flex:none; }
+  .dash .sh-h b { font-size:1.1rem; }
+  .dash .sh-h button { font:inherit; font-weight:700; min-height:44px; padding:0 18px; border-radius:999px; border:0; background:var(--gold); color:var(--green); cursor:pointer; }
+  .dash .sh-b { overflow:auto; padding:12px 12px 24px; flex:1; -webkit-overflow-scrolling:touch; }
+  .dash .sh-b .panel { margin:0; }
   .dash .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .dash .pdpa { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; margin:0 0 6px; font-size:.84rem; line-height:1.35; }
   .dash .pdpa > span { flex:1 1 0; min-width:0; }
@@ -309,8 +322,15 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         var k = c.getAttribute('data-k');
         cards.forEach(function (x) { x.setAttribute('aria-selected', String(x === c)); });
         panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== k; });
+        var sh = document.getElementById('sheet'), t = c.querySelector('.l');
+        document.getElementById('sh-t').textContent = t ? t.textContent : '';
+        if (sh && !sh.open) sh.showModal();
+        var b = sh && sh.querySelector('.sh-b'); if (b) b.scrollTop = 0;
       });
     });
+    var sh = document.getElementById('sheet');
+    document.getElementById('sh-x').addEventListener('click', function () { sh.close(); });
+    sh.addEventListener('click', function (e) { if (e.target === sh) sh.close(); });
   })();
 </script>
 
