@@ -38,6 +38,7 @@ const ogImage = SITE + '/brand/og-image.png';
           if (q === '1') { localStorage.setItem('boaz_admin', '1'); localStorage.removeItem('boaz_view'); }
           if (q === '0') { localStorage.removeItem('boaz_admin'); localStorage.removeItem('boaz_view'); }
           if (localStorage.getItem('boaz_signed') === '1') document.documentElement.classList.add('sin');
+          if (localStorage.getItem('boaz_signed') === '1' && localStorage.getItem('boaz_owner') === '1') document.documentElement.classList.add('own');
           if (localStorage.getItem('boaz_admin') === '1') {
             document.documentElement.classList.add('adm');
             if (localStorage.getItem('boaz_view') === 'visitor') document.documentElement.classList.add('pv');
@@ -332,6 +333,6 @@ const ogImage = SITE + '/brand/og-image.png';
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
     </script>
-    <script>import '../scripts/account.ts'; import '../scripts/adminnotes.ts';</script>
+    <script>import '../scripts/account.ts'; import '../scripts/adminnotes.ts'; import '../scripts/owner.ts';</script>
   </body>
 </html>

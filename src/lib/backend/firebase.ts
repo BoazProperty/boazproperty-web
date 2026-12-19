@@ -1,5 +1,5 @@
 import { firebaseConfig } from './config';
-import { BackendAuthError, type AuthApi, type AuthErrorCode, type AuthUser, type Backend, type Profile, type ProfileApi } from './types';
+import { BackendAuthError, type AccessApi, type AuthApi, type AuthErrorCode, type AuthUser, type Backend, type Profile, type ProfileApi } from './types';
 
 // The SDK is loaded on demand so pages that never touch accounts do not download it.
 let sdk: Promise<{ a: typeof import('firebase/auth'); auth: import('firebase/auth').Auth; app: import('firebase/app').FirebaseApp }> | null = null;
@@ -133,4 +133,19 @@ const profile: ProfileApi = {
   },
 };
 
-export const firebaseBackend: Backend = { auth, profile };
+// Owner check: config/owner can be read only by the uid stored inside it (see firestore.rules), so a successful read = owner.
+const access: AccessApi = {
+  async isOwner() {
+    const { app, auth } = await load(); const f = await import('firebase/firestore');
+    const u = auth.currentUser; if (!u) return false;
+    try {
+      const s = await f.getDoc(f.doc(f.getFirestore(app), 'config', 'owner'));
+      return s.exists() && s.data()?.uid === u.uid;
+    } catch (e) {
+      if ((e as { code?: string })?.code === 'permission-denied') return false; // not the owner (or no owner document yet)
+      throw e;
+    }
+  },
+};
+
+export const firebaseBackend: Backend = { auth, profile, access };

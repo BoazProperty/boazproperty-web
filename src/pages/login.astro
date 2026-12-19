@@ -165,6 +165,7 @@ const eyeOn = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
     mark(!!u);
     $('outbox').hidden = !!u; $('acct').hidden = !u;
     if (!u) return;
+    if (($('msg').textContent ?? '').startsWith('กำลังเปิดหน้าต่าง Google')) say('');
     $('a-email').textContent = u.email;
     $('a-state').textContent = u.emailVerified
       ? '✔ ยืนยันอีเมลแล้ว · E-mail verified'

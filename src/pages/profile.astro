@@ -23,6 +23,7 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
       </div>
       <div id="loading" class="card">กำลังโหลด… · Loading…</div>
       <div id="pf" hidden>
+        <p class="role" id="p-role" hidden>บทบาท: เจ้าของ · Role: Owner (ตรวจสอบกับเซิร์ฟเวอร์แล้ว)</p>
         <section class="card">
           <h2>รูปโปรไฟล์ · Photo</h2>
           <div class="avrow">
@@ -117,6 +118,7 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
   .msg { margin:0 0 12px; max-width:520px; padding:12px 14px; border-radius:10px; background:#eef2ef; font-weight:600; scroll-margin-top:90px; }
   .msg:empty { display:none; }
   .msg.err { color:#8c1d18; background:#fdecea; border-left:4px solid #b3261e; }
+  .role { display:inline-block; margin:0 0 12px; padding:4px 12px; border-radius:999px; background:#f1ece0; border:1px solid var(--gold); color:var(--green); font-weight:700; font-size:.9rem; }
   .msg.ok { color:#14502b; background:#e6f4ea; border-left:4px solid #1b6b3a; }
 </style>
 <script>
@@ -170,6 +172,7 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
       paintPhoto();
     } catch (e) { if (e instanceof BackendAuthError && e.code === 'permission-denied') say(ERR['permission-denied'], 'err'); }
   }
+  document.addEventListener('boaz:owner', (e) => { $('p-role').hidden = !((e as CustomEvent).detail?.owner); });
   backend.auth.onChange((u) => {
     if (u) { void show(u); return; }
     try { localStorage.removeItem('boaz_signed'); } catch { /* ignore */ }

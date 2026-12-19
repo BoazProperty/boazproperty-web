@@ -24,7 +24,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     </section>
     <div class="wrap content">
       <div class="gate">
-        <p class="note">หน้านี้สำหรับทีมงาน ต้องเข้าสู่ระบบแอดมินก่อนจึงจะเห็นแดชบอร์ด</p>
+        <p class="note" id="gstat">หน้านี้สำหรับเจ้าของและทีมงาน ต้องเข้าสู่ระบบด้วยบัญชีที่ได้รับสิทธิ์ ระบบจะตรวจสิทธิ์กับเซิร์ฟเวอร์ทุกครั้งที่เปิดหน้า</p>
         <p class="more"><a class="btn" href="/login/">เข้าสู่ระบบ</a></p>
       </div>
       <div class="dash">
@@ -79,8 +79,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
 </Base>
 <style is:inline>
   .dash { display:none; }
-  html.adm:not(.pv) .dash { display:block; }
-  html.adm:not(.pv) .gate { display:none; }
+  html.own:not(.pv) .dash { display:block; }
+  html.own:not(.pv) .gate { display:none; }
   .dash .warn { margin-top:0; }
   .dash .card.sum { grid-column:1/-1; cursor:default; background:var(--green); border-color:var(--green); }
   .dash .card.sum .l, .dash .card.sum .stats, .dash .card.sum .stats b { color:#fff; }
@@ -117,6 +117,15 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash td.empty { text-align:center; color:var(--muted); padding:28px 12px; }
   .dash .hint { color:var(--muted); font-size:.88rem; margin:8px 2px 0; }
 </style>
+<script is:inline>
+  document.addEventListener('boaz:owner', function (e) {
+    var g = document.getElementById('gstat'); if (!g || !e.detail) return;
+    var signed = false; try { signed = localStorage.getItem('boaz_signed') === '1'; } catch (x) {}
+    if (e.detail.owner) g.textContent = 'ตรวจสิทธิ์แล้ว: เจ้าของ';
+    else if (!e.detail.checked) g.textContent = 'ตรวจสิทธิ์ไม่สำเร็จ (เครือข่ายขัดข้อง) กรุณาลองรีเฟรชหน้านี้';
+    else if (signed) g.textContent = 'บัญชีนี้ยังไม่มีสิทธิ์เข้าแดชบอร์ด (ต้องยืนยันอีเมลและเป็นบัญชีที่เจ้าของกำหนดไว้)';
+  });
+</script>
 <script is:inline>
   (function () {
     // Counts per request type. null = not connected yet (shows "—"). The back office will call

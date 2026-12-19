@@ -29,4 +29,10 @@ export interface ProfileApi {
   get(uid: string): Promise<Profile>;
   save(uid: string, p: Partial<Profile>): Promise<void>;
 }
-export interface Backend { auth: AuthApi; profile: ProfileApi }
+/** Role checks answered by the server (the database rules decide; the browser only asks). */
+export interface AccessApi {
+  /** true only for the account saved as the site owner. Rejects on network problems so callers can keep the last known state. */
+  isOwner(): Promise<boolean>;
+}
+
+export interface Backend { auth: AuthApi; profile: ProfileApi; access: AccessApi }
