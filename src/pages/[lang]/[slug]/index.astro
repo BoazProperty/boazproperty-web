@@ -21,7 +21,7 @@ const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 's
 <Base title={p.title} description={p.description} path={path} lang={lang} slug={slug}>
   <SiteHeader lang={lang} slug={slug} />
   <main>
-    <section class="hero sub">
+    <section class={slug === 'contact' ? 'hero sub compact' : 'hero sub'}>
       <div class="wrap">
         <h1>{p.h1}</h1>
         <p class="lead">{p.lead}</p>
