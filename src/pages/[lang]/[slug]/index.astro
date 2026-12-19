@@ -15,7 +15,7 @@ const t = UI_TEXT[lang.code];
 const p = PAGES[lang.code][slug];
 const path = `/${lang.code}/${slug}/`;
 const isValues = slug === 'about';
-const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'contact' ? 'other' : null;
+const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'sell' ? 'sell' : slug === 'lease' ? 'lease' : slug === 'contact' ? 'other' : null;
 ---
 <Base title={p.title} description={p.description} path={path} lang={lang} slug={slug}>
   <SiteHeader lang={lang} slug={slug} />
@@ -39,7 +39,7 @@ const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'c
       ))}
       {formKind && <LeadForm lang={lang} kind={formKind} />}
       {p.note && <p class="note">{p.note}</p>}
-      {slug !== 'contact' && <p class="more"><a class="btn" href={`/${lang.code}/contact/`}>{t.nav[6]}</a></p>}
+      {slug !== 'contact' && <p class="more"><a class="btn" href={`/${lang.code}/contact/`}>{t.nav[7]}</a></p>}
     </div>
   </main>
   <SiteFooter lang={lang} slug={slug} />

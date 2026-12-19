@@ -158,3 +158,51 @@ export const LEAD_TEXT: Record<LangCode, LeadText> = {
     },
   },
 };
+
+// Listing requests (ฝากขาย / ฝากเช่า): sign-in with a verified e-mail is required (enforced by the database rules too).
+export interface ListText {
+  title: { sell: string; lease: string }; intro: string; ptype: string; area: string; price: string;
+  gateLogin: string; gateVerify: string; btnLogin: string; btnProfile: string; areaErr: string;
+}
+export const LIST_TEXT: Record<LangCode, ListText> = {
+  th: { title: { sell: 'ฝากขาย: บอกข้อมูลทรัพย์ของคุณ', lease: 'ฝากเช่า: บอกข้อมูลทรัพย์ของคุณ' },
+    intro: 'ฝากขายและฝากเช่าต้องเข้าสู่ระบบด้วยอีเมลที่ยืนยันแล้ว เพื่อให้ทีมงานตรวจสอบและติดต่อกลับได้ถูกต้อง ทีมงานจะตรวจก่อนเผยแพร่ทุกประกาศ',
+    ptype: 'ประเภททรัพย์ เช่น บ้าน คอนโด วิลล่า ที่ดิน (ไม่บังคับ)', area: 'ที่ตั้งหรือทำเลของทรัพย์', price: 'ราคาที่ต้องการ เป็นบาท (ไม่บังคับ)',
+    gateLogin: 'กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อน แล้วกลับมากรอกที่หน้านี้', gateVerify: 'กรุณายืนยันอีเมลของบัญชีที่หน้าโปรไฟล์ก่อน แล้วกลับมากรอกที่หน้านี้',
+    btnLogin: 'เข้าสู่ระบบ / สมัครสมาชิก', btnProfile: 'ไปหน้าโปรไฟล์', areaErr: 'กรุณากรอกที่ตั้งหรือทำเลของทรัพย์' },
+  en: { title: { sell: 'List for Sale: tell us about your property', lease: 'List for Rent: tell us about your property' },
+    intro: 'Listing for sale or rent requires signing in with a verified e-mail so the team can check and contact you correctly. Every listing is reviewed before it is published.',
+    ptype: 'Property type, e.g. house, condo, villa, land (optional)', area: 'Location or area of the property', price: 'Asking price in THB (optional)',
+    gateLogin: 'Please sign in or sign up first, then come back to this page.', gateVerify: 'Please verify your account e-mail on the profile page first, then come back to this page.',
+    btnLogin: 'Sign in / Sign up', btnProfile: 'Go to profile', areaErr: 'Please enter the location or area of the property.' },
+  ru: { title: { sell: 'Продать: расскажите об объекте', lease: 'Сдать в аренду: расскажите об объекте' },
+    intro: 'Для размещения на продажу или в аренду нужно войти с подтверждённой эл. почтой, чтобы команда могла проверить и связаться с вами. Каждое объявление проверяется перед публикацией.',
+    ptype: 'Тип объекта: дом, кондо, вилла, земля (необязательно)', area: 'Расположение или район объекта', price: 'Желаемая цена в батах (необязательно)',
+    gateLogin: 'Сначала войдите или зарегистрируйтесь, затем вернитесь на эту страницу.', gateVerify: 'Сначала подтвердите эл. почту аккаунта в профиле, затем вернитесь на эту страницу.',
+    btnLogin: 'Войти / Регистрация', btnProfile: 'Перейти в профиль', areaErr: 'Укажите расположение или район объекта.' },
+  zh: { title: { sell: '委托出售：介绍您的房产', lease: '委托出租：介绍您的房产' },
+    intro: '委托出售或出租需要使用已验证的邮箱登录，以便团队核实并正确联系您。每条房源在发布前都会经过审核。',
+    ptype: '房产类型，如住宅、公寓、别墅、土地（选填）', area: '房产所在位置或区域', price: '期望价格，泰铢（选填）',
+    gateLogin: '请先登录或注册，然后回到此页面填写。', gateVerify: '请先在个人资料页验证账号邮箱，然后回到此页面填写。',
+    btnLogin: '登录 / 注册', btnProfile: '前往个人资料', areaErr: '请填写房产的位置或区域。' },
+  de: { title: { sell: 'Verkaufen: Angaben zu Ihrer Immobilie', lease: 'Vermieten: Angaben zu Ihrer Immobilie' },
+    intro: 'Für Verkauf oder Vermietung ist die Anmeldung mit bestätigter E-Mail nötig, damit das Team prüfen und Sie richtig kontaktieren kann. Jedes Inserat wird vor der Veröffentlichung geprüft.',
+    ptype: 'Objektart, z. B. Haus, Eigentumswohnung, Villa, Grundstück (optional)', area: 'Lage oder Gegend der Immobilie', price: 'Gewünschter Preis in THB (optional)',
+    gateLogin: 'Bitte zuerst anmelden oder registrieren und dann auf diese Seite zurückkehren.', gateVerify: 'Bitte zuerst die E-Mail Ihres Kontos im Profil bestätigen und dann hierher zurückkehren.',
+    btnLogin: 'Anmelden / Registrieren', btnProfile: 'Zum Profil', areaErr: 'Bitte Lage oder Gegend der Immobilie angeben.' },
+  no: { title: { sell: 'Selge: fortell om eiendommen', lease: 'Leie ut: fortell om eiendommen' },
+    intro: 'For å selge eller leie ut må du logge inn med bekreftet e-post, slik at teamet kan kontrollere og kontakte deg riktig. Hver annonse kontrolleres før publisering.',
+    ptype: 'Type eiendom, f.eks. hus, leilighet, villa, tomt (valgfritt)', area: 'Beliggenhet eller område', price: 'Ønsket pris i THB (valgfritt)',
+    gateLogin: 'Logg inn eller registrer deg først, og kom så tilbake til denne siden.', gateVerify: 'Bekreft e-posten til kontoen på profilsiden først, og kom så tilbake hit.',
+    btnLogin: 'Logg inn / Registrer', btnProfile: 'Gå til profil', areaErr: 'Oppgi beliggenhet eller område.' },
+  fr: { title: { sell: 'Vendre : décrivez votre bien', lease: 'Mettre en location : décrivez votre bien' },
+    intro: 'Pour vendre ou louer, connectez-vous avec un e-mail vérifié afin que l’équipe puisse vérifier et vous contacter correctement. Chaque annonce est examinée avant publication.',
+    ptype: 'Type de bien : maison, condo, villa, terrain (facultatif)', area: 'Localisation ou zone du bien', price: 'Prix souhaité en THB (facultatif)',
+    gateLogin: 'Connectez-vous ou inscrivez-vous d’abord, puis revenez sur cette page.', gateVerify: 'Vérifiez d’abord l’e-mail de votre compte sur la page profil, puis revenez ici.',
+    btnLogin: 'Connexion / Inscription', btnProfile: 'Aller au profil', areaErr: 'Indiquez la localisation ou la zone du bien.' },
+  it: { title: { sell: 'Vendi: descrivi il tuo immobile', lease: 'Dai in affitto: descrivi il tuo immobile' },
+    intro: 'Per vendere o affittare serve accedere con un’e-mail verificata, così il team può controllare e contattarti correttamente. Ogni annuncio viene esaminato prima della pubblicazione.',
+    ptype: 'Tipo di immobile: casa, condominio, villa, terreno (facoltativo)', area: 'Posizione o zona dell’immobile', price: 'Prezzo desiderato in THB (facoltativo)',
+    gateLogin: 'Accedi o registrati prima, poi torna a questa pagina.', gateVerify: 'Verifica prima l’e-mail dell’account nella pagina profilo, poi torna qui.',
+    btnLogin: 'Accedi / Registrati', btnProfile: 'Vai al profilo', areaErr: 'Inserisci la posizione o la zona dell’immobile.' },
+};

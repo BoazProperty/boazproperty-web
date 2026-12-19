@@ -59,10 +59,10 @@ export const it: PageSet = {
     note: 'Il servizio di messa in vendita non è ancora aperto. I dettagli sulle commissioni saranno annunciati all’apertura.',
   },
   rent: {
-    title: 'Affittare immobili in Thailandia | BOAZ PROPERTY',
-    description: 'Trova case, appartamenti e ville in affitto in Thailandia, o metti in affitto il tuo immobile tramite gli agenti verificati di BOAZ PROPERTY.',
-    h1: 'Affittare e dare in affitto',
-    lead: 'Gli inquilini cercano per zona e budget; i proprietari mettono in affitto il loro immobile tramite agenti verificati.',
+    title: 'Voglio affittare un immobile in Thailandia | BOAZ PROPERTY',
+    description: 'Trova case, appartamenti e ville in affitto in Thailandia e contatta il team di BOAZ PROPERTY tramite agenti verificati.',
+    h1: 'Voglio affittare un immobile in Thailandia',
+    lead: 'Gli inquilini cercano per zona e budget; il team di BOAZ PROPERTY aiuta nel contatto.',
     sections: [
       {
         h2: 'Per gli inquilini',
@@ -72,8 +72,16 @@ export const it: PageSet = {
           'Invia una richiesta di visita e il team aiuta a coordinare.',
         ],
       },
+    ],
+    note: 'Gli annunci di affitto non sono ancora aperti. I contratti di locazione e le relative condizioni vanno esaminati da un professionista legale.',
+  },
+  lease: {
+    title: 'Dare in affitto un immobile in Thailandia | BOAZ PROPERTY',
+    description: 'Metti in affitto la tua casa, appartamento o villa tramite gli agenti verificati di BOAZ PROPERTY. Ogni annuncio è esaminato prima della pubblicazione.',
+    h1: 'Dai in affitto il tuo immobile con noi',
+    lead: 'I proprietari mettono in affitto il loro immobile tramite agenti verificati; il team esamina ogni annuncio prima della pubblicazione.',
+    sections: [
       {
-        id: 'owners',
         h2: 'Per i proprietari che vogliono affittare',
         items: [
           'Pubblica il tuo immobile in affitto tramite un agente, con dettagli chiari.',

@@ -59,10 +59,10 @@ export const no: PageSet = {
     note: 'Tjenesten for utlegging er ikke åpnet ennå. Informasjon om gebyrer kunngjøres når tjenesten åpner.',
   },
   rent: {
-    title: 'Lei bolig i Thailand | BOAZ PROPERTY',
-    description: 'Finn hus, leiligheter og villaer til leie i Thailand, eller legg ut eiendommen din for utleie via kontrollerte meglere i BOAZ PROPERTY.',
-    h1: 'Leie og utleie av eiendom',
-    lead: 'Leietakere søker etter område og budsjett; eiere legger ut eiendom for utleie via kontrollerte meglere.',
+    title: 'Jeg vil leie bolig i Thailand | BOAZ PROPERTY',
+    description: 'Finn hus, leiligheter og villaer til leie i Thailand og ta kontakt via teamet i BOAZ PROPERTY og kontrollerte meglere.',
+    h1: 'Jeg vil leie eiendom i Thailand',
+    lead: 'Leietakere søker etter område og budsjett; teamet i BOAZ PROPERTY hjelper med kontakten.',
     sections: [
       {
         h2: 'For leietakere',
@@ -72,8 +72,16 @@ export const no: PageSet = {
           'Send en visningsforespørsel, så hjelper teamet med koordineringen.',
         ],
       },
+    ],
+    note: 'Utleieannonser er ikke åpnet ennå. Leieavtaler og vilkår bør gjennomgås av en juridisk fagperson.',
+  },
+  lease: {
+    title: 'Leie ut eiendom i Thailand | BOAZ PROPERTY',
+    description: 'Legg ut huset, leiligheten eller villaen din for utleie via kontrollerte meglere i BOAZ PROPERTY. Hver annonse kontrolleres før publisering.',
+    h1: 'Leie ut eiendommen din hos oss',
+    lead: 'Eiere legger ut eiendom for utleie via kontrollerte meglere; teamet kontrollerer hver annonse før publisering.',
+    sections: [
       {
-        id: 'owners',
         h2: 'For eiere som vil leie ut',
         items: [
           'Legg ut eiendommen for utleie via en megler med tydelige detaljer.',

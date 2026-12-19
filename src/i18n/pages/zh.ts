@@ -59,10 +59,10 @@ export const zh: PageSet = {
     note: '挂牌服务尚未开放。服务费用细节将在开放时公布。',
   },
   rent: {
-    title: '在泰国租房 | BOAZ PROPERTY',
-    description: '在泰国寻找出租的房屋、公寓和别墅，或通过 BOAZ PROPERTY 经过审核的经纪人出租您的房产。',
-    h1: '租房与出租房产',
-    lead: '租客可按区域和预算搜索，业主可通过经过审核的经纪人发布出租信息。',
+    title: '我想在泰国租房 | BOAZ PROPERTY',
+    description: '在泰国寻找出租的房屋、公寓和别墅，并通过 BOAZ PROPERTY 团队与经过审核的经纪人联系，我们协助您沟通。',
+    h1: '我想租赁泰国房产',
+    lead: '租客可按区域和预算搜索，并通过 BOAZ PROPERTY 团队协助联系。',
     sections: [
       {
         h2: '面向租客',
@@ -72,8 +72,16 @@ export const zh: PageSet = {
           '提交看房申请，团队协助安排。',
         ],
       },
+    ],
+    note: '出租房源暂未开放。租赁合同及相关条款应由法律专业人士审阅。',
+  },
+  lease: {
+    title: '委托出租泰国房产 | BOAZ PROPERTY',
+    description: '通过 BOAZ PROPERTY 经过审核的经纪人委托出租您的房屋、公寓或别墅，每条房源在发布前都会经过团队审核。',
+    h1: '委托我们出租您的房产',
+    lead: '业主通过经过审核的经纪人发布出租信息，团队在发布前审核每条房源。',
+    sections: [
       {
-        id: 'owners',
         h2: '面向想出租的业主',
         items: [
           '通过经纪人发布清晰详细的出租信息。',

@@ -6,9 +6,9 @@ const lang = langByCode('th')!;
 const kinds = [
   { k: 'buy', t: 'ต้องการซื้อ' },
   { k: 'rent', t: 'ต้องการเช่า' },
-  { k: 'viewing', t: 'นัดชมทรัพย์' },
   { k: 'sell', t: 'ฝากขาย' },
   { k: 'lease', t: 'ฝากเช่า' },
+  { k: 'viewing', t: 'นัดชมทรัพย์' },
   { k: 'other', t: 'ติดต่อทั่วไป' },
   { k: 'agent', t: 'ตัวแทนเอเจนต์', pending: 'รอตรวจ', doing: 'กำลังตรวจ', unreadTip: 'ใบสมัครใหม่ ยังไม่เปิดอ่าน', cols: ['วันที่สมัคร', 'ชื่อ', 'ช่องทางติดต่อ', 'พื้นที่ที่ดูแล', 'เอกสาร', 'สถานะ', 'ผู้ตรวจ'], hint: 'สถานะที่วางแผนไว้: ส่งใบสมัคร → ตรวจเอกสาร → อนุมัติ (ออกรหัสเอเจนต์ BZ-xxxx) / ไม่อนุมัติ' },
 ];
@@ -224,7 +224,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         const d = el('td', undefined, fmt(l.createdAt)); tr.append(d);
         const n = el('td', undefined, l.contact.name); if (l.isTest) n.append(el('span', 'tag t', 'ทดสอบ')); tr.append(n);
         tr.append(contactCell(l));
-        const what = [l.payload.area, l.payload.budgetMax ? 'งบ ≤ ' + l.payload.budgetMax.toLocaleString('th-TH') : '', l.payload.message ? l.payload.message.slice(0, 60) : ''].filter(Boolean).join(' · ');
+        const what = [l.payload.propertyType, l.payload.area, l.payload.askingPrice ? 'ราคา ' + l.payload.askingPrice.toLocaleString('th-TH') : '', l.payload.budgetMax ? 'งบ ≤ ' + l.payload.budgetMax.toLocaleString('th-TH') : '', l.payload.message ? l.payload.message.slice(0, 60) : ''].filter(Boolean).join(' · ');
         tr.append(el('td', undefined, what || '—'));
         tr.append(el('td', undefined, (l.contact.lang || '—').toUpperCase()));
         tr.append(el('td', undefined, ST[l.status] + (l.result ? ' · ' + (RS[l.result] ?? l.result) : '')));
@@ -248,7 +248,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     const dl = el('dl');
     const add = (k: string, v: string) => { dl.append(el('dt', undefined, k), el('dd', undefined, v)); };
     add('ชื่อ', l.contact.name); if (l.contact.phone) add('โทร', l.contact.phone); if (l.contact.email) add('อีเมล', l.contact.email); if (l.contact.line) add('LINE', l.contact.line);
-    if (l.payload.area) add('ทำเล', l.payload.area); if (l.payload.budgetMax) add('งบสูงสุด', l.payload.budgetMax.toLocaleString('th-TH') + ' บาท'); if (l.payload.message) add('ข้อความ', l.payload.message);
+    if (l.payload.propertyType) add('ประเภททรัพย์', l.payload.propertyType); if (l.payload.area) add('ทำเล', l.payload.area); if (l.payload.askingPrice) add('ราคาที่ต้องการ', l.payload.askingPrice.toLocaleString('th-TH') + ' บาท'); if (l.payload.budgetMax) add('งบสูงสุด', l.payload.budgetMax.toLocaleString('th-TH') + ' บาท'); if (l.payload.message) add('ข้อความ', l.payload.message);
     add('ผู้ส่ง', l.createdByUid ? 'สมาชิก (ล็อกอิน)' : 'ผู้เยี่ยมชม (ไม่ได้ล็อกอิน)');
     add('ความยินยอม PDPA', 'รับนโยบายเวอร์ชัน ' + l.consentVersion + ' เมื่อ ' + fmt(l.consentAt) + ' · การตลาด: ' + (l.marketing ? 'ยินยอม' : 'ไม่ยินยอม'));
     dd.append(dl);

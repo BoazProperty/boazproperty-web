@@ -1,19 +1,30 @@
 ---
 import type { Lang } from '../i18n/langs';
 import { LAUNCHED } from '../i18n/langs';
-import { LEAD_TEXT } from '../i18n/leadform';
+import { LEAD_TEXT, LIST_TEXT } from '../i18n/leadform';
 import { POLICY_VERSION } from '../i18n/legal';
 
-interface Props { lang: Lang; kind: 'buy' | 'rent' | 'other' }
+interface Props { lang: Lang; kind: 'buy' | 'rent' | 'other' | 'sell' | 'lease' }
 const { lang, kind } = Astro.props;
 const t = LEAD_TEXT[lang.code];
-const wide = kind !== 'other';
+const listing = kind === 'sell' || kind === 'lease';
+const L = LIST_TEXT[lang.code];
+const wide = kind === 'buy' || kind === 'rent';
+const title = listing ? L.title[kind as 'sell' | 'lease'] : t.title[kind as 'buy' | 'rent' | 'other'];
+const errs = { ...t.err, area: L.areaErr };
 ---
-<section class="block leadform" id="request"
-  data-kind={kind} data-lang={lang.code} data-v={POLICY_VERSION} data-test={LAUNCHED ? '0' : '1'} data-err={JSON.stringify(t.err)}>
-  <h2>{t.title[kind]}</h2>
-  <p>{t.intro}</p>
-  <form novalidate autocomplete="on">
+<section class="block leadform" id={kind === 'lease' ? 'lease' : 'request'} data-listing={listing ? '1' : '0'}
+  data-kind={kind} data-lang={lang.code} data-v={POLICY_VERSION} data-test={LAUNCHED ? '0' : '1'} data-err={JSON.stringify(errs)}>
+  <h2>{title}</h2>
+  <p>{listing ? L.intro : t.intro}</p>
+  {listing && (
+    <div class="lf-gate">
+      <p class="lf-gmsg" data-login={L.gateLogin} data-verify={L.gateVerify}>{L.gateLogin}</p>
+      <a class="btn lf-glogin" href="/login/">{L.btnLogin}</a>
+      <a class="btn lf-gprofile" href="/profile/" hidden>{L.btnProfile}</a>
+    </div>
+  )}
+  <form novalidate autocomplete="on" hidden={listing}>
     <p class="lf-msg" role="status" aria-live="polite" hidden></p>
     <label>{t.name} *<input name="name" type="text" required maxlength="80" autocomplete="name" /></label>
     <p class="lf-hint">{t.hint}</p>
@@ -22,6 +33,9 @@ const wide = kind !== 'other';
     <label>{t.line}<input name="line" type="text" maxlength="60" autocapitalize="off" spellcheck="false" /></label>
     {wide && <label>{t.area}<input name="area" type="text" maxlength="120" /></label>}
     {wide && <label>{t.budget}<input name="budget" type="text" inputmode="numeric" maxlength="14" /></label>}
+    {listing && <label>{L.ptype}<input name="ptype" type="text" maxlength="40" /></label>}
+    {listing && <label>{L.area} *<input name="area" type="text" maxlength="120" required /></label>}
+    {listing && <label>{L.price}<input name="price" type="text" inputmode="numeric" maxlength="14" /></label>}
     <label>{t.message}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
     <div class="lf-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
     <label class="chk"><input type="checkbox" name="consent" /> <span>{t.consent[0]} <a href={`/${lang.code}/privacy/`} target="_blank" rel="noopener">{t.consent[1]}</a> {t.consent[2]}</span></label>
@@ -46,6 +60,8 @@ const wide = kind !== 'other';
   .leadform label.chk input { margin-top:4px; width:18px; height:18px; flex:none; }
   .leadform .lf-trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .leadform .lf-msg { margin:0; padding:10px 12px; border-radius:10px; background:#fbeaea; color:#7a1f1f; font-size:.92rem; }
+  .leadform .lf-gate { max-width:560px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:#fff; display:grid; gap:10px; justify-items:start; }
+  .leadform .lf-gate p { margin:0; }
   .leadform .lf-done { max-width:560px; padding:16px; border:1px solid var(--gold); border-radius:12px; background:#fbf6e6; }
   .leadform .lf-ok { color:var(--green); margin:0 0 6px; }
   .leadform button[disabled] { opacity:.6; cursor:progress; }

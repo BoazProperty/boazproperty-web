@@ -46,7 +46,7 @@ export type LeadType = 'buy' | 'rent' | 'other' | 'viewing' | 'sell' | 'lease' |
 export type LeadStatus = 'new' | 'pending' | 'doing' | 'closed';
 export type LeadResult = 'won' | 'lost' | 'not_interested' | 'spam' | 'approved' | 'rejected';
 export type LeadContact = { name: string; phone?: string; email?: string; line?: string; lang?: string };
-export type LeadPayload = { listingId?: string; dealType?: 'buy' | 'rent'; propertyType?: string; area?: string; budgetMin?: number; budgetMax?: number; message?: string; preferredAt?: string };
+export type LeadPayload = { listingId?: string; dealType?: 'buy' | 'rent'; propertyType?: string; area?: string; budgetMin?: number; budgetMax?: number; askingPrice?: number; message?: string; preferredAt?: string };
 /** What a form sends. `user` = the signed-in person (if any) so the request is linked to their account. */
 export type LeadInput = {
   type: LeadType; contact: LeadContact; payload: LeadPayload;

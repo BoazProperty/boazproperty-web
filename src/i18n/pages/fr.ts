@@ -59,10 +59,10 @@ export const fr: PageSet = {
     note: 'Le service de mise en vente n’est pas encore ouvert. Les frais de service seront annoncés à l’ouverture.',
   },
   rent: {
-    title: 'Louer un bien en Thaïlande | BOAZ PROPERTY',
-    description: 'Trouvez maisons, appartements et villas à louer en Thaïlande, ou proposez votre bien en location via les agents vérifiés de BOAZ PROPERTY.',
-    h1: 'Louer et mettre en location',
-    lead: 'Les locataires cherchent par secteur et budget ; les propriétaires mettent leur bien en location via des agents vérifiés.',
+    title: 'Je veux louer un bien en Thaïlande | BOAZ PROPERTY',
+    description: 'Trouvez maisons, appartements et villas à louer en Thaïlande et contactez l’équipe BOAZ PROPERTY via des agents vérifiés.',
+    h1: 'Je veux louer un bien en Thaïlande',
+    lead: 'Les locataires cherchent par secteur et budget ; l’équipe BOAZ PROPERTY facilite la mise en relation.',
     sections: [
       {
         h2: 'Pour les locataires',
@@ -72,8 +72,16 @@ export const fr: PageSet = {
           'Envoyez une demande de visite et notre équipe aide à la coordination.',
         ],
       },
+    ],
+    note: 'Les annonces de location ne sont pas encore ouvertes. Les contrats de bail et conditions doivent être examinés par un professionnel du droit.',
+  },
+  lease: {
+    title: 'Mettre un bien en location en Thaïlande | BOAZ PROPERTY',
+    description: 'Proposez votre maison, appartement ou villa en location via les agents vérifiés de BOAZ PROPERTY. Chaque annonce est examinée avant publication.',
+    h1: 'Mettre votre bien en location avec nous',
+    lead: 'Les propriétaires mettent leur bien en location via des agents vérifiés ; l’équipe examine chaque annonce avant publication.',
+    sections: [
       {
-        id: 'owners',
         h2: 'Pour les propriétaires qui souhaitent louer',
         items: [
           'Publiez votre bien en location via un agent, avec des informations claires.',

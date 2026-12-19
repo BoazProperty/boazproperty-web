@@ -59,10 +59,10 @@ export const de: PageSet = {
     note: 'Der Inserierungsdienst ist noch nicht geöffnet. Angaben zu Servicegebühren werden mit dem Start bekannt gegeben.',
   },
   rent: {
-    title: 'Wohnungen und Häuser in Thailand mieten | BOAZ PROPERTY',
-    description: 'Finden Sie Häuser, Eigentumswohnungen und Villen zur Miete in Thailand oder vermieten Sie Ihre Immobilie über geprüfte Makler von BOAZ PROPERTY.',
-    h1: 'Mieten und Vermieten',
-    lead: 'Mieter suchen nach Gebiet und Budget; Eigentümer bieten ihre Immobilie über geprüfte Makler zur Miete an.',
+    title: 'Ich möchte in Thailand mieten | BOAZ PROPERTY',
+    description: 'Finden Sie Häuser, Eigentumswohnungen und Villen zur Miete in Thailand und nehmen Sie über das Team von BOAZ PROPERTY Kontakt auf.',
+    h1: 'Ich möchte eine Immobilie in Thailand mieten',
+    lead: 'Mieter suchen nach Gebiet und Budget; das Team von BOAZ PROPERTY unterstützt bei der Kontaktaufnahme.',
     sections: [
       {
         h2: 'Für Mieter',
@@ -72,8 +72,16 @@ export const de: PageSet = {
           'Senden Sie eine Besichtigungsanfrage; unser Team hilft bei der Abstimmung.',
         ],
       },
+    ],
+    note: 'Mietangebote sind noch nicht geöffnet. Mietverträge und Bedingungen sollten von einem Rechtsexperten geprüft werden.',
+  },
+  lease: {
+    title: 'Immobilie in Thailand vermieten lassen | BOAZ PROPERTY',
+    description: 'Bieten Sie Ihr Haus, Ihre Wohnung oder Villa über geprüfte Makler von BOAZ PROPERTY zur Miete an. Jedes Inserat wird vor der Veröffentlichung geprüft.',
+    h1: 'Ihre Immobilie mit uns vermieten',
+    lead: 'Eigentümer bieten ihre Immobilie über geprüfte Makler zur Miete an; das Team prüft jedes Inserat vor der Veröffentlichung.',
+    sections: [
       {
-        id: 'owners',
         h2: 'Für Eigentümer, die vermieten möchten',
         items: [
           'Bieten Sie Ihre Immobilie über einen Makler mit klaren Angaben zur Miete an.',

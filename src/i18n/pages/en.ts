@@ -59,10 +59,10 @@ export const en: PageSet = {
     note: 'The listing service is not open yet. Service fee details will be announced when the service opens.',
   },
   rent: {
-    title: 'Looking to Rent or List for Rent in Thailand | BOAZ PROPERTY',
-    description: 'Find houses, condos and villas to rent in Thailand, or list your property for rent with BOAZ PROPERTY through vetted agents.',
-    h1: 'Looking to rent, or list for rent',
-    lead: 'Tenants search by area and budget; owners list their property for rent through vetted agents.',
+    title: 'Looking to Rent Property in Thailand | BOAZ PROPERTY',
+    description: 'Find houses, condos and villas to rent in Thailand and contact the BOAZ PROPERTY team through our vetted agents.',
+    h1: 'Looking to rent property in Thailand',
+    lead: 'Tenants search by area and budget and are connected through the BOAZ PROPERTY team.',
     sections: [
       {
         h2: 'For tenants',
@@ -72,8 +72,16 @@ export const en: PageSet = {
           'Send a viewing request and our team helps coordinate.',
         ],
       },
+    ],
+    note: 'Rental listings are not open yet. Lease agreements and related terms should be reviewed by a legal professional.',
+  },
+  lease: {
+    title: 'List Your Property for Rent in Thailand | BOAZ PROPERTY',
+    description: 'List your house, condo or villa for rent with BOAZ PROPERTY through vetted agents. Every listing is reviewed before it is published.',
+    h1: 'List your property for rent with us',
+    lead: 'Owners list their property for rent through vetted agents; the team reviews every listing before publishing.',
+    sections: [
       {
-        id: 'owners',
         h2: 'For owners who want to let',
         items: [
           'List your property for rent through an agent with clear details.',
