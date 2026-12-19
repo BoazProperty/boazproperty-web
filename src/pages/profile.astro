@@ -72,8 +72,20 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
             <button type="submit" class="btn" id="c-save">เปลี่ยนรหัสผ่าน · Change password</button>
           </form>
           <div id="nopw" hidden>
-            <p>บัญชีนี้เข้าสู่ระบบด้วย Google จึงยังไม่มีรหัสผ่านของเว็บนี้ ถ้าต้องการตั้งรหัสผ่านไว้ใช้ด้วย กดปุ่มด้านล่างเพื่อรับลิงก์ทางอีเมล · This account uses Google sign-in and has no password here. Send yourself a link to set one.</p>
-            <button type="button" class="btn" id="c-setpw">ส่งลิงก์ตั้งรหัสผ่านทางอีเมล · E-mail me a link</button>
+            <p>บัญชีนี้เข้าสู่ระบบด้วย Google จึงยังไม่มีรหัสผ่านของเว็บนี้ ตั้งรหัสผ่านตรงนี้ได้เลย เพื่อให้เข้าสู่ระบบด้วยอีเมล+รหัสผ่านได้อีกทาง (ยังใช้ปุ่ม Google ได้เหมือนเดิม) · This account uses Google sign-in and has no password here. Set one below to also sign in with e-mail and password.</p>
+            <form id="setpwform" class="form" novalidate>
+              <label>รหัสผ่านใหม่ · New password
+                <span class="pwbox"><input id="s-new" type="password" autocomplete="new-password" /><button type="button" class="eye" data-for="s-new" aria-label="แสดงรหัสผ่าน · Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={eyePath}/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span>
+              </label>
+              <ul class="pwrules" id="pwrules2">
+                <li data-r="len">อย่างน้อย 8 ตัวอักษร <b>(จำเป็น)</b></li>
+                <li data-r="digit">มีตัวเลข <b>(จำเป็น)</b></li>
+                <li data-r="letter">มีตัวอักษร <b>(จำเป็น)</b></li>
+                <li data-r="upper">มีตัวพิมพ์ใหญ่ (แนะนำ)</li>
+                <li data-r="lower">มีตัวพิมพ์เล็ก (แนะนำ)</li>
+              </ul>
+              <button type="submit" class="btn" id="s-save">ตั้งรหัสผ่าน · Set password</button>
+            </form>
           </div>
         </section>
         <p class="more"><button type="button" class="btn" id="p-out">ออกจากระบบ · Sign out</button></p>
@@ -112,13 +124,15 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
   import { pwState, pwOk } from '../lib/pwcheck';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const msg = $('msg');
-  const say = (t: string, kind: 'err' | 'ok' | '' = '') => { msg.textContent = t; msg.className = 'msg ' + kind; if (t) msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const say = (t: string, kind: 'err' | 'ok' | '' = '') => { msg.textContent = t; msg.className = 'msg ' + kind; if (t) msg.scrollIntoView({ block: 'center' }); };
   const ERR: Record<string, string> = {
     'invalid-credentials': 'รหัสผ่านปัจจุบันไม่ถูกต้อง · Current password is wrong',
     'weak-password': 'รหัสผ่านใหม่ง่ายเกินไป · New password is too weak',
     'too-many-requests': 'ลองหลายครั้งเกินไป รอสักครู่ · Too many attempts, wait a moment',
     network: 'เชื่อมต่อไม่ได้ ลองใหม่ · Network problem, retry',
     'permission-denied': 'ยังบันทึกลงฐานข้อมูลไม่ได้ เพราะระบบฐานข้อมูลยังไม่เปิดสิทธิ์ให้บัญชีสมาชิก (รอเจ้าของวางกฎความปลอดภัย) · Cannot save yet: the database permissions are not published',
+    'popup-closed': 'ปิดหน้าต่างยืนยันตัวตนก่อนเสร็จ ลองกดใหม่ · Confirmation window closed, try again',
+    'popup-blocked': 'เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป อนุญาตป๊อปอัปแล้วลองใหม่ · Popup blocked, allow popups and retry',
     unknown: 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง · Something went wrong, please retry',
   };
   const fail = (e: unknown) => say(ERR[e instanceof BackendAuthError ? e.code : 'unknown'] ?? ERR.unknown, 'err');
@@ -213,7 +227,22 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
     try { await backend.auth.changePassword(old, nw.value); ($('c-old') as HTMLInputElement).value = ''; nw.value = ''; nw.dispatchEvent(new Event('input')); say('✔ เปลี่ยนรหัสผ่านแล้ว · Password changed', 'ok'); }
     catch (e) { fail(e); } finally { ($('c-save') as HTMLButtonElement).disabled = false; }
   });
-  $('c-setpw').addEventListener('click', async () => { if (!me) return; try { await backend.auth.resetPassword(me.email); say(`ส่งลิงก์ตั้งรหัสผ่านไปที่ ${me.email} แล้ว (ดูสแปมด้วย) · Link sent`, 'ok'); } catch (e) { fail(e); } });
+  const sw = $('s-new') as HTMLInputElement;
+  sw.addEventListener('input', () => {
+    const st = pwState(sw.value); const on: Record<string, boolean> = { len: st.len, digit: st.digit, letter: st.lower || st.upper, upper: st.upper, lower: st.lower };
+    document.querySelectorAll<HTMLElement>('#pwrules2 li').forEach((li) => li.classList.toggle('ok', !!on[li.dataset.r!]));
+  });
+  $('setpwform').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!pwOk(pwState(sw.value))) return say('รหัสผ่านต้องมีอย่างน้อย 8 ตัว และมีทั้งตัวอักษรกับตัวเลข · Password needs 8+ characters with a letter and a number', 'err');
+    ($('s-save') as HTMLButtonElement).disabled = true;
+    try {
+      await backend.auth.setPassword(sw.value);
+      sw.value = ''; sw.dispatchEvent(new Event('input'));
+      const u = await backend.auth.refresh(); if (u) { me = u; $('pwform').hidden = !u.hasPassword; $('nopw').hidden = u.hasPassword; }
+      say('✔ ตั้งรหัสผ่านแล้ว ต่อไปเข้าสู่ระบบด้วยอีเมล+รหัสผ่านได้ · Password set', 'ok');
+    } catch (e) { fail(e); } finally { ($('s-save') as HTMLButtonElement).disabled = false; }
+  });
   $('e-resend').addEventListener('click', async () => { try { await backend.auth.sendVerification(); say('ส่งอีเมลยืนยันแล้ว · Verification e-mail sent', 'ok'); } catch (e) { fail(e); } });
   $('e-recheck').addEventListener('click', async () => { try { const u = await backend.auth.refresh(); if (u) { me = u; paintEmail(); } say(u?.emailVerified ? '✔ ยืนยันอีเมลสำเร็จ · Verified' : 'ยังไม่พบการยืนยัน · Not verified yet', u?.emailVerified ? 'ok' : 'err'); } catch (e) { fail(e); } });
   $('p-out').addEventListener('click', async () => {

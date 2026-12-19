@@ -17,6 +17,8 @@ export interface AuthApi {
   sendVerification(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   changePassword(current: string, next: string): Promise<void>;
+  /** For accounts that signed in with a provider only (e.g. Google): add a password so e-mail sign-in works too. */
+  setPassword(next: string): Promise<void>;
   setDisplayName(name: string): Promise<void>;
   /** Re-read the account from the server (after the user clicked the e-mail link). */
   refresh(): Promise<AuthUser | null>;

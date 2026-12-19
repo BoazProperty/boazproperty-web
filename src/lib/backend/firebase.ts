@@ -83,6 +83,22 @@ const auth: AuthApi = {
       await a.updatePassword(u, next);
     } catch (e) { wrap(e); }
   },
+  async setPassword(next) {
+    const { a, auth } = await load();
+    const u = auth.currentUser;
+    if (!u || !u.email) throw new BackendAuthError('unknown');
+    const link = () => a.linkWithCredential(u, a.EmailAuthProvider.credential(u.email!, next));
+    try {
+      try { await link(); }
+      catch (e) {
+        // Security-sensitive change after a long session: confirm identity again with Google, then retry once.
+        if ((e as { code?: string })?.code !== 'auth/requires-recent-login') throw e;
+        const prov = new a.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
+        await a.reauthenticateWithPopup(u, prov);
+        await link();
+      }
+    } catch (e) { wrap(e); }
+  },
   async setDisplayName(name) {
     const { a, auth } = await load();
     if (!auth.currentUser) throw new BackendAuthError('unknown');
