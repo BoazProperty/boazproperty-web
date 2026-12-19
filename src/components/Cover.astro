@@ -1,7 +1,9 @@
 ---
-import type { Lang, LangCode } from '../i18n/langs';
-interface Props { lang?: Lang }
-const { lang } = Astro.props;
+import { langByCode, type Lang, type LangCode } from '../i18n/langs';
+import LangMenu from './LangMenu.astro';
+interface Props { lang?: Lang; slug?: string }
+const { lang, slug = '' } = Astro.props;
+const menuLang = lang ?? langByCode('th')!; // 404 page: menu starts from Thai
 // "Under development" cover shown to everyone except devices switched to admin view (?admin=1).
 // Rendered only while the site is not launched (PUBLIC_LAUNCHED). Display-only: it is not a security gate.
 const DEV: Record<LangCode, { t: string; d: string; tag: string }> = {
@@ -17,6 +19,7 @@ const DEV: Record<LangCode, { t: string; d: string; tag: string }> = {
 const blocks = lang ? [DEV[lang.code]] : [DEV.th, DEV.en]; // 404 page has no language: show Thai + English
 ---
 <div class="cover" role="status">
+  <div class="cover-top"><LangMenu lang={menuLang} slug={lang ? slug : ''} /></div>
   <div class="cover-in">
     <img src="/brand/boaz-mark-720.webp" width="300" height="158" alt="BOAZ PROPERTY" />
     {blocks.map((b) => (

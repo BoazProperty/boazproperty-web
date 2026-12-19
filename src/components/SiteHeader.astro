@@ -1,8 +1,8 @@
 ---
-import { LANGS, type Lang } from '../i18n/langs';
+import type { Lang } from '../i18n/langs';
 import { UI_TEXT } from '../i18n/ui';
 import { SLUGS, type Slug } from '../i18n/pages';
-import Flag from './Flag.astro';
+import LangMenu from './LangMenu.astro';
 
 interface Props {
   lang: Lang;
@@ -19,12 +19,7 @@ const suffix = slug ? `${slug}/` : '';
   <div class="wrap">
     <a href={home} aria-label="BOAZ PROPERTY"><img src="/brand/boaz-mark-360.webp" srcset="/brand/boaz-mark-360.webp 360w, /brand/boaz-mark-720.webp 720w" sizes="150px" width="150" height="79" alt="BOAZ PROPERTY" /></a>
     <div class="hdr-right">
-      <details class="langmenu">
-        <summary aria-label="Language"><Flag code={lang.code} /><span>{lang.name}</span><i aria-hidden="true"></i></summary>
-        <ul>
-          {LANGS.map((l) => <li><a href={`/${l.code}/${suffix}`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}><Flag code={l.code} /><span>{l.name}</span></a></li>)}
-        </ul>
-      </details>
+      <LangMenu lang={lang} slug={slug} />
       <details class="navmenu">
         <summary aria-label="Menu"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span></summary>
         <ul>

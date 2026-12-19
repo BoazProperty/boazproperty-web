@@ -1,0 +1,13 @@
+---
+import { LANGS, type Lang } from '../i18n/langs';
+import Flag from './Flag.astro';
+interface Props { lang: Lang; slug?: string }
+const { lang, slug = '' } = Astro.props;
+const suffix = slug ? `${slug}/` : '';
+---
+<details class="langmenu">
+  <summary aria-label="Language"><Flag code={lang.code} /><span>{lang.name}</span><i aria-hidden="true"></i></summary>
+  <ul>
+    {LANGS.map((l) => <li><a href={`/${l.code}/${suffix}`} lang={l.htmlLang} hreflang={l.htmlLang} aria-current={l.code === lang.code ? 'page' : undefined}><Flag code={l.code} /><span>{l.name}</span></a></li>)}
+  </ul>
+</details>

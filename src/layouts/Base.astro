@@ -145,6 +145,7 @@ const ogImage = SITE + '/brand/og-image.png';
       html.has-cover:not(.adm) body { overflow:hidden; height:100vh; }
       .cover { position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--cream);
         background:radial-gradient(800px 500px at 80% 10%, rgba(242,183,5,.22), transparent 60%), linear-gradient(160deg,#012E21 0%,#03402f 55%,#0b5a43 100%); }
+      .cover-top { position:absolute; top:16px; right:16px; }
       .cover-in { max-width:560px; }
       .cover-in img { max-width:78vw; height:auto; margin:0 auto 22px; display:block; }
       .cover-block + .cover-block { margin-top:26px; padding-top:22px; border-top:1px solid rgba(255,213,74,.3); }
@@ -160,7 +161,7 @@ const ogImage = SITE + '/brand/og-image.png';
   <body>
     <slot />
     <div class="ver" aria-hidden="true">{SITE_VERSION}</div>
-    {!LAUNCHED && <Cover lang={lang} />}
+    {!LAUNCHED && <Cover lang={lang} slug={slug} />}
     <script is:inline>
       document.addEventListener('click', function (e) {
         document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
