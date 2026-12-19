@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { langByCode } from '../i18n/langs';
+const lang = langByCode('th')!;
+const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
+---
+<Base title="โปรไฟล์ของฉัน | BOAZ PROPERTY" description="จัดการโปรไฟล์ รูปภาพ ข้อมูลติดต่อ และรหัสผ่านของบัญชี BOAZ PROPERTY · Manage your BOAZ PROPERTY profile." path="/profile/" forceNoindex={true} showHreflang={false}>
+  <SiteHeader lang={lang} />
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>โปรไฟล์ของฉัน · My profile</h1>
+        <p class="lead">แก้ไขรูป ข้อมูลส่วนตัว และรหัสผ่าน · Edit your photo, details and password</p>
+      </div>
+    </section>
+    <div class="wrap content">
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div id="gate" class="card" hidden>
+        <p>กรุณาเข้าสู่ระบบก่อน · Please sign in first</p>
+        <p><a class="btn" href="/login/">เข้าสู่ระบบ · Sign in</a></p>
+      </div>
+      <div id="loading" class="card">กำลังโหลด… · Loading…</div>
+      <div id="pf" hidden>
+        <section class="card">
+          <h2>รูปโปรไฟล์ · Photo</h2>
+          <div class="avrow">
+            <div class="avatar" id="avatar" aria-label="รูปโปรไฟล์"><span id="av-ph">?</span><img id="av-img" alt="" width="256" height="256" hidden /></div>
+            <div class="avbtns">
+              <label class="btn pick">เลือกรูป · Choose photo<input type="file" id="p-file" accept="image/*" hidden /></label>
+              <button type="button" class="linkbtn" id="p-rm">ลบรูป · Remove</button>
+              <p class="hint">รูปจะถูกย่อเป็นสี่เหลี่ยมจัตุรัสอัตโนมัติ · Photos are cropped square and resized.</p>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <h2>ข้อมูลส่วนตัว · Details</h2>
+          <form id="infoform" class="form" novalidate>
+            <label>ชื่อที่แสดง · Display name<input id="p-name" maxlength="80" autocomplete="name" /></label>
+            <label>เบอร์โทร · Phone<input id="p-phone" maxlength="30" inputmode="tel" autocomplete="tel" /></label>
+            <label>LINE ID (ถ้ามี · optional)<input id="p-line" maxlength="60" autocapitalize="off" /></label>
+            <button type="submit" class="btn" id="p-save">บันทึกข้อมูล · Save</button>
+          </form>
+          <p class="hint">ข้อมูลนี้ใช้เพื่อให้ทีมงานติดต่อเท่านั้น (ข้อความนโยบายความเป็นส่วนตัวฉบับจริงจะเพิ่มก่อนเปิดเว็บสาธารณะ) · Used only so our team can contact you (the full privacy policy is added before public launch).</p>
+        </section>
+        <section class="card">
+          <h2>อีเมล · E-mail</h2>
+          <p><strong id="e-addr"></strong></p>
+          <p id="e-state"></p>
+          <div class="row2">
+            <button type="button" class="btn" id="e-recheck" hidden>ฉันกดลิงก์แล้ว ตรวจใหม่ · I clicked the link, check again</button>
+            <button type="button" class="linkbtn" id="e-resend" hidden>ส่งอีเมลยืนยันอีกครั้ง · Resend verification e-mail</button>
+          </div>
+        </section>
+        <section class="card" id="pwcard">
+          <h2>เปลี่ยนรหัสผ่าน · Change password</h2>
+          <form id="pwform" class="form" novalidate>
+            <label>รหัสผ่านปัจจุบัน · Current password
+              <span class="pwbox"><input id="c-old" type="password" autocomplete="current-password" /><button type="button" class="eye" data-for="c-old" aria-label="แสดงรหัสผ่าน · Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={eyePath}/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span>
+            </label>
+            <label>รหัสผ่านใหม่ · New password
+              <span class="pwbox"><input id="c-new" type="password" autocomplete="new-password" /><button type="button" class="eye" data-for="c-new" aria-label="แสดงรหัสผ่าน · Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={eyePath}/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span>
+            </label>
+            <ul class="pwrules" id="pwrules">
+              <li data-r="len">อย่างน้อย 8 ตัวอักษร <b>(จำเป็น)</b></li>
+              <li data-r="digit">มีตัวเลข <b>(จำเป็น)</b></li>
+              <li data-r="letter">มีตัวอักษร <b>(จำเป็น)</b></li>
+              <li data-r="upper">มีตัวพิมพ์ใหญ่ (แนะนำ)</li>
+              <li data-r="lower">มีตัวพิมพ์เล็ก (แนะนำ)</li>
+            </ul>
+            <button type="submit" class="btn" id="c-save">เปลี่ยนรหัสผ่าน · Change password</button>
+          </form>
+          <div id="nopw" hidden>
+            <p>บัญชีนี้เข้าสู่ระบบด้วย Google จึงยังไม่มีรหัสผ่านของเว็บนี้ ถ้าต้องการตั้งรหัสผ่านไว้ใช้ด้วย กดปุ่มด้านล่างเพื่อรับลิงก์ทางอีเมล · This account uses Google sign-in and has no password here. Send yourself a link to set one.</p>
+            <button type="button" class="btn" id="c-setpw">ส่งลิงก์ตั้งรหัสผ่านทางอีเมล · E-mail me a link</button>
+          </div>
+        </section>
+        <p class="more"><button type="button" class="btn" id="p-out">ออกจากระบบ · Sign out</button></p>
+      </div>
+      <p class="more"><a class="linkbtn" href="/th/">กลับหน้าแรก · Back to home</a></p>
+    </div>
+  </main>
+  <SiteFooter lang={lang} />
+</Base>
+<style>
+  .card { max-width:520px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 18px; margin:0 0 16px; }
+  .card h2 { margin:0 0 10px; font-size:1.15rem; color:var(--green); }
+  .form { display:grid; gap:12px; }
+  .form label { display:grid; gap:6px; font-weight:600; color:var(--green); }
+  .form input { font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; min-height:46px; width:100%; box-sizing:border-box; }
+  .pwbox { position:relative; display:block; } .pwbox input { padding-right:52px; }
+  .eye { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:44px; border:0; background:none; color:var(--green); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .eye svg { width:24px; height:24px; } .eye .slash { display:none; } .eye[aria-pressed="true"] .slash { display:inline; }
+  .pwrules { list-style:none; margin:0; padding:0; display:grid; gap:3px; font-size:.88rem; color:#5b6b64; }
+  .pwrules li::before { content:"○ "; } .pwrules li.ok { color:#1b6b3a; } .pwrules li.ok::before { content:"✔ "; }
+  .hint { margin:8px 0 0; font-size:.85rem; color:#5b6b64; }
+  .linkbtn { font:inherit; background:none; border:0; color:var(--green); text-decoration:underline; cursor:pointer; padding:8px 0; text-align:left; }
+  .row2 { display:grid; gap:10px; justify-items:start; }
+  .avrow { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .avatar { width:112px; height:112px; border-radius:50%; background:#e9e3d0; border:3px solid var(--gold); overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:2.4rem; font-weight:700; color:var(--green); flex:none; }
+  .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+  .avbtns { display:grid; gap:6px; justify-items:start; }
+  .pick { display:inline-block; }
+  .msg { margin:0 0 12px; max-width:520px; padding:12px 14px; border-radius:10px; background:#eef2ef; font-weight:600; scroll-margin-top:90px; }
+  .msg:empty { display:none; }
+  .msg.err { color:#8c1d18; background:#fdecea; border-left:4px solid #b3261e; }
+  .msg.ok { color:#14502b; background:#e6f4ea; border-left:4px solid #1b6b3a; }
+</style>
+<script>
+  import { backend, BackendAuthError, type AuthUser } from '../lib/backend';
+  import { pwState, pwOk } from '../lib/pwcheck';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const msg = $('msg');
+  const say = (t: string, kind: 'err' | 'ok' | '' = '') => { msg.textContent = t; msg.className = 'msg ' + kind; if (t) msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const ERR: Record<string, string> = {
+    'invalid-credentials': 'รหัสผ่านปัจจุบันไม่ถูกต้อง · Current password is wrong',
+    'weak-password': 'รหัสผ่านใหม่ง่ายเกินไป · New password is too weak',
+    'too-many-requests': 'ลองหลายครั้งเกินไป รอสักครู่ · Too many attempts, wait a moment',
+    network: 'เชื่อมต่อไม่ได้ ลองใหม่ · Network problem, retry',
+    'permission-denied': 'ยังบันทึกลงฐานข้อมูลไม่ได้ เพราะระบบฐานข้อมูลยังไม่เปิดสิทธิ์ให้บัญชีสมาชิก (รอเจ้าของวางกฎความปลอดภัย) · Cannot save yet: the database permissions are not published',
+    unknown: 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง · Something went wrong, please retry',
+  };
+  const fail = (e: unknown) => say(ERR[e instanceof BackendAuthError ? e.code : 'unknown'] ?? ERR.unknown, 'err');
+  let me: AuthUser | null = null; let photo = '';
+
+  function paintPhoto() {
+    const img = $('av-img') as HTMLImageElement;
+    if (photo) { img.src = photo; img.hidden = false; $('av-ph').hidden = true; }
+    else { img.removeAttribute('src'); img.hidden = true; $('av-ph').hidden = false; $('av-ph').textContent = ((me?.displayName || me?.email || '?')[0] || '?').toUpperCase(); }
+  }
+  function paintEmail() {
+    $('e-addr').textContent = me!.email;
+    $('e-state').textContent = me!.emailVerified ? '✔ ยืนยันอีเมลแล้ว · E-mail verified' : 'ยังไม่ได้ยืนยันอีเมล · กดลิงก์ในอีเมลที่ส่งให้ (ดูสแปมด้วย) · E-mail not verified yet. Open the link we sent (check spam).';
+    $('e-recheck').hidden = me!.emailVerified; $('e-resend').hidden = me!.emailVerified;
+  }
+
+  async function show(u: AuthUser) {
+    me = u;
+    try { localStorage.setItem('boaz_signed', '1'); } catch { /* ignore */ }
+    document.documentElement.classList.add('sin');
+    $('loading').hidden = true; $('gate').hidden = true; $('pf').hidden = false;
+    paintEmail();
+    ($('p-name') as HTMLInputElement).value = u.displayName;
+    $('pwcard').querySelector<HTMLElement>('#pwform')!.hidden = !u.hasPassword; $('nopw').hidden = u.hasPassword;
+    try {
+      const w = sessionStorage.getItem('boaz_welcome'); sessionStorage.removeItem('boaz_welcome');
+      if (w === 'signup') say(u.emailVerified ? '✔ สมัครสำเร็จ ยินดีต้อนรับ! กรอกข้อมูลและเลือกรูปได้เลย · Welcome!' : `✔ สมัครสำเร็จ! เราส่งอีเมลยืนยันไปที่ ${u.email} แล้ว กรุณากดลิงก์ในอีเมล (ดูสแปมด้วย) แล้วกลับมากด "ตรวจใหม่" · Account created. Verification e-mail sent.`, 'ok');
+      else if (w === 'signin') say('✔ เข้าสู่ระบบสำเร็จ · Signed in', 'ok');
+    } catch { /* ignore */ }
+    paintPhoto();
+    try {
+      const p = await backend.profile.get(u.uid);
+      photo = p.photo; if (p.displayName) ($('p-name') as HTMLInputElement).value = p.displayName;
+      ($('p-phone') as HTMLInputElement).value = p.phone; ($('p-line') as HTMLInputElement).value = p.lineId;
+      paintPhoto();
+    } catch (e) { if (e instanceof BackendAuthError && e.code === 'permission-denied') say(ERR['permission-denied'], 'err'); }
+  }
+  backend.auth.onChange((u) => {
+    if (u) { void show(u); return; }
+    try { localStorage.removeItem('boaz_signed'); } catch { /* ignore */ }
+    document.documentElement.classList.remove('sin');
+    $('loading').hidden = true; $('pf').hidden = true; $('gate').hidden = false;
+  });
+
+  // photo: crop to a centred square and shrink so it stays small (a few tens of KB)
+  async function toAvatar(file: File): Promise<string> {
+    const bmp = await createImageBitmap(file);
+    const size = 256; const c = document.createElement('canvas'); c.width = c.height = size;
+    const s = Math.min(bmp.width, bmp.height);
+    c.getContext('2d')!.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, size, size);
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+  ($('p-file') as HTMLInputElement).addEventListener('change', async (ev) => {
+    const f = (ev.target as HTMLInputElement).files?.[0]; if (!f || !me) return;
+    if (f.size > 12 * 1024 * 1024) return say('ไฟล์ใหญ่เกินไป (ไม่เกิน 12 MB) · File too large (max 12 MB)', 'err');
+    try { photo = await toAvatar(f); } catch { return say('เปิดรูปนี้ไม่ได้ ลองรูปแบบ JPG หรือ PNG · Cannot read this image; try JPG or PNG', 'err'); }
+    paintPhoto();
+    try { await backend.profile.save(me.uid, { photo }); say('✔ บันทึกรูปแล้ว · Photo saved', 'ok'); } catch (e) { fail(e); }
+    (ev.target as HTMLInputElement).value = '';
+  });
+  $('p-rm').addEventListener('click', async () => {
+    if (!me) return; photo = ''; paintPhoto();
+    try { await backend.profile.save(me.uid, { photo: '' }); say('✔ ลบรูปแล้ว · Photo removed', 'ok'); } catch (e) { fail(e); }
+  });
+
+  $('infoform').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); if (!me) return;
+    const name = ($('p-name') as HTMLInputElement).value.trim(); const phone = ($('p-phone') as HTMLInputElement).value.trim(); const lineId = ($('p-line') as HTMLInputElement).value.trim();
+    ($('p-save') as HTMLButtonElement).disabled = true;
+    try {
+      await backend.auth.setDisplayName(name); me.displayName = name; paintPhoto();
+      await backend.profile.save(me.uid, { displayName: name, phone, lineId });
+      say('✔ บันทึกข้อมูลแล้ว · Saved', 'ok');
+    } catch (e) { fail(e); } finally { ($('p-save') as HTMLButtonElement).disabled = false; }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.eye').forEach((b) => b.addEventListener('click', () => {
+    const inp = $(b.dataset.for!) as HTMLInputElement; const show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'ซ่อนรหัสผ่าน · Hide password' : 'แสดงรหัสผ่าน · Show password');
+  }));
+  const nw = $('c-new') as HTMLInputElement;
+  nw.addEventListener('input', () => {
+    const s = pwState(nw.value); const on: Record<string, boolean> = { len: s.len, digit: s.digit, letter: s.lower || s.upper, upper: s.upper, lower: s.lower };
+    document.querySelectorAll<HTMLElement>('#pwrules li').forEach((li) => li.classList.toggle('ok', !!on[li.dataset.r!]));
+  });
+  $('pwform').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const old = ($('c-old') as HTMLInputElement).value;
+    if (!old) return say('กรอกรหัสผ่านปัจจุบัน · Enter your current password', 'err');
+    if (!pwOk(pwState(nw.value))) return say('รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัว และมีทั้งตัวอักษรกับตัวเลข · New password needs 8+ characters with a letter and a number', 'err');
+    ($('c-save') as HTMLButtonElement).disabled = true;
+    try { await backend.auth.changePassword(old, nw.value); ($('c-old') as HTMLInputElement).value = ''; nw.value = ''; nw.dispatchEvent(new Event('input')); say('✔ เปลี่ยนรหัสผ่านแล้ว · Password changed', 'ok'); }
+    catch (e) { fail(e); } finally { ($('c-save') as HTMLButtonElement).disabled = false; }
+  });
+  $('c-setpw').addEventListener('click', async () => { if (!me) return; try { await backend.auth.resetPassword(me.email); say(`ส่งลิงก์ตั้งรหัสผ่านไปที่ ${me.email} แล้ว (ดูสแปมด้วย) · Link sent`, 'ok'); } catch (e) { fail(e); } });
+  $('e-resend').addEventListener('click', async () => { try { await backend.auth.sendVerification(); say('ส่งอีเมลยืนยันแล้ว · Verification e-mail sent', 'ok'); } catch (e) { fail(e); } });
+  $('e-recheck').addEventListener('click', async () => { try { const u = await backend.auth.refresh(); if (u) { me = u; paintEmail(); } say(u?.emailVerified ? '✔ ยืนยันอีเมลสำเร็จ · Verified' : 'ยังไม่พบการยืนยัน · Not verified yet', u?.emailVerified ? 'ok' : 'err'); } catch (e) { fail(e); } });
+  $('p-out').addEventListener('click', async () => {
+    try { localStorage.removeItem('boaz_signed'); } catch { /* ignore */ }
+    try { await backend.auth.signOut(); } catch { /* leave anyway */ }
+    location.href = '/login/';
+  });
+</script>
