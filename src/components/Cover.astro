@@ -1,0 +1,30 @@
+---
+import type { Lang, LangCode } from '../i18n/langs';
+interface Props { lang?: Lang }
+const { lang } = Astro.props;
+// "Under development" cover shown to everyone except devices switched to admin view (?admin=1).
+// Rendered only while the site is not launched (PUBLIC_LAUNCHED). Display-only: it is not a security gate.
+const DEV: Record<LangCode, { t: string; d: string; tag: string }> = {
+  th: { t: 'เว็บไซต์กำลังอยู่ระหว่างพัฒนา', d: 'เรากำลังเตรียมความพร้อมเพื่อบริการคุณ โปรดกลับมาเยี่ยมชมอีกครั้งเร็ว ๆ นี้', tag: 'สร้างบนความไว้วางใจ มีรากฐานแห่งความเชื่อ' },
+  en: { t: 'Website under development', d: 'We are getting ready to serve you. Please check back soon.', tag: 'Built on Trust, Rooted in Faith.' },
+  ru: { t: 'Сайт в разработке', d: 'Мы готовимся к запуску. Пожалуйста, загляните к нам снова совсем скоро.', tag: 'Построено на доверии, укоренено в вере.' },
+  zh: { t: '网站开发中', d: '我们正在准备中，请稍后再来访问。', tag: '以信任为基，以信仰为根。' },
+  de: { t: 'Website in Entwicklung', d: 'Wir bereiten uns auf den Start vor. Bitte besuchen Sie uns bald wieder.', tag: 'Auf Vertrauen gebaut, im Glauben verwurzelt.' },
+  no: { t: 'Nettstedet er under utvikling', d: 'Vi gjør oss klare. Kom gjerne tilbake snart.', tag: 'Bygget på tillit, rotfestet i tro.' },
+  fr: { t: 'Site en cours de développement', d: 'Nous nous préparons à vous accueillir. Revenez nous voir bientôt.', tag: 'Bâti sur la confiance, enraciné dans la foi.' },
+  it: { t: 'Sito in fase di sviluppo', d: 'Ci stiamo preparando. Torna a trovarci presto.', tag: 'Costruito sulla fiducia, radicato nella fede.' },
+};
+const blocks = lang ? [DEV[lang.code]] : [DEV.th, DEV.en]; // 404 page has no language: show Thai + English
+---
+<div class="cover" role="status">
+  <div class="cover-in">
+    <img src="/brand/boaz-mark-720.webp" width="300" height="158" alt="BOAZ PROPERTY" />
+    {blocks.map((b) => (
+      <div class="cover-block">
+        <p class="cover-title">{b.t}</p>
+        <p class="cover-text">{b.d}</p>
+        <p class="cover-tag">{b.tag}</p>
+      </div>
+    ))}
+  </div>
+</div>

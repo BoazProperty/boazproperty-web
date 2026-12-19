@@ -1,4 +1,5 @@
 ---
+import Cover from '../components/Cover.astro';
 import { LANGS, LAUNCHED, SITE, SITE_VERSION, type Lang } from '../i18n/langs';
 
 interface Props {
@@ -21,11 +22,23 @@ const alternates = LAUNCHED && indexable && showHreflang ? LANGS.filter((l) => l
 const ogImage = SITE + '/brand/og-image.png';
 ---
 <!doctype html>
-<html lang={htmlLang} translate="no">
+<html lang={htmlLang} translate="no" class={LAUNCHED ? undefined : 'has-cover'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google" content="notranslate" />
+    <script is:inline>
+      // Admin view (this device only): open any page with ?admin=1 to switch on, ?admin=0 to switch off.
+      // Shows the full site and the version badge instead of the "under development" cover. Display switch, not security.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('admin');
+          if (q === '1') localStorage.setItem('boaz_admin', '1');
+          if (q === '0') localStorage.removeItem('boaz_admin');
+          if (localStorage.getItem('boaz_admin') === '1') document.documentElement.classList.add('adm');
+        } catch (e) {}
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -126,7 +139,18 @@ const ogImage = SITE + '/brand/og-image.png';
       footer nav a { text-decoration:none; opacity:.85; } footer nav a:hover { opacity:1; color:var(--gold2); }
       footer .copy { opacity:.7; }
       .ver { display:none; position:fixed; left:6px; bottom:6px; z-index:50; background:rgba(1,46,33,.8); color:#FFD54A; font-size:.72rem; font-weight:700; line-height:1; padding:3px 9px; border-radius:999px; letter-spacing:.05em; opacity:.85; pointer-events:none; }
-      .ver.on { display:block; }
+      html.adm .ver { display:block; }
+      .cover { display:none; }
+      html.has-cover:not(.adm) .cover { display:flex; }
+      html.has-cover:not(.adm) body { overflow:hidden; height:100vh; }
+      .cover { position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--cream);
+        background:radial-gradient(800px 500px at 80% 10%, rgba(242,183,5,.22), transparent 60%), linear-gradient(160deg,#012E21 0%,#03402f 55%,#0b5a43 100%); }
+      .cover-in { max-width:560px; }
+      .cover-in img { max-width:78vw; height:auto; margin:0 auto 22px; display:block; }
+      .cover-block + .cover-block { margin-top:26px; padding-top:22px; border-top:1px solid rgba(255,213,74,.3); }
+      .cover-title { margin:0 0 10px; font-size:clamp(1.5rem,5vw,2.2rem); font-weight:800; color:#FFD54A; line-height:1.25; }
+      .cover-text { margin:0 0 14px; opacity:.92; }
+      .cover-tag { margin:0; font-style:italic; color:#FFE9A8; opacity:.9; }
       footer .tag { color:var(--gold2); font-style:italic; }
       main.chooser { text-align:center; padding:48px 20px; }
       main.chooser ul { list-style:none; padding:0; margin:24px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:720px; }
@@ -136,9 +160,8 @@ const ogImage = SITE + '/brand/og-image.png';
   <body>
     <slot />
     <div class="ver" aria-hidden="true">{SITE_VERSION}</div>
+    {!LAUNCHED && <Cover lang={lang} />}
     <script is:inline>
-      // Version badge: shown only on devices switched to admin view. Open any page with ?admin=1 to switch on, ?admin=0 to switch off.
-      // This is a display switch, not security; the number itself is not secret.
       document.addEventListener('click', function (e) {
         document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
           if (d.open && !d.contains(e.target)) d.open = false;
@@ -150,17 +173,6 @@ const ogImage = SITE + '/brand/og-image.png';
           document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (o) { if (o !== d) o.open = false; });
         });
       });
-      (function () {
-        try {
-          var q = new URLSearchParams(location.search).get('admin');
-          if (q === '1') localStorage.setItem('boaz_admin', '1');
-          if (q === '0') localStorage.removeItem('boaz_admin');
-          if (localStorage.getItem('boaz_admin') === '1') {
-            var v = document.querySelector('.ver');
-            if (v) v.classList.add('on');
-          }
-        } catch (e) {}
-      })();
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
