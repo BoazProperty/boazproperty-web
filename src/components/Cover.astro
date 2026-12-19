@@ -6,15 +6,16 @@ const { lang, slug = '' } = Astro.props;
 const menuLang = lang ?? langByCode('th')!; // 404 page: menu starts from Thai
 // "Under development" cover shown to everyone except devices switched to admin view (?admin=1).
 // Rendered only while the site is not launched (PUBLIC_LAUNCHED). Display-only: it is not a security gate.
+const S = 'Beyond Property. Beyond Expectations.';
 const DEV: Record<LangCode, { t: string; d: string; tag: string }> = {
-  th: { t: 'เว็บไซต์กำลังอยู่ระหว่างพัฒนา', d: 'เรากำลังเตรียมความพร้อมเพื่อบริการคุณ โปรดกลับมาเยี่ยมชมอีกครั้งเร็ว ๆ นี้', tag: 'สร้างบนความไว้วางใจ มีรากฐานแห่งความเชื่อ' },
-  en: { t: 'Website under development', d: 'We are getting ready to serve you. Please check back soon.', tag: 'Built on Trust, Rooted in Faith.' },
-  ru: { t: 'Сайт в разработке', d: 'Мы готовимся к запуску. Пожалуйста, загляните к нам снова совсем скоро.', tag: 'Построено на доверии, укоренено в вере.' },
-  zh: { t: '网站开发中', d: '我们正在准备中，请稍后再来访问。', tag: '以信任为基，以信仰为根。' },
-  de: { t: 'Website in Entwicklung', d: 'Wir bereiten uns auf den Start vor. Bitte besuchen Sie uns bald wieder.', tag: 'Auf Vertrauen gebaut, im Glauben verwurzelt.' },
-  no: { t: 'Nettstedet er under utvikling', d: 'Vi gjør oss klare. Kom gjerne tilbake snart.', tag: 'Bygget på tillit, rotfestet i tro.' },
-  fr: { t: 'Site en cours de développement', d: 'Nous nous préparons à vous accueillir. Revenez nous voir bientôt.', tag: 'Bâti sur la confiance, enraciné dans la foi.' },
-  it: { t: 'Sito in fase di sviluppo', d: 'Ci stiamo preparando. Torna a trovarci presto.', tag: 'Costruito sulla fiducia, radicato nella fede.' },
+  th: { t: 'เรากำลังเตรียมประสบการณ์ใหม่สำหรับคุณ', d: 'BOAZPROPERTY.COM กำลังอยู่ระหว่างการพัฒนา เพื่อมอบประสบการณ์ด้านอสังหาริมทรัพย์ที่ดียิ่งขึ้น', tag: S },
+  en: { t: 'Something Exceptional Is Coming.', d: 'We are preparing a better real estate experience for you. Please check back soon.', tag: S },
+  ru: { t: 'Скоро — нечто особенное.', d: 'Мы готовим для вас более удобный сервис недвижимости. Пожалуйста, загляните к нам совсем скоро.', tag: S },
+  zh: { t: '精彩即将呈现', d: '我们正在为您准备更好的房产体验，请稍后再来访问。', tag: S },
+  de: { t: 'Etwas Außergewöhnliches kommt.', d: 'Wir bereiten ein besseres Immobilienerlebnis für Sie vor. Bitte besuchen Sie uns bald wieder.', tag: S },
+  no: { t: 'Noe eksepsjonelt er på vei.', d: 'Vi forbereder en bedre eiendomsopplevelse for deg. Kom gjerne tilbake snart.', tag: S },
+  fr: { t: 'Quelque chose d’exceptionnel arrive.', d: 'Nous préparons une meilleure expérience immobilière pour vous. Revenez nous voir bientôt.', tag: S },
+  it: { t: 'Sta per arrivare qualcosa di eccezionale.', d: 'Stiamo preparando un’esperienza immobiliare migliore per te. Torna a trovarci presto.', tag: S },
 };
 const blocks = lang ? [DEV[lang.code]] : [DEV.th, DEV.en]; // 404 page has no language: show Thai + English
 ---

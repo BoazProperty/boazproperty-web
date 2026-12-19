@@ -126,9 +126,9 @@ export const zh: PageSet = {
   },
   about: {
     title: '关于我们 | BOAZ PROPERTY',
-    description: 'BOAZ PROPERTY：以信任为基，以信仰为根。一个坚持诚实与透明的泰国房地产平台，让买卖和租赁更值得信赖。',
+    description: 'BOAZ PROPERTY：Beyond Property. Beyond Expectations.一个坚持诚实与透明的泰国房地产平台，让买卖和租赁更值得信赖。',
     h1: '关于 BOAZ PROPERTY',
-    lead: '以信任为基，以信仰为根。我们希望房产买卖和租赁是值得信赖的事。',
+    lead: 'Beyond Property. Beyond Expectations.我们希望房产买卖和租赁是值得信赖的事。',
     sections: [
       {
         h2: '名称的由来',

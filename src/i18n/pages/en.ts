@@ -126,9 +126,9 @@ export const en: PageSet = {
   },
   about: {
     title: 'About Us | BOAZ PROPERTY',
-    description: 'BOAZ PROPERTY: Built on Trust, Rooted in Faith. A Thailand real estate platform committed to honesty and transparency.',
+    description: 'BOAZ PROPERTY: Beyond Property. Beyond Expectations. A Thailand real estate platform committed to honesty and transparency.',
     h1: 'About BOAZ PROPERTY',
-    lead: 'Built on Trust, Rooted in Faith. We want buying, selling and renting property to be something you can trust.',
+    lead: 'Beyond Property. Beyond Expectations. We want buying, selling and renting property to be something you can trust.',
     sections: [
       {
         h2: 'Where the name comes from',

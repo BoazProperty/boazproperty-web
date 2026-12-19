@@ -126,9 +126,9 @@ export const no: PageSet = {
   },
   about: {
     title: 'Om oss | BOAZ PROPERTY',
-    description: 'BOAZ PROPERTY: bygget på tillit, rotfestet i tro. En eiendomsplattform i Thailand som står for ærlighet og åpenhet.',
+    description: 'BOAZ PROPERTY: Beyond Property. Beyond Expectations. En eiendomsplattform i Thailand som står for ærlighet og åpenhet.',
     h1: 'Om BOAZ PROPERTY',
-    lead: 'Bygget på tillit, rotfestet i tro. Vi vil at kjøp, salg og utleie av eiendom skal være noe du kan stole på.',
+    lead: 'Beyond Property. Beyond Expectations. Vi vil at kjøp, salg og utleie av eiendom skal være noe du kan stole på.',
     sections: [
       {
         h2: 'Hvor navnet kommer fra',

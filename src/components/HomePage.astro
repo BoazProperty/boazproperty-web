@@ -10,46 +10,51 @@ const { lang } = Astro.props;
 const t = UI_TEXT[lang.code];
 const h = HOME[lang.code];
 const base = `/${lang.code}/`;
+const typeVals = ['', 'house', 'poolvilla', 'townhouse', 'condo', 'land', 'commercial', 'newproject', 'investment'];
+const buyB = [['', h.budgetAny], ['0-3000000', '< ฿3M'], ['3000000-10000000', '฿3M – ฿10M'], ['10000000-30000000', '฿10M – ฿30M'], ['30000000-', '> ฿30M']];
+const rentB = [['', h.budgetAny], ['0-20000', `< ฿20k ${h.perMonth}`], ['20000-50000', `฿20k – ฿50k ${h.perMonth}`], ['50000-100000', `฿50k – ฿100k ${h.perMonth}`], ['100000-', `> ฿100k ${h.perMonth}`]];
+const catIcons = [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11l7-6 7 6v10M9 21v-6h6v6"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l8-7 8 7M6 13v4h12v-4"/><path d="M3 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h8v17M14 9h4v12M3 21h18M9 8h2M9 12h2M9 16h2"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-2 6 2 6-2v12l-6 2-6-2-6 2zM9 5v12M15 7v12"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M4 21h16M12 11v6M9 14h6"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-4 3 3 5-6M16 8h4v4"/></svg>`];
+const whyIcons = [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg>`];
+const catTypes = ['house', 'poolvilla', 'condo', 'land', 'newproject', 'investment'];
 ---
 <SiteHeader lang={lang} />
 <main class="home" data-base={base}>
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
     <svg class="art" viewBox="0 0 640 430" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD54A" stop-opacity=".95"/><stop offset=".45" stop-color="#F2B705" stop-opacity=".35"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEFBE"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D9BA72" stop-opacity=".95"/><stop offset=".45" stop-color="#CBA44D" stop-opacity=".35"/><stop offset="1" stop-color="#CBA44D" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E3BD"/><stop offset="1" stop-color="#CBA44D"/></linearGradient>
         <linearGradient id="pool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fb7a3"/><stop offset="1" stop-color="#8aeedd"/></linearGradient>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4a37"/><stop offset="1" stop-color="#06382a"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3D31"/><stop offset="1" stop-color="#06352A"/></linearGradient>
       </defs>
       <circle cx="505" cy="105" r="125" fill="url(#sun)" class="sun"/>
-      <path d="M505 66 L511 99 L544 105 L511 111 L505 144 L499 111 L466 105 L499 99Z" fill="#FFF3C4" opacity=".85"/>
-      <path d="M0 340 C100 318 170 358 270 338 S450 316 640 346 V430 H0Z" fill="#0c5a43" opacity=".5"/>
-      <path d="M0 368 C120 346 200 388 310 366 S490 346 640 370 V430 H0Z" fill="#073f30" opacity=".9"/>
-      <path d="M0 398 C130 380 230 412 340 396 S530 380 640 400 V430 H0Z" fill="#012E21"/>
+      <path d="M505 66 L511 99 L544 105 L511 111 L505 144 L499 111 L466 105 L499 99Z" fill="#F1E3BD" opacity=".85"/>
+      <path d="M0 340 C100 318 170 358 270 338 S450 316 640 346 V430 H0Z" fill="#0A3D31" opacity=".5"/>
+      <path d="M0 368 C120 346 200 388 310 366 S490 346 640 370 V430 H0Z" fill="#06352A" opacity=".9"/>
+      <path d="M0 398 C130 380 230 412 340 396 S530 380 640 400 V430 H0Z" fill="#052E25"/>
       <g class="villa">
         <!-- ground floor -->
-        <rect x="120" y="272" width="330" height="76" fill="url(#wall)" stroke="#F2B705" stroke-opacity=".55"/>
+        <rect x="120" y="272" width="330" height="76" fill="url(#wall)" stroke="#CBA44D" stroke-opacity=".55"/>
         <g class="win" fill="url(#glass)">
           <rect x="136" y="288" width="58" height="52" rx="2"/><rect x="200" y="288" width="58" height="52" rx="2"/>
           <rect x="264" y="288" width="58" height="52" rx="2"/><rect x="328" y="288" width="58" height="52" rx="2"/>
         </g>
-        <rect x="394" y="294" width="40" height="54" rx="2" fill="#03251b" stroke="#F2B705" stroke-opacity=".6"/>
-        <rect x="104" y="264" width="362" height="9" rx="2" fill="#F2B705"/>
-        <path d="M120 264 V248 M144 264 V248 M168 264 V248 M192 264 V248 M216 264 V248 M120 248 H216" stroke="#F2B705" stroke-opacity=".7" stroke-width="2"/>
+        <rect x="394" y="294" width="40" height="54" rx="2" fill="#03231B" stroke="#CBA44D" stroke-opacity=".6"/>
+        <rect x="104" y="264" width="362" height="9" rx="2" fill="#CBA44D"/>
+        <path d="M120 264 V248 M144 264 V248 M168 264 V248 M192 264 V248 M216 264 V248 M120 248 H216" stroke="#CBA44D" stroke-opacity=".7" stroke-width="2"/>
         <!-- upper floor (cantilever) -->
-        <rect x="196" y="190" width="292" height="74" fill="url(#wall)" stroke="#F2B705" stroke-opacity=".55"/>
+        <rect x="196" y="190" width="292" height="74" fill="url(#wall)" stroke="#CBA44D" stroke-opacity=".55"/>
         <g class="win" fill="url(#glass)">
           <rect x="212" y="204" width="62" height="48" rx="2"/><rect x="280" y="204" width="62" height="48" rx="2"/>
           <rect x="348" y="204" width="62" height="48" rx="2"/><rect x="416" y="204" width="56" height="48" rx="2"/>
         </g>
-        <rect x="180" y="181" width="324" height="10" rx="2" fill="#F2B705"/>
+        <rect x="180" y="181" width="324" height="10" rx="2" fill="#CBA44D"/>
         <!-- base + pool -->
-        <rect x="90" y="347" width="400" height="8" rx="2" fill="#F2B705"/>
+        <rect x="90" y="347" width="400" height="8" rx="2" fill="#CBA44D"/>
         <rect x="436" y="334" width="190" height="16" rx="3" fill="url(#pool)"/>
         <path d="M446 342h170" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="7 9"/>
         <!-- palms -->
-        <g stroke="#F2B705" stroke-width="3" fill="none" stroke-linecap="round" opacity=".92">
+        <g stroke="#CBA44D" stroke-width="3" fill="none" stroke-linecap="round" opacity=".92">
           <path d="M62 348 C66 300 72 262 86 226"/>
           <path d="M86 226 C64 210 46 216 30 234"/><path d="M86 226 C76 202 56 194 36 196"/>
           <path d="M86 226 C104 206 124 204 142 216"/><path d="M86 226 C98 244 118 250 134 244"/>
@@ -59,29 +64,26 @@ const base = `/${lang.code}/`;
         </g>
       </g>
     </svg>
-
     <div class="wrap hero-in">
       <p class="eyebrow">{h.eyebrow}</p>
-      <h1>{t.heroTitle}</h1>
+      <h1>{h.h1}</h1>
       <p class="tagline">{t.tagline}</p>
-      <p class="lead">{t.heroText}</p>
+      <p class="lead">{h.lead}</p>
 
-      <div class="search" id="search" data-search-note={h.searchNote}>
+      <div class="search" id="search">
         <div class="tabs" role="tablist">
           <button type="button" role="tab" aria-selected="true" data-mode="buy">{h.tabs[0]}</button>
           <button type="button" role="tab" aria-selected="false" data-mode="rent">{h.tabs[1]}</button>
           <button type="button" role="tab" aria-selected="false" data-mode="sell">{h.tabs[2]}</button>
         </div>
         <form class="fields" id="search-form" data-mode-panel="find">
-          <label>
-            <span>{h.fieldType}</span>
-            <select name="type">
-              {h.types.map((x, i) => <option value={['', 'house', 'condo', 'villa', 'land'][i]}>{x}</option>)}
-            </select>
+          <label class="f-loc"><span>{h.fLoc}</span><input type="text" name="area" placeholder={h.locPh} autocomplete="off" /></label>
+          <label class="f-type"><span>{h.fType}</span>
+            <select name="type">{h.types.map((x, i) => <option value={typeVals[i]}>{x}</option>)}</select>
           </label>
-          <label>
-            <span>{h.fieldArea}</span>
-            <input type="text" name="area" placeholder={h.areaPh} autocomplete="off" />
+          <label class="f-bud"><span>{h.fBudget}</span>
+            <select name="budget" data-for="buy">{buyB.map((o) => <option value={o[0]}>{o[1]}</option>)}</select>
+            <select name="budget" data-for="rent" hidden disabled>{rentB.map((o) => <option value={o[0]}>{o[1]}</option>)}</select>
           </label>
           <button type="submit" class="go">{h.searchBtn}</button>
         </form>
@@ -94,56 +96,58 @@ const base = `/${lang.code}/`;
     </div>
   </section>
 
-  <section class="steps">
+  <section class="cats">
     <div class="wrap">
-      <h2 class="reveal">{h.stepsTitle}</h2>
-      <ol>
-        {h.steps.map((s, i) => (
-          <li class="reveal" style={`--d:${i * 90}ms`}>
-            <span class="num">{i + 1}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
+      <h2 class="reveal">{h.catTitle}</h2>
+      <ul class="catgrid">
+        {catTypes.map((k, i) => (
+          <li class="reveal" style={`--d:${i * 60}ms`}><a href={`${base}buy/?type=${k}`}><Fragment set:html={catIcons[i]} /><span>{h.cats[i]}</span></a></li>
         ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="cards">
-    <div class="wrap grid3">
-      <a class="card reveal" href={`${base}buy/`} style="--d:0ms">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 7l18 15v19H29V29H19v12H6Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        <h3>{h.cards[0].t}</h3><p>{h.cards[0].d}</p><span class="more">{h.more}</span>
-      </a>
-      <a class="card reveal" href={`${base}sell/`} style="--d:90ms">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 24 10l16 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 22v18h22V22M20 40V30h8v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M37 6l1.6 4 4 1.6-4 1.6L37 17l-1.6-3.8-4-1.6 4-1.6Z" fill="currentColor"/></svg>
-        <h3>{h.cards[1].t}</h3><p>{h.cards[1].d}</p><span class="more">{h.more}</span>
-      </a>
-      <a class="card reveal" href={`${base}rent/`} style="--d:180ms">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M25 24h18M36 24v7M42 24v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <h3>{h.cards[2].t}</h3><p>{h.cards[2].d}</p><span class="more">{h.more}</span>
-      </a>
+      </ul>
     </div>
   </section>
 
   <section class="featured">
     <div class="wrap">
       <h2 class="reveal">{h.featuredTitle}</h2>
-      <div class="grid3">
-        {[0, 1, 2].map((i) => (
-          <div class="ph reveal" style={`--d:${i * 90}ms`} aria-hidden="true">
-            <div class="img"></div><div class="l1"></div><div class="l2"></div>
-          </div>
-        ))}
-      </div>
-      <p class="fsoon">{h.featuredSoon}</p>
+      <p class="fsoon reveal">{h.featuredSoon}</p>
     </div>
   </section>
 
-  <section class="values">
+  <section class="locs">
     <div class="wrap">
-      <h2 class="reveal">{t.valuesTitle}</h2>
-      <ul class="vals">{t.values.map((v, i) => <li class="reveal" style={`--d:${i * 70}ms`}>{v}</li>)}</ul>
+      <h2 class="reveal">{h.locTitle}</h2>
+      <ul class="locgrid">
+        {h.locs.map((n, i) => (
+          <li class="reveal" style={`--d:${i * 70}ms`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <strong>{n}</strong><em>{h.locSoon}</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2 class="reveal">{h.whyTitle}</h2>
+      <ul class="whygrid">
+        {h.why.map((w, i) => <li class="reveal" style={`--d:${i * 70}ms`}><Fragment set:html={whyIcons[i]} /><span>{w}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 class="reveal">{h.howTitle}</h2>
+      <ol>
+        {h.how.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 90}ms`}>
+            <span class="num">{i + 1}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -156,7 +160,6 @@ const base = `/${lang.code}/`;
       <a class="go" href={`${base}contact/`}>{h.agentCta}</a>
     </div>
   </section>
-  <p class="soon">{t.soon}</p>
 </main>
 <SiteFooter lang={lang} />
 
@@ -170,12 +173,14 @@ const base = `/${lang.code}/`;
     var find = root.querySelector('[data-mode-panel=find]');
     var sell = root.querySelector('[data-mode-panel=sell]');
     var note = root.querySelector('.snote');
+    var bud = root.querySelectorAll('select[name=budget]');
     function setMode(m) {
       mode = m;
       tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-mode') === m)); });
       find.hidden = m === 'sell';
       sell.hidden = m !== 'sell';
       note.hidden = m === 'sell';
+      bud.forEach(function (s) { var on = s.getAttribute('data-for') === m; s.hidden = !on; s.disabled = !on; });
     }
     tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
     document.getElementById('search-form').addEventListener('submit', function (e) {
@@ -183,6 +188,7 @@ const base = `/${lang.code}/`;
       var f = new FormData(e.target);
       var qs = new URLSearchParams();
       if (f.get('type')) qs.set('type', f.get('type'));
+      if (f.get('budget')) qs.set('budget', f.get('budget'));
       if (String(f.get('area') || '').trim()) qs.set('area', String(f.get('area')).trim());
       var q = qs.toString();
       location.href = base + (mode === 'rent' ? 'rent/' : 'buy/') + (q ? '?' + q : '');
@@ -199,84 +205,72 @@ const base = `/${lang.code}/`;
 </script>
 
 <style>
-  main.home { background: var(--cream); }
+  main.home { background:var(--ivory); }
   [hidden] { display:none !important; }
-  .hero { position: relative; overflow: hidden; color: var(--cream); padding: 28px 0 72px; text-align:left;
-    background: radial-gradient(900px 480px at 85% 8%, rgba(242,183,5,.22), transparent 60%), linear-gradient(160deg, #012E21 0%, #03402f 55%, #0b5a43 100%); }
-  .glow { position:absolute; inset:auto -10% -30% 30%; height:60%; background: radial-gradient(closest-side, rgba(255,213,74,.14), transparent); pointer-events:none; }
-  .art { position:absolute; right:max(0px, calc(50vw - 640px)); bottom:0; width:min(640px, 48vw); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 90%,transparent 100%); height:auto; opacity:.95; pointer-events:none; }
+  .hero { position:relative; overflow:hidden; color:#fff; padding:28px 0 64px; text-align:left; background:linear-gradient(165deg, #052E25 0%, #03231B 100%); }
+  .art { position:absolute; right:max(12px, calc(50vw - 600px)); top:28px; width:min(420px, 34vw); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 90%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 90%,transparent 100%); height:auto; opacity:.85; pointer-events:none; }
   .hero-in { position:relative; z-index:2; }
-  .eyebrow { display:inline-block; margin:0 0 10px; padding:5px 14px; border:1px solid rgba(255,213,74,.55); border-radius:999px; color:#FFD54A; font-size:.85rem; letter-spacing:.06em; background:rgba(1,46,33,.45); }
-  .hero h1 { margin:0 0 10px; max-width:20ch; font-size:clamp(2rem, 4.2vw, 3rem); line-height:1.12; font-weight:800; letter-spacing:-.01em;
-    background:linear-gradient(180deg,#fff2bd 0%,#FFD54A 55%,#F2B705 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; }
-  .tagline { margin:0 0 12px; font-style:italic; color:#FFE9A8; opacity:.95; }
-  .hero p.lead { margin:0 0 18px; max-width:560px; font-size:1.05rem; opacity:.92; }
+  .eyebrow { margin:0 0 10px; color:var(--gold2); font-size:.82rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+  .hero h1 { margin:0 0 8px; max-width:18ch; font-size:clamp(1.9rem, 4vw, 2.9rem); line-height:1.15; font-weight:700; letter-spacing:-.015em; color:#fff; }
+  .tagline { margin:0 0 12px; color:var(--gold2); font-weight:600; }
+  .hero p.lead { margin:0 0 22px; max-width:520px; font-size:1.02rem; opacity:.9; }
 
-  .search { max-width:600px; background:rgba(255,255,255,.97); color:var(--ink); border-radius:20px; padding:12px; box-shadow:0 24px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(255,213,74,.35); }
-  .tabs { display:flex; gap:6px; padding:4px; background:#efe9d8; border-radius:14px; width:fit-content; margin:0 0 12px; }
-  .tabs button { border:0; background:transparent; font:inherit; font-weight:700; color:#4d5d55; padding:9px 22px; border-radius:11px; cursor:pointer; }
-  .tabs button[aria-selected="true"] { background:var(--green); color:var(--gold2); box-shadow:0 2px 8px rgba(1,46,33,.35); }
-  .fields { display:grid; grid-template-columns:1fr 1.3fr auto; gap:10px; align-items:end; }
-  .fields label span { display:block; font-size:.78rem; font-weight:700; color:#5b6a63; margin:0 0 5px 4px; text-transform:uppercase; letter-spacing:.05em; }
-  .fields select, .fields input { width:100%; height:52px; border:1.5px solid #ded6c0; border-radius:12px; padding:0 14px; font:inherit; color:var(--ink); background:#fff; }
-  .fields select:focus, .fields input:focus { outline:3px solid rgba(242,183,5,.5); border-color:var(--gold); }
-  .go { display:inline-flex; align-items:center; justify-content:center; height:52px; padding:0 30px; border:0; border-radius:12px; font:inherit; font-weight:800; cursor:pointer; text-decoration:none;
-    color:var(--green); background:linear-gradient(180deg,#FFD54A,#F2B705); box-shadow:0 6px 18px rgba(242,183,5,.45); transition:transform .15s, box-shadow .15s; }
-  .go:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(242,183,5,.55); }
-  .sellbox { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; padding:6px 6px 8px; }
-  .sellbox p { margin:0; flex:1 1 320px; color:#33443c; }
-  .snote { margin:10px 6px 2px; font-size:.82rem; color:#6a7a72; }
+  .search { max-width:760px; background:#fff; color:var(--ink); border-radius:16px; padding:10px 14px 14px; box-shadow:0 18px 40px rgba(0,0,0,.28); }
+  .tabs { display:flex; gap:4px; margin:0 0 10px; border-bottom:1px solid var(--line); overflow-x:auto; }
+  .tabs button { border:0; background:transparent; font:inherit; font-weight:600; color:var(--muted); padding:11px 14px; min-height:44px; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  .tabs button[aria-selected="true"] { color:var(--green); border-bottom-color:var(--gold); }
+  .fields { display:grid; grid-template-columns:1.4fr 1fr 1fr auto; gap:10px; align-items:end; }
+  .fields label span { display:block; font-size:.76rem; font-weight:600; color:var(--muted); margin:0 0 4px 2px; }
+  .fields select, .fields input { width:100%; height:48px; border:1px solid #d9d4c4; border-radius:10px; padding:0 12px; font:inherit; font-size:.95rem; color:var(--ink); background:#fff; text-overflow:ellipsis; }
+  .fields select:focus, .fields input:focus { border-color:var(--gold); }
+  .go { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:48px; padding:0 22px; border:0; border-radius:10px; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; color:var(--green-d); background:var(--gold); transition:background .15s; }
+  .go:hover { background:var(--gold2); }
+  .sellbox { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; padding:8px 4px 4px; }
+  .sellbox p { margin:0; flex:1 1 300px; color:#33443c; }
+  .snote { margin:10px 2px 0; font-size:.8rem; color:var(--muted); }
 
-  .wrap h2 { margin:0 0 26px; color:var(--green); font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.2; }
-  .steps { padding:72px 0 24px; text-align:center; }
-  .steps ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:s; }
-  .steps li { position:relative; background:#fff; border-radius:18px; padding:34px 22px 26px; box-shadow:0 2px 14px rgba(1,46,33,.08); }
-  .steps .num { display:grid; place-items:center; width:48px; height:48px; margin:-58px auto 12px; border-radius:50%; background:linear-gradient(180deg,#FFD54A,#F2B705); color:var(--green); font-weight:800; font-size:1.2rem; box-shadow:0 6px 14px rgba(242,183,5,.5); }
-  .steps h3 { margin:0 0 6px; color:var(--green); font-size:1.15rem; }
-  .steps p { margin:0; color:#4d5d55; }
-  .steps ol { margin-top:36px; }
+  .wrap h2 { margin:0 0 22px; color:var(--green); font-size:clamp(1.35rem,3vw,1.9rem); line-height:1.25; font-weight:700; }
+  section.cats, section.featured, section.locs, section.why, section.how { padding:44px 0 8px; }
+  .catgrid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+  .catgrid a { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; text-decoration:none; padding:18px 8px; min-height:104px; background:#fff; border:1px solid var(--line); border-radius:var(--r); color:var(--green); font-weight:600; font-size:.95rem; overflow-wrap:anywhere; hyphens:auto; transition:border-color .2s, transform .2s; }
+  .catgrid a:hover { border-color:var(--gold); transform:translateY(-3px); }
+  .catgrid :global(svg) { width:30px; height:30px; color:var(--gold); }
+  .fsoon { margin:0; padding:22px; border:1px dashed #cfc8b2; border-radius:var(--r); background:#fff; color:var(--muted); text-align:center; }
+  .locgrid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .locgrid li { position:relative; display:flex; flex-direction:column; justify-content:flex-end; gap:2px; min-height:120px; padding:16px; border-radius:var(--r); color:#fff; background:linear-gradient(160deg,#0A3D31,#052E25); overflow:hidden; }
+  .locgrid svg { position:absolute; top:14px; right:14px; width:22px; height:22px; color:var(--gold2); }
+  .locgrid strong { font-size:1.1rem; font-weight:600; }
+  .locgrid em { font-style:normal; font-size:.78rem; color:var(--gold2); }
+  .whygrid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .whygrid li { display:flex; flex-direction:column; gap:10px; padding:20px 16px; background:#fff; border:1px solid var(--line); border-radius:var(--r); font-weight:600; color:var(--green); line-height:1.35; }
+  .whygrid :global(svg) { width:28px; height:28px; color:var(--gold); }
+  .how ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .how li { display:flex; gap:14px; align-items:flex-start; padding:20px 16px; background:#fff; border:1px solid var(--line); border-radius:var(--r); }
+  .how .num { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--green); color:var(--gold2); font-weight:700; font-size:.95rem; }
+  .how h3 { margin:0 0 4px; color:var(--green); font-size:1.02rem; font-weight:600; }
+  .how p { margin:0; color:var(--muted); font-size:.93rem; }
+  .agent { margin:52px 0 0; background:var(--green); color:#fff; }
+  .agent .wrap { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; padding-top:36px; padding-bottom:36px; }
+  .agent h2 { margin:0 0 6px; color:#fff; } .agent p { margin:0; max-width:620px; opacity:.88; }
 
-  .cards { padding:48px 0 24px; }
-  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .card { position:relative; display:block; text-decoration:none; color:var(--cream); border-radius:20px; padding:30px 26px 26px; overflow:hidden; min-height:230px;
-    background:linear-gradient(155deg,#012E21,#0b5a43); box-shadow:0 10px 30px rgba(1,46,33,.25); transition:transform .25s, box-shadow .25s; }
-  .card::after { content:""; position:absolute; right:-40px; top:-40px; width:150px; height:150px; border-radius:50%; background:radial-gradient(closest-side, rgba(255,213,74,.28), transparent); }
-  .card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(1,46,33,.35); }
-  .card svg { width:46px; height:46px; color:#FFD54A; margin-bottom:16px; }
-  .card h3 { margin:0 0 8px; font-size:1.5rem; color:#FFD54A; }
-  .card p { margin:0 0 18px; opacity:.92; }
-  .card .more { font-weight:700; color:#FFD54A; }
-  .card .more::after { content:" →"; }
-
-  .featured { padding:56px 0 24px; }
-  .ph { background:#fff; border-radius:18px; padding:12px 12px 20px; box-shadow:0 2px 14px rgba(1,46,33,.08); }
-  .ph .img, .ph .l1, .ph .l2 { background:linear-gradient(100deg,#ece6d4 30%,#f7f2e4 50%,#ece6d4 70%); background-size:220% 100%; animation:sh 2.2s linear infinite; border-radius:10px; }
-  .ph .img { height:170px; margin-bottom:14px; } .ph .l1 { height:16px; width:70%; margin:0 4px 10px; } .ph .l2 { height:12px; width:45%; margin:0 4px; }
-  @keyframes sh { to { background-position:-220% 0; } }
-  .fsoon { text-align:center; margin:20px 0 0; color:#5b6a63; font-weight:600; }
-
-  .values { padding:56px 0 24px; text-align:center; }
-  .agent { margin:48px 0 0; background:linear-gradient(120deg,#012E21,#0b5a43); color:var(--cream); }
-  .agent .wrap { display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; padding-top:40px; padding-bottom:40px; }
-  .agent h2 { margin:0 0 8px; color:#FFD54A; } .agent p { margin:0; max-width:620px; opacity:.92; }
-  p.soon { padding-top:28px; }
-
-  .villa .win { animation:warm 5s ease-in-out infinite; } .sun { animation:pulse 7s ease-in-out infinite; transform-origin:470px 110px; }
-  @keyframes warm { 50% { opacity:.78; } } @keyframes pulse { 50% { transform:scale(1.06); opacity:.85; } }
-
-  :global(html.rv) .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease var(--d,0ms), transform .6s ease var(--d,0ms); }
+  :global(html.rv) .reveal { opacity:0; transform:translateY(14px); transition:opacity .5s ease var(--d,0ms), transform .5s ease var(--d,0ms); }
   :global(html.rv) .reveal.in { opacity:1; transform:none; }
-  @media (prefers-reduced-motion: reduce) { .villa .win, .sun, .ph .img, .ph .l1, .ph .l2 { animation:none; } }
 
-  @media (max-width: 820px) {
-    .hero { padding:40px 0 70px; }
-    .hero h1 { max-width:none; font-size:clamp(2rem, 8vw, 2.8rem); }
-    .art { width:118vw; right:-28vw; opacity:.45; -webkit-mask-image:none; mask-image:none; }
-    .fields { grid-template-columns:1fr; }
-    .go { width:100%; }
-    .steps ol, .grid3 { grid-template-columns:1fr; }
-    .steps .num { margin-top:-58px; }
-    .card { min-height:0; }
-    .ph .img { height:140px; }
+  @media (max-width: 900px) {
+    .catgrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .locgrid, .whygrid { grid-template-columns:repeat(2,1fr); }
+    .how ol { grid-template-columns:1fr; }
+    .fields { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .fields .f-loc, .fields .go { grid-column:1/-1; }
   }
+  @media (max-width: 820px) {
+    .hero { padding:26px 0 44px; }
+    .hero h1 { max-width:none; font-size:clamp(1.75rem, 7.4vw, 2.3rem); }
+    .art { top:auto; bottom:0; width:120vw; right:-30vw; opacity:.28; -webkit-mask-image:none; mask-image:none; }
+    .go { width:100%; }
+    .sellbox .go { width:100%; }
+    .agent .go { width:100%; }
+  }
+  @media (max-width: 380px) { .fields { grid-template-columns:1fr; } .catgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (prefers-reduced-motion: reduce) { :global(html.rv) .reveal { opacity:1; transform:none; transition:none; } }
 </style>

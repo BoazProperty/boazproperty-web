@@ -126,9 +126,9 @@ export const it: PageSet = {
   },
   about: {
     title: 'Chi siamo | BOAZ PROPERTY',
-    description: 'BOAZ PROPERTY: costruito sulla fiducia, radicato nella fede. Una piattaforma immobiliare in Thailandia fondata su onestà e trasparenza.',
+    description: 'BOAZ PROPERTY: Beyond Property. Beyond Expectations. Una piattaforma immobiliare in Thailandia fondata su onestà e trasparenza.',
     h1: 'Chi è BOAZ PROPERTY',
-    lead: 'Costruito sulla fiducia, radicato nella fede. Vogliamo che acquistare, vendere e affittare immobili sia qualcosa di cui fidarsi.',
+    lead: 'Beyond Property. Beyond Expectations. Vogliamo che acquistare, vendere e affittare immobili sia qualcosa di cui fidarsi.',
     sections: [
       {
         h2: 'L’origine del nome',
