@@ -37,6 +37,7 @@ const ogImage = SITE + '/brand/og-image.png';
           var q = new URLSearchParams(location.search).get('admin');
           if (q === '1') { localStorage.setItem('boaz_admin', '1'); localStorage.removeItem('boaz_view'); }
           if (q === '0') { localStorage.removeItem('boaz_admin'); localStorage.removeItem('boaz_view'); }
+          if (localStorage.getItem('boaz_signed') === '1') document.documentElement.classList.add('sin');
           if (localStorage.getItem('boaz_admin') === '1') {
             document.documentElement.classList.add('adm');
             if (localStorage.getItem('boaz_view') === 'visitor') document.documentElement.classList.add('pv');
@@ -100,6 +101,10 @@ const ogImage = SITE + '/brand/og-image.png';
       html.adm .acct-out { display:none; }
       html.adm.pv .acct-in { display:none; }
       html.adm.pv .acct-out { display:list-item; }
+      .acct-so { display:none; }
+      html.adm .acct-so, html.sin .acct-so { display:list-item; }
+      html.adm.pv:not(.sin) .acct-so { display:none; }
+      html.sin .acct-out, html.sin.adm.pv .acct-out { display:none; }
       .logout { font:inherit; background:none; border:0; padding:0; color:inherit; cursor:pointer; text-align:left; width:100%; }
       details.navmenu li.acct { border-top:1px solid #e7e1d1; margin-top:6px; padding-top:6px; }
       details.navmenu li.acct ~ li.acct { border-top:0; margin-top:0; padding-top:0; }
@@ -216,13 +221,6 @@ const ogImage = SITE + '/brand/og-image.png';
     )}
     <script is:inline>
       document.addEventListener('click', function (e) {
-        var lo = e.target && e.target.closest && e.target.closest('.logout');
-        if (!lo) return;
-        try { localStorage.removeItem('boaz_admin'); localStorage.removeItem('boaz_view'); } catch (x) {}
-        var seg = location.pathname.split('/')[1];
-        location.href = /^(th|en|ru|zh|de|no|fr|it)$/.test(seg) ? '/' + seg + '/' : '/';
-      });
-      document.addEventListener('click', function (e) {
         document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
           if (d.open && !d.contains(e.target)) d.open = false;
         });
@@ -333,5 +331,6 @@ const ogImage = SITE + '/brand/og-image.png';
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
     </script>
+    <script>import '../scripts/account.ts';</script>
   </body>
 </html>

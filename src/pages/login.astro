@@ -5,30 +5,133 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { langByCode } from '../i18n/langs';
 const lang = langByCode('th')!;
 ---
-<Base title="เข้าสู่ระบบ | BOAZ PROPERTY" description="เข้าสู่ระบบสำหรับเอเจนต์และทีมงาน BOAZ PROPERTY · Sign in for agents and staff (not open yet)." path="/login/" forceNoindex={true} showHreflang={false}>
+<Base title="เข้าสู่ระบบ | BOAZ PROPERTY" description="เข้าสู่ระบบหรือสมัครสมาชิก BOAZ PROPERTY สำหรับสมาชิกและเอเจนต์ · Sign in or create a BOAZ PROPERTY account." path="/login/" forceNoindex={true} showHreflang={false}>
   <SiteHeader lang={lang} />
   <main>
     <section class="hero sub">
       <div class="wrap">
         <h1>เข้าสู่ระบบ · Sign in</h1>
-        <p class="lead">สำหรับเอเจนต์และทีมงาน BOAZ PROPERTY · For BOAZ PROPERTY agents and staff</p>
+        <p class="lead">สมาชิกและเอเจนต์ BOAZ PROPERTY · BOAZ PROPERTY members and agents</p>
       </div>
     </section>
     <div class="wrap content">
-      <form class="loginbox" onsubmit="return false" aria-describedby="login-note">
-        <label>อีเมล · Email<input type="email" disabled autocomplete="username" /></label>
-        <label>รหัสผ่าน · Password<input type="password" disabled autocomplete="current-password" /></label>
-        <button type="button" class="btn" disabled>เข้าสู่ระบบ · Sign in</button>
-      </form>
-      <p class="note" id="login-note">ระบบเข้าสู่ระบบยังไม่เปิดใช้งาน กำลังพัฒนาร่วมกับระบบหลังบ้าน ขณะนี้ยังไม่สามารถสมัครหรือเข้าสู่ระบบได้ · The sign-in system is not open yet. It is being built together with the back office.</p>
+      <div id="authbox" class="authbox">
+        <div class="tabs2" role="tablist">
+          <button type="button" role="tab" data-mode="signin" aria-selected="true">เข้าสู่ระบบ · Sign in</button>
+          <button type="button" role="tab" data-mode="signup" aria-selected="false">สมัครสมาชิก · Sign up</button>
+        </div>
+        <form id="authform" class="loginbox" novalidate>
+          <label>อีเมล · Email<input id="f-email" type="email" required autocomplete="username" inputmode="email" /></label>
+          <label id="pwrow">รหัสผ่าน · Password<input id="f-pw" type="password" required minlength="8" autocomplete="current-password" /></label>
+          <p class="hint" id="pwhint" hidden>อย่างน้อย 8 ตัวอักษร · At least 8 characters</p>
+          <button type="submit" class="btn" id="f-go">เข้าสู่ระบบ · Sign in</button>
+          <button type="button" class="linkbtn" id="f-forgot">ลืมรหัสผ่าน · Forgot password</button>
+        </form>
+        <div id="acct" class="acctbox" hidden>
+          <p><strong id="a-email"></strong></p>
+          <p id="a-state"></p>
+          <div class="row2">
+            <button type="button" class="btn" id="a-recheck" hidden>ฉันกดลิงก์แล้ว ตรวจใหม่ · I clicked the link, check again</button>
+            <button type="button" class="linkbtn" id="a-resend" hidden>ส่งอีเมลยืนยันอีกครั้ง · Resend verification e-mail</button>
+            <button type="button" class="btn" id="a-out">ออกจากระบบ · Sign out</button>
+          </div>
+          <p class="note">บัญชีนี้เป็นสมาชิกทั่วไป สิทธิ์เอเจนต์/ทีมงานยังไม่เปิดใช้ และแบบฟอร์มฝากขาย/ฝากเช่ายังไม่เชื่อมต่อ · This is a basic member account. Agent/staff roles and the listing forms are not connected yet.</p>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="note">ระบบอยู่ระหว่างทดสอบ ยังไม่เปิดให้สาธารณะ · The system is in testing and not open to the public yet.</p>
       <p class="more"><a class="btn" href="/th/">กลับหน้าแรก · Back to home</a></p>
     </div>
   </main>
   <SiteFooter lang={lang} />
 </Base>
 <style>
-  .loginbox { max-width:420px; margin:0 0 20px; display:grid; gap:14px; }
+  .authbox { max-width:440px; margin:0 0 20px; }
+  .tabs2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
+  .tabs2 button { font:inherit; font-weight:600; padding:11px 8px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--green); cursor:pointer; min-height:46px; }
+  .tabs2 button[aria-selected="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+  .loginbox { margin:0 0 10px; display:grid; gap:14px; }
   .loginbox label { display:grid; gap:6px; font-weight:600; color:var(--green); }
-  .loginbox input { font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#f4f1e8; min-height:46px; }
-  .loginbox .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .loginbox input { font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; min-height:46px; }
+  .loginbox .btn[disabled], .acctbox .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .hint { margin:-6px 0 0; font-size:.9rem; color:#5b6b64; }
+  .linkbtn { font:inherit; background:none; border:0; color:var(--green); text-decoration:underline; cursor:pointer; padding:8px 0; text-align:left; }
+  .acctbox { display:grid; gap:12px; }
+  .row2 { display:grid; gap:10px; justify-items:start; }
+  .msg { min-height:1.4em; margin:6px 0 0; font-weight:600; }
+  .msg.err { color:#b3261e; }
+  .msg.ok { color:#1b6b3a; }
 </style>
+<script>
+  import { backend, BackendAuthError } from '../lib/backend';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const form = $('authform') as HTMLFormElement;
+  const email = $('f-email') as HTMLInputElement;
+  const pw = $('f-pw') as HTMLInputElement;
+  const go = $('f-go') as HTMLButtonElement;
+  const msg = $('msg');
+  let mode: 'signin' | 'signup' = 'signin';
+
+  const ERR: Record<string, string> = {
+    'invalid-credentials': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง · Wrong e-mail or password',
+    'email-in-use': 'อีเมลนี้สมัครไว้แล้ว ลองเข้าสู่ระบบ · This e-mail is already registered; try signing in',
+    'weak-password': 'รหัสผ่านสั้นหรือง่ายเกินไป (อย่างน้อย 8 ตัวอักษร) · Password too weak (min 8 characters)',
+    'invalid-email': 'รูปแบบอีเมลไม่ถูกต้อง · Invalid e-mail address',
+    'too-many-requests': 'ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่ · Too many attempts, wait a moment',
+    network: 'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ · Network problem, please retry',
+    unknown: 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง · Something went wrong, please retry',
+  };
+  const say = (t: string, kind: 'err' | 'ok' | '' = '') => { msg.textContent = t; msg.className = 'msg ' + kind; };
+  const fail = (e: unknown) => say(ERR[e instanceof BackendAuthError ? e.code : 'unknown'], 'err');
+
+  function setMode(m: 'signin' | 'signup') {
+    mode = m;
+    document.querySelectorAll<HTMLButtonElement>('.tabs2 button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    go.textContent = m === 'signin' ? 'เข้าสู่ระบบ · Sign in' : 'สมัครสมาชิก · Sign up';
+    pw.autocomplete = m === 'signin' ? 'current-password' : 'new-password';
+    $('pwhint').hidden = m === 'signin';
+    $('f-forgot').hidden = m === 'signup';
+    say('');
+  }
+  document.querySelectorAll<HTMLButtonElement>('.tabs2 button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode as 'signin' | 'signup')));
+
+  function mark(signed: boolean) {
+    try { signed ? localStorage.setItem('boaz_signed', '1') : localStorage.removeItem('boaz_signed'); } catch { /* ignore */ }
+    document.documentElement.classList.toggle('sin', signed);
+  }
+  function render(u: { email: string; emailVerified: boolean } | null) {
+    mark(!!u);
+    form.hidden = !!u; document.querySelector<HTMLElement>('.tabs2')!.hidden = !!u;
+    $('acct').hidden = !u;
+    if (!u) return;
+    $('a-email').textContent = u.email;
+    $('a-state').textContent = u.emailVerified
+      ? '✔ ยืนยันอีเมลแล้ว · E-mail verified'
+      : 'ยังไม่ได้ยืนยันอีเมล กรุณากดลิงก์ในอีเมลที่ส่งให้ (ดูในโฟลเดอร์สแปมด้วย) · E-mail not verified yet. Open the link we sent (check spam too).';
+    $('a-recheck').hidden = u.emailVerified; $('a-resend').hidden = u.emailVerified;
+  }
+  backend.auth.onChange(render);
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const em = email.value.trim(); const p = pw.value;
+    if (!em || !em.includes('@')) return say(ERR['invalid-email'], 'err');
+    if (mode === 'signup' && p.length < 8) return say(ERR['weak-password'], 'err');
+    if (!p) return say(ERR['invalid-credentials'], 'err');
+    go.disabled = true; say('กำลังดำเนินการ… · Working…');
+    try {
+      if (mode === 'signin') await backend.auth.signIn(em, p); else await backend.auth.signUp(em, p);
+      pw.value = '';
+      say(mode === 'signup' ? 'สมัครแล้ว ส่งอีเมลยืนยันให้แล้ว · Account created, verification e-mail sent' : 'เข้าสู่ระบบแล้ว · Signed in', 'ok');
+    } catch (e) { fail(e); } finally { go.disabled = false; }
+  });
+  $('f-forgot').addEventListener('click', async () => {
+    const em = email.value.trim();
+    if (!em || !em.includes('@')) return say('กรอกอีเมลก่อน แล้วกด ลืมรหัสผ่าน · Enter your e-mail first', 'err');
+    try { await backend.auth.resetPassword(em); say('ถ้าอีเมลนี้มีบัญชี เราได้ส่งลิงก์ตั้งรหัสใหม่ให้แล้ว · If that e-mail has an account, a reset link was sent', 'ok'); } catch (e) { fail(e); }
+  });
+  $('a-resend').addEventListener('click', async () => { try { await backend.auth.sendVerification(); say('ส่งอีเมลยืนยันแล้ว · Verification e-mail sent', 'ok'); } catch (e) { fail(e); } });
+  $('a-recheck').addEventListener('click', async () => { try { const u = await backend.auth.refresh(); render(u); say(u?.emailVerified ? 'ยืนยันอีเมลสำเร็จ · Verified' : 'ยังไม่พบการยืนยัน · Not verified yet', u?.emailVerified ? 'ok' : 'err'); } catch (e) { fail(e); } });
+  $('a-out').addEventListener('click', async () => { try { await backend.auth.signOut(); render(null); say('ออกจากระบบแล้ว · Signed out', 'ok'); } catch (e) { fail(e); } });
+  setMode('signin');
+</script>
