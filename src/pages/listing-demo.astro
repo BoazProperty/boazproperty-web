@@ -106,6 +106,33 @@ const lang = langByCode('th')!;
         <p class="ld-btns"><button type="button" class="btn" id="b-pub">เผยแพร่ขึ้นเว็บ</button> <button type="button" class="btn ghost" id="b-unpub" hidden>ถอนประกาศ</button> <button type="button" class="btn ghost" id="b-reset">เริ่มใหม่ทั้งหมด</button></p>
       </section>
 
+      <section class="mx" id="mx">
+        <h2>ตารางติ๊กงาน (ตัวอย่างหน้าแดชบอร์ดแบบใหม่)</h2>
+        <p class="hint">ใหม่สุดอยู่บนสุด · กดช่องที่มีกรอบเหลืองเพื่อทำขั้นนั้นในหน้าต่างป๊อปอัป · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว" · ช่องที่ติ๊กแล้วกดดูรายละเอียดได้</p>
+        <div class="mx-tabs" id="mx-g" role="tablist">
+          <button type="button" role="tab" data-g="br" aria-selected="true">หาซื้อ / หาเช่า (4 ขั้น)</button>
+          <button type="button" role="tab" data-g="ls" aria-selected="false">ฝากขาย / ฝากให้เช่า (7 ขั้น)</button>
+        </div>
+        <div class="mx-tabs sub" id="mx-v" role="tablist">
+          <button type="button" role="tab" data-v="open" aria-selected="true">งานค้าง <b id="mx-n-open">0</b></button>
+          <button type="button" role="tab" data-v="closed" aria-selected="false">ปิดแล้ว <b id="mx-n-closed">0</b></button>
+        </div>
+        <div class="mx-wrap"><table class="mx-t" id="mx-t"></table></div>
+        <p class="ld-msg" id="mx-m"></p>
+        <dialog id="mx-d" class="mx-d">
+          <form method="dialog" id="mx-f">
+            <h3 id="mx-dt"></h3>
+            <p class="tags" id="mx-dw"></p>
+            <p id="mx-dh" class="hint"></p>
+            <div id="mx-info" class="ld-card" hidden></div>
+            <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option>สำเร็จ</option><option>ไม่สำเร็จ</option><option>ไม่สนใจ</option><option>สแปม</option></select></label>
+            <label id="mx-ln">บันทึกภายใน (ลูกค้าไม่เห็น)<textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
+            <p class="ld-msg err" id="mx-e"></p>
+            <div class="ld-btns"><button type="button" class="btn" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="btn danger" id="mx-undo" hidden>ยกเลิกการติ๊ก</button><button type="button" class="btn ghost" id="mx-x">ปิด</button></div>
+          </form>
+        </dialog>
+      </section>
+
       <section class="ld-div">
         <h2>แบ่งงานอย่างไร</h2>
         <ul class="list">
@@ -175,6 +202,33 @@ const lang = langByCode('th')!;
   .ld-pub.off { opacity:.55; }
   .ld-div { margin:26px 0 8px; }
   @media (max-width:520px) { .ld-tabs { grid-template-columns:repeat(2,1fr); } .ld-panel { padding:12px; } .ld-btns .btn { flex:1 1 100%; } }
+  .mx { margin:6px 0 26px; }
+  .mx .hint { color:var(--muted); font-size:.88rem; margin:4px 0 10px; }
+  .mx-tabs { display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap; }
+  .mx-tabs button { font:inherit; font-weight:700; font-size:.88rem; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--green); cursor:pointer; }
+  .mx-tabs button[aria-selected="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+  .mx-tabs.sub button { font-size:.82rem; padding:5px 11px; }
+  .mx-wrap { border:1px solid var(--green); border-radius:12px; overflow:hidden; background:#fff; }
+  .mx-t { border-collapse:collapse; width:100%; table-layout:fixed; }
+  .mx-t th { background:#e8eefc; color:#1b2a55; font-size:.68rem; line-height:1.15; padding:4px 1px; border:1px solid #c9d3ec; font-weight:700; }
+  .mx-t th:first-child { width:36%; text-align:left; padding-left:8px; }
+  .mx-t th b { display:block; font-size:.8rem; }
+  .mx-t td { border:1px solid #d6dcec; padding:3px; height:42px; text-align:center; }
+  .mx-t td.nm { text-align:left; padding:3px 6px; line-height:1.2; overflow:hidden; }
+  .mx-t td.nm b { display:block; font-size:.86rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mx-t td.nm small { color:var(--muted); font-size:.7rem; }
+  .mx-t tr.dn td { background:#e8f5ec; } .mx-t tr.dn td.nm b { text-decoration:line-through; color:#4a6b55; }
+  .mx-c { width:100%; max-width:34px; height:32px; border-radius:7px; border:2px solid #dfe5f2; background:#fff; padding:0; cursor:default; font:inherit; font-size:1.05rem; line-height:1; color:#fff; }
+  .mx-c.ok { background:#1d7a3e; border-color:#1d7a3e; cursor:pointer; }
+  .mx-c.nx { border-color:#d9a21b; background:#fff7dc; cursor:pointer; box-shadow:0 0 0 2px rgba(217,162,27,.25); }
+  .mx-c:disabled { opacity:.55; }
+  .mx-t td.nxc { background:#fff9e6; }
+  .mx-empty { padding:22px 12px; text-align:center; color:var(--muted); }
+  .mx-d { border:0; border-radius:16px; padding:18px; width:min(92vw,460px); box-shadow:0 14px 50px rgba(0,0,0,.35); }
+  .mx-d::backdrop { background:rgba(0,0,0,.45); }
+  .mx-d h3 { margin:0 0 6px; color:var(--green); }
+  .mx-d label { display:grid; gap:4px; margin:0 0 10px; font-weight:600; color:var(--green); }
+  @media (max-width:520px) { .mx-t td { height:40px; } .mx-c { height:30px; } }
 </style>
 <script is:inline>
 (function () {
@@ -336,5 +390,110 @@ const lang = langByCode('th')!;
     ['m1', 'm2', 'm3', 'm4'].forEach(function (id) { msg(id, ''); }); renderAll();
   });
   renderAll();
+})();
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  var G = {
+    br: { steps: [
+      { n: 'อ่าน', t: 'อ่านแล้ว', who: 'ทีมงาน', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อลูกค้าแล้ว', who: 'ทีมงาน', hint: 'บันทึกว่าติดต่อทางไหน เมื่อไหร่ และผลที่คุย' },
+      { n: 'เสนอ', t: 'เสนอทรัพย์ / นัดชม', who: 'ทีมงาน', hint: 'ทรัพย์ที่เสนอ หรือวันเวลานัดชม' },
+      { n: 'ปิดงาน', t: 'ปิดงาน', who: 'ทีมงาน', hint: 'เลือกผลลัพธ์ของงานนี้', result: true }
+    ] },
+    ls: { steps: [
+      { n: 'อ่าน', t: 'อ่านแล้ว', who: 'ทีมงาน', hint: 'เปิดดูคำขอฝาก' },
+      { n: 'ติดต่อ', t: 'ติดต่อเจ้าของ / ยืนยันตัวตน', who: 'ทีมงาน', hint: 'โทรยืนยันว่าเป็นเจ้าของหรือมีอำนาจ' },
+      { n: 'สิทธิ์', t: 'ตรวจเอกสารสิทธิ์', who: 'ทีมงาน', hint: 'ดูเอกสารสิทธิ์ (เก็บในระบบส่วนตัว ไม่แสดงบนเว็บ)' },
+      { n: 'ขอรูป', t: 'ขอข้อมูลและรูป', who: 'ทีมงาน + เจ้าของ', hint: 'ขอและรับข้อมูล/รูปทรัพย์ พร้อมยืนยันสิทธิ์ในรูป' },
+      { n: 'ตรวจ', t: 'ตรวจรูปและข้อมูล', who: 'ทีมงานตรวจ', hint: 'ตรวจตามรายการตรวจ (ดูขั้น 3 ด้านบน) AI ช่วยเบื้องต้นได้ภายหลัง' },
+      { n: 'อนุมัติ', t: 'อนุมัติ', who: 'เจ้าของระบบเท่านั้น', hint: 'อนุมัติให้ขึ้นเว็บ' },
+      { n: 'ขึ้นเว็บ', t: 'เผยแพร่ แล้วปิดงาน', who: 'ทีมงาน', hint: 'กดเผยแพร่ขึ้นเว็บและปิดงาน', result: true }
+    ] }
+  };
+  function d(n) { var a = []; for (var i = 0; i < n; i++) a.push({ at: '19 ธ.ค. 20:' + (10 + i), by: 'ทีมงาน (ตัวอย่าง)', note: i === 1 ? 'โทรแล้ว คุยรายละเอียดเบื้องต้น (ตัวอย่าง)' : '' }); return a; }
+  var ROWS = {
+    br: [
+      { name: 'ลูกค้าตัวอย่าง ก.', kind: 'ซื้อ', when: '19 ธ.ค. 20:05', done: d(0) },
+      { name: 'ลูกค้าตัวอย่าง ข.', kind: 'เช่า', when: '19 ธ.ค. 19:40', done: d(1) },
+      { name: 'ลูกค้าตัวอย่าง ค.', kind: 'ซื้อ', when: '19 ธ.ค. 18:10', done: d(2) },
+      { name: 'ลูกค้าตัวอย่าง ง.', kind: 'เช่า', when: '18 ธ.ค. 16:20', done: d(3) },
+      { name: 'ลูกค้าตัวอย่าง จ.', kind: 'ซื้อ', when: '17 ธ.ค. 11:00', done: d(4), result: 'สำเร็จ' }
+    ],
+    ls: [
+      { name: 'เจ้าของตัวอย่าง ก.', kind: 'ฝากขาย', when: '19 ธ.ค. 20:01', done: d(0) },
+      { name: 'เจ้าของตัวอย่าง ข.', kind: 'ฝากเช่า', when: '19 ธ.ค. 17:30', done: d(2) },
+      { name: 'เจ้าของตัวอย่าง ค.', kind: 'ฝากขาย', when: '18 ธ.ค. 14:45', done: d(4) },
+      { name: 'เจ้าของตัวอย่าง ง.', kind: 'ฝากขาย', when: '17 ธ.ค. 10:15', done: d(6) },
+      { name: 'เจ้าของตัวอย่าง จ.', kind: 'ฝากเช่า', when: '15 ธ.ค. 09:30', done: d(7), result: 'สำเร็จ' }
+    ]
+  };
+  var g = 'br', v = 'open', cur = null;
+
+  function render() {
+    var steps = G[g].steps, t = $('mx-t'); t.replaceChildren();
+    var hr = el('tr'); hr.append(el('th', undefined, 'ผู้ติดต่อ'));
+    steps.forEach(function (s, i) { var th = el('th'); th.append(el('b', undefined, String(i + 1)), document.createTextNode(s.n)); hr.append(th); });
+    t.append(hr);
+    var open = 0, closed = 0, shown = 0;
+    ROWS[g].forEach(function (r) {
+      var isDone = r.done.length >= steps.length; if (isDone) closed++; else open++;
+      if ((v === 'closed') !== isDone) return;
+      shown++;
+      var tr = el('tr', isDone ? 'dn' : '');
+      var nm = el('td', 'nm'); nm.append(el('b', undefined, r.name), el('small', undefined, r.kind + ' · ' + r.when)); tr.append(nm);
+      steps.forEach(function (s, i) {
+        var td = el('td', i === r.done.length ? 'nxc' : '');
+        var b = el('button', 'mx-c'); b.type = 'button';
+        if (i < r.done.length) { b.className = 'mx-c ok'; b.textContent = '✓'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' เสร็จแล้ว ดูรายละเอียด'); b.addEventListener('click', function () { openDlg(r, i); }); }
+        else if (i === r.done.length) { b.className = 'mx-c nx'; b.setAttribute('aria-label', 'ทำขั้น ' + (i + 1) + ' ' + s.t); b.addEventListener('click', function () { openDlg(r, i); }); }
+        else { b.disabled = true; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ยังไม่ถึง'); }
+        td.append(b); tr.append(td);
+      });
+      t.append(tr);
+    });
+    if (!shown) { var er = el('tr'); var ec = el('td', 'mx-empty', v === 'open' ? 'ไม่มีงานค้าง' : 'ยังไม่มีงานที่ปิดแล้ว'); ec.colSpan = steps.length + 1; er.append(ec); t.append(er); }
+    $('mx-n-open').textContent = open; $('mx-n-closed').textContent = closed;
+  }
+  function openDlg(r, i) {
+    var s = G[g].steps[i]; var isDone = i < r.done.length; cur = { r: r, i: i, done: isDone };
+    $('mx-dt').textContent = 'ขั้น ' + (i + 1) + ' · ' + s.t;
+    var w = $('mx-dw'); w.replaceChildren(); w.append(el('span', 'tg t', s.who), document.createTextNode(' '), el('span', 'tg a', 'ลูกค้า: ' + r.name));
+    $('mx-dh').textContent = s.hint; $('mx-e').textContent = '';
+    var info = $('mx-info'); info.replaceChildren();
+    $('mx-lr').hidden = !s.result || isDone; $('mx-r').value = '';
+    $('mx-ln').hidden = isDone && i < r.done.length - 1 ? true : false;
+    $('mx-n').value = '';
+    if (isDone) {
+      info.hidden = false; var x = r.done[i];
+      info.append(el('b', undefined, 'บันทึกเมื่อ ' + x.at), el('div', undefined, 'โดย ' + x.by), el('div', undefined, x.note ? 'บันทึก: ' + x.note : 'ไม่มีบันทึก'));
+      if (s.result && r.result) info.append(el('div', undefined, 'ผลลัพธ์: ' + r.result));
+      var last = i === r.done.length - 1;
+      $('mx-ok').hidden = true; $('mx-undo').hidden = !last; $('mx-ln').hidden = !last;
+      $('mx-n').placeholder = 'เหตุผลที่ยกเลิกการติ๊ก (บังคับ)';
+    } else {
+      info.hidden = true; $('mx-ok').hidden = false; $('mx-undo').hidden = true; $('mx-n').placeholder = 'พิมพ์บันทึกที่นี่';
+    }
+    $('mx-d').showModal();
+  }
+  $('mx-ok').addEventListener('click', function () {
+    var s = G[g].steps[cur.i];
+    if (s.result && !$('mx-r').value) { $('mx-e').textContent = 'กรุณาเลือกผลลัพธ์'; return; }
+    cur.r.done.push({ at: 'ตอนนี้ (ตัวอย่าง)', by: 'คุณ (ตัวอย่าง)', note: $('mx-n').value.trim() });
+    if (s.result) cur.r.result = $('mx-r').value;
+    var closedNow = cur.r.done.length >= G[g].steps.length;
+    $('mx-d').close(); render();
+    var m = $('mx-m'); m.className = 'ld-msg okk'; m.textContent = closedNow ? 'ปิดงานแล้ว ย้ายไปแท็บ "ปิดแล้ว" (ตัวอย่าง)' : 'บันทึกขั้น ' + (cur.i + 1) + ' แล้ว (ตัวอย่าง ไม่ได้ส่งไปที่ใด)';
+  });
+  $('mx-undo').addEventListener('click', function () {
+    if ($('mx-n').value.trim().length < 5) { $('mx-e').textContent = 'กรุณาเขียนเหตุผลที่ยกเลิก (อย่างน้อย 5 ตัวอักษร)'; return; }
+    cur.r.done.pop(); delete cur.r.result; $('mx-d').close(); render();
+    var m = $('mx-m'); m.className = 'ld-msg'; m.textContent = 'ยกเลิกการติ๊กแล้ว บันทึกเหตุผลไว้ในประวัติ (ตัวอย่าง)';
+  });
+  $('mx-x').addEventListener('click', function () { $('mx-d').close(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#mx-g button'), function (b) { b.addEventListener('click', function () { g = b.getAttribute('data-g'); Array.prototype.forEach.call(document.querySelectorAll('#mx-g button'), function (x) { x.setAttribute('aria-selected', String(x === b)); }); $('mx-m').textContent = ''; render(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#mx-v button'), function (b) { b.addEventListener('click', function () { v = b.getAttribute('data-v'); Array.prototype.forEach.call(document.querySelectorAll('#mx-v button'), function (x) { x.setAttribute('aria-selected', String(x === b)); }); render(); }); });
+  render();
 })();
 </script>
