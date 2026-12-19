@@ -208,14 +208,14 @@ export const LIST_TEXT: Record<LangCode, ListText> = {
 };
 
 // Contact page chooser ("what can we help you with today?"). th = source, en = needs human review, others = AI drafts (not human-reviewed).
-export interface ChooseText { h: string; sub: string; other: string; picked: string; change: string; confirm: string }
+export interface ChooseText { h: string; sub: string; other: string; picked: string; change: string; confirm: string; close: string }
 export const CHOOSE_TEXT: Record<LangCode, ChooseText> = {
-  th: { h: 'วันนี้ให้เราช่วยเรื่องอะไรดี', sub: 'เลือกหัวข้อด้านล่าง ระบบจะเปิดแบบฟอร์มที่ตรงกับเรื่องของคุณ', other: 'เรื่องอื่น ๆ / สอบถามทั่วไป', picked: 'เรื่องที่คุณเลือก', change: 'เปลี่ยนเรื่อง', confirm: 'โปรดตรวจว่าเรื่องนี้ถูกต้องก่อนกดส่ง' },
-  en: { h: 'How can we help you today?', sub: 'Choose a topic below and we will open the matching form.', other: 'Something else / general question', picked: 'Your topic', change: 'Change topic', confirm: 'Please make sure this is the right topic before you send.' },
-  ru: { h: 'Чем мы можем помочь сегодня?', sub: 'Выберите тему ниже — мы откроем подходящую форму.', other: 'Другое / общий вопрос', picked: 'Ваша тема', change: 'Сменить тему', confirm: 'Убедитесь, что тема выбрана верно, прежде чем отправить.' },
-  zh: { h: '今天我们能帮您什么？', sub: '请选择下方主题，我们会打开对应的表单。', other: '其他 / 一般咨询', picked: '您选择的主题', change: '更换主题', confirm: '发送前请确认主题正确。' },
-  de: { h: 'Wobei können wir Ihnen heute helfen?', sub: 'Wählen Sie unten ein Thema, wir öffnen das passende Formular.', other: 'Anderes / allgemeine Frage', picked: 'Ihr Thema', change: 'Thema ändern', confirm: 'Bitte prüfen Sie vor dem Senden, ob das Thema stimmt.' },
-  no: { h: 'Hva kan vi hjelpe deg med i dag?', sub: 'Velg et tema under, så åpner vi riktig skjema.', other: 'Annet / generelt spørsmål', picked: 'Ditt tema', change: 'Bytt tema', confirm: 'Kontroller at temaet stemmer før du sender.' },
-  fr: { h: 'En quoi pouvons-nous vous aider aujourd’hui ?', sub: 'Choisissez un sujet ci-dessous, nous ouvrirons le formulaire adapté.', other: 'Autre / question générale', picked: 'Votre sujet', change: 'Changer de sujet', confirm: 'Vérifiez que le sujet est correct avant d’envoyer.' },
-  it: { h: 'Come possiamo aiutarti oggi?', sub: 'Scegli un argomento qui sotto: apriremo il modulo corretto.', other: 'Altro / domanda generale', picked: 'Il tuo argomento', change: 'Cambia argomento', confirm: 'Controlla che l’argomento sia corretto prima di inviare.' },
+  th: { h: 'วันนี้ให้เราช่วยเรื่องอะไรดี', sub: 'เลือกหัวข้อด้านล่าง ระบบจะเปิดแบบฟอร์มที่ตรงกับเรื่องของคุณ', other: 'เรื่องอื่น ๆ / สอบถามทั่วไป', picked: 'เรื่องที่คุณเลือก', change: 'เปลี่ยนเรื่อง', confirm: 'โปรดตรวจว่าเรื่องนี้ถูกต้องก่อนกดส่ง', close: 'ปิด' },
+  en: { h: 'How can we help you today?', sub: 'Choose a topic below and we will open the matching form.', other: 'Something else / general question', picked: 'Your topic', change: 'Change topic', confirm: 'Please make sure this is the right topic before you send.', close: 'Close' },
+  ru: { h: 'Чем мы можем помочь сегодня?', sub: 'Выберите тему ниже — мы откроем подходящую форму.', other: 'Другое / общий вопрос', picked: 'Ваша тема', change: 'Сменить тему', confirm: 'Убедитесь, что тема выбрана верно, прежде чем отправить.', close: 'Закрыть' },
+  zh: { h: '今天我们能帮您什么？', sub: '请选择下方主题，我们会打开对应的表单。', other: '其他 / 一般咨询', picked: '您选择的主题', change: '更换主题', confirm: '发送前请确认主题正确。', close: '关闭' },
+  de: { h: 'Wobei können wir Ihnen heute helfen?', sub: 'Wählen Sie unten ein Thema, wir öffnen das passende Formular.', other: 'Anderes / allgemeine Frage', picked: 'Ihr Thema', change: 'Thema ändern', confirm: 'Bitte prüfen Sie vor dem Senden, ob das Thema stimmt.', close: 'Schließen' },
+  no: { h: 'Hva kan vi hjelpe deg med i dag?', sub: 'Velg et tema under, så åpner vi riktig skjema.', other: 'Annet / generelt spørsmål', picked: 'Ditt tema', change: 'Bytt tema', confirm: 'Kontroller at temaet stemmer før du sender.', close: 'Lukk' },
+  fr: { h: 'En quoi pouvons-nous vous aider aujourd’hui ?', sub: 'Choisissez un sujet ci-dessous, nous ouvrirons le formulaire adapté.', other: 'Autre / question générale', picked: 'Votre sujet', change: 'Changer de sujet', confirm: 'Vérifiez que le sujet est correct avant d’envoyer.', close: 'Fermer' },
+  it: { h: 'Come possiamo aiutarti oggi?', sub: 'Scegli un argomento qui sotto: apriremo il modulo corretto.', other: 'Altro / domanda generale', picked: 'Il tuo argomento', change: 'Cambia argomento', confirm: 'Controlla che l’argomento sia corretto prima di inviare.', close: 'Chiudi' },
 };
