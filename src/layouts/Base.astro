@@ -71,6 +71,8 @@ const ogImage = SITE + '/brand/og-image.png';
       body { margin:0; font-family: "Inter Variable", "Noto Sans Thai Variable", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Roboto, Arial, sans-serif; font-size:16px; color:var(--ink); background:var(--cream); line-height:1.6; }
       html:lang(th) body { font-family: "Noto Sans Thai Variable", "Inter Variable", system-ui, sans-serif; line-break:strict; word-break:normal; overflow-wrap:break-word; }
       h1, h2, h3 { text-wrap:balance; }
+      p, li { text-wrap:pretty; } /* avoid a lone word/character on the last line */
+      html:lang(zh-Hans) body, html:lang(zh) body { line-break:strict; }
       a { color: inherit; }
       a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -177,9 +179,10 @@ const ogImage = SITE + '/brand/og-image.png';
       .cover-in { max-width:560px; }
       .cover-in img { max-width:78vw; height:auto; margin:0 auto 22px; display:block; }
       .cover-block + .cover-block { margin-top:26px; padding-top:22px; border-top:1px solid rgba(217,186,114,.3); }
-      .cover-title { margin:0 0 10px; font-size:clamp(1.5rem,5vw,2.2rem); font-weight:800; color:#D9BA72; line-height:1.25; }
-      .cover-text { margin:0 0 14px; opacity:.92; }
-      .cover-tag { margin:0; font-style:italic; color:#E8D3A0; opacity:.9; }
+      .cover-title { text-wrap:balance; margin:0 0 10px; font-size:clamp(1.5rem,5vw,2.2rem); font-weight:800; color:#D9BA72; line-height:1.25; }
+      .cover-text { margin:0 0 14px; opacity:.92; text-wrap:balance; max-width:30em; margin-left:auto; margin-right:auto; }
+      .cover-text:lang(zh), .cover-text:lang(zh-Hans) { word-break:keep-all; overflow-wrap:anywhere; } /* Chinese: break at punctuation, not inside a word */
+      .cover-tag { margin:0; text-wrap:balance; font-style:italic; color:#E8D3A0; opacity:.9; }
       footer .tag { color:var(--gold2); margin-top:6px; }
       main.chooser { text-align:center; padding:48px 20px; }
       main.chooser ul { list-style:none; padding:0; margin:24px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; max-width:720px; }
