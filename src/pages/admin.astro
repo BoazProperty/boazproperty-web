@@ -9,6 +9,7 @@ const kinds = [
   { k: 'sell', t: 'ฝากขาย' },
   { k: 'lease', t: 'ฝากเช่า' },
   { k: 'other', t: 'ติดต่อทั่วไป' },
+  { k: 'agent', t: 'ตัวแทนเอเจนต์', pending: 'รอตรวจ', doing: 'กำลังตรวจ', unreadTip: 'ใบสมัครใหม่ ยังไม่เปิดอ่าน', cols: ['วันที่สมัคร', 'ชื่อ', 'ช่องทางติดต่อ', 'พื้นที่ที่ดูแล', 'เอกสาร', 'สถานะ', 'ผู้ตรวจ'], hint: 'สถานะที่วางแผนไว้: ส่งใบสมัคร → ตรวจเอกสาร → อนุมัติ (ออกรหัสเอเจนต์ BZ-xxxx) / ไม่อนุมัติ' },
 ];
 const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
 ---
@@ -28,31 +29,39 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       </div>
       <div class="dash">
         <p class="note warn">⚠ ตัวอย่างโครงหน้า ยังไม่เชื่อมกับระบบรับข้อมูลจริง จึงยังไม่มีรายการและตัวเลขใด ๆ แสดง · โหมดแอดมินปัจจุบันเป็นเพียงสวิตช์แสดงผลบนเครื่องนี้ ไม่ใช่ระบบความปลอดภัย ห้ามนำข้อมูลลูกค้าจริงมาไว้จนกว่าจะมีระบบล็อกอินจริง</p>
-        <p class="todo" id="todo" aria-live="polite">รอคุณอยู่: ยังไม่อ่าน <b data-sum="unread">—</b> · ค้างนาน <b data-sum="overdue">—</b></p>
         <div class="cards" role="tablist" aria-label="ประเภทคำขอ">
           {kinds.map((x, i) => (
             <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
-              <span class="top"><span class="l">{x.t}</span><span class="new" title="ใหม่ ยังไม่เปิดอ่าน"><i></i>ใหม่ <b data-s="unread">—</b></span></span>
+              <span class="top"><span class="l">{x.t}</span><span class="new" title={x.unreadTip ?? 'ใหม่ ยังไม่เปิดอ่าน'}><i></i>ใหม่ <b data-s="unread">—</b></span></span>
               <span class="stats">
                 <span title="จำนวนทั้งหมด"><b data-s="total">—</b> ทั้งหมด</span>
-                <span title="อ่านแล้ว แต่ยังไม่ได้ติดต่อกลับ"><b data-s="pending">—</b> รอติดต่อ</span>
-                <span title="กำลังประสานงานอยู่"><b data-s="doing">—</b> กำลังทำ</span>
+                <span title={x.pending ? 'รอตรวจเอกสาร' : 'อ่านแล้ว แต่ยังไม่ได้ติดต่อกลับ'}><b data-s="pending">—</b> {x.pending ?? 'รอติดต่อ'}</span>
+                <span title={x.doing ? 'กำลังตรวจสอบเอกสารและตัวตน' : 'กำลังประสานงานอยู่'}><b data-s="doing">—</b> {x.doing ?? 'กำลังทำ'}</span>
                 <span class="od" title="ยังไม่มีการติดต่อกลับเกิน 24 ชั่วโมง"><b data-s="overdue">—</b> ค้างนาน</span>
               </span>
             </button>
           ))}
+          <div class="card sum" id="sumcard" aria-live="polite">
+            <span class="top"><span class="l">ภาพรวมทุกประเภท</span><span class="new" title="ใหม่ ยังไม่เปิดอ่าน รวมทุกประเภท"><i></i>ใหม่ <b data-t="unread">—</b></span></span>
+            <span class="stats">
+              <span><b data-t="total">—</b> ทั้งหมด</span>
+              <span><b data-t="pending">—</b> รอติดต่อ</span>
+              <span><b data-t="doing">—</b> กำลังทำ</span>
+              <span class="od"><b data-t="overdue">—</b> ค้างนาน</span>
+            </span>
+          </div>
         </div>
-        <p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง</p>
+        <p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง · ตัวแทนเอเจนต์ = ใบสมัครเป็นเอเจนต์ (รอตรวจ / กำลังตรวจ)</p>
         {kinds.map((x, i) => (
           <section class="panel" data-panel={x.k} hidden={i !== 0}>
             <h2>{x.t}</h2>
             <div class="tw">
               <table>
-                <thead><tr>{cols.map((c) => <th>{c}</th>)}</tr></thead>
-                <tbody><tr><td colspan={cols.length} class="empty">ยังไม่มีรายการ · ระบบรับข้อมูลจากฟอร์มยังไม่เชื่อมต่อ</td></tr></tbody>
+                <thead><tr>{(x.cols ?? cols).map((c) => <th>{c}</th>)}</tr></thead>
+                <tbody><tr><td colspan={(x.cols ?? cols).length} class="empty">ยังไม่มีรายการ · ระบบรับข้อมูลจากฟอร์มยังไม่เชื่อมต่อ</td></tr></tbody>
               </table>
             </div>
-            <p class="hint">สถานะที่วางแผนไว้: ใหม่ → กำลังติดต่อ → นัดหมาย → ปิดแล้ว / ไม่สนใจ</p>
+            <p class="hint">{x.hint ?? 'สถานะที่วางแผนไว้: ใหม่ → กำลังติดต่อ → นัดหมาย → ปิดแล้ว / ไม่สนใจ'}</p>
           </section>
         ))}
         <section class="block">
@@ -73,9 +82,14 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   html.adm:not(.pv) .dash { display:block; }
   html.adm:not(.pv) .gate { display:none; }
   .dash .warn { margin-top:0; }
-  .dash .todo { margin:14px 0 0; font-size:.92rem; color:var(--muted); }
-  .dash .todo b { color:var(--green); }
-  .dash .todo.hot b { color:#a4341f; }
+  .dash .card.sum { grid-column:1/-1; cursor:default; background:var(--green); border-color:var(--green); }
+  .dash .card.sum .l, .dash .card.sum .stats, .dash .card.sum .stats b { color:#fff; }
+  .dash .card.sum .stats { opacity:.95; }
+  .dash .card.sum .new { background:rgba(255,255,255,.16); color:#fff; }
+  .dash .card.sum .new i { background:rgba(255,255,255,.6); }
+  .dash .card.sum.hot { background:var(--green); border-color:#e57373; }
+  .dash .card.sum.hot .new { background:#c62828; }
+  .dash .card.sum .od.warn b { color:#ffab91; }
   .dash .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 6px; }
   .dash .card { text-align:left; font:inherit; cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; gap:8px; color:var(--ink); align-content:start; }
   .dash .card .top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
@@ -105,25 +119,26 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     var data = {};
     function fmt(v) { return typeof v === 'number' ? String(v) : '—'; }
     function render() {
-      var sum = { unread: 0, overdue: 0 }, known = false;
-      document.querySelectorAll('.dash .card').forEach(function (c) {
+      var sum = { total: 0, unread: 0, pending: 0, doing: 0, overdue: 0 }, known = false;
+      document.querySelectorAll('.dash .card[data-k]').forEach(function (c) {
         var d = data[c.getAttribute('data-k')] || {};
-        KEYS.forEach(function (k) { var el = c.querySelector('[data-s=' + k + ']'); if (el) el.textContent = fmt(d[k]); });
+        KEYS.forEach(function (k) {
+          var el = c.querySelector('[data-s=' + k + ']'); if (el) el.textContent = fmt(d[k]);
+          if (typeof d[k] === 'number') { sum[k] += d[k]; known = true; }
+        });
         c.classList.toggle('hot', typeof d.unread === 'number' && d.unread > 0);
         var od = c.querySelector('.od'); if (od) od.classList.toggle('warn', typeof d.overdue === 'number' && d.overdue > 0);
-        if (typeof d.unread === 'number') { sum.unread += d.unread; known = true; }
-        if (typeof d.overdue === 'number') { sum.overdue += d.overdue; known = true; }
       });
-      var u = document.querySelector('[data-sum=unread]'), o = document.querySelector('[data-sum=overdue]'), t = document.getElementById('todo');
-      if (u) u.textContent = known ? String(sum.unread) : '—';
-      if (o) o.textContent = known ? String(sum.overdue) : '—';
-      if (t) t.classList.toggle('hot', known && (sum.unread > 0 || sum.overdue > 0));
+      var sc = document.getElementById('sumcard');
+      KEYS.forEach(function (k) { var el = sc.querySelector('[data-t=' + k + ']'); if (el) el.textContent = known ? String(sum[k]) : '—'; });
+      sc.classList.toggle('hot', known && sum.unread > 0);
+      sc.querySelector('.od').classList.toggle('warn', known && sum.overdue > 0);
     }
     window.boazDash = { set: function (kind, counts) { data[kind] = counts; render(); } };
     render();
   })();
   (function () {
-    var cards = document.querySelectorAll('.dash .card');
+    var cards = document.querySelectorAll('.dash .card[data-k]');
     var panels = document.querySelectorAll('.dash .panel');
     cards.forEach(function (c) {
       c.addEventListener('click', function () {
