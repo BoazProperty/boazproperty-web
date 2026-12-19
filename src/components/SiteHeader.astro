@@ -12,6 +12,15 @@ const { lang, slug = '' } = Astro.props;
 const t = UI_TEXT[lang.code];
 const home = `/${lang.code}/`;
 // nav order in ui.ts: home, buy, sell, rent, services, about, contact
+const NOTICE: Record<string, { m: string; l: string }> = {
+  ru: { m: 'Эта страница переведена с помощью ИИ и ещё не проверена человеком. При расхождениях приоритет имеет тайская версия.', l: 'Открыть тайскую версию' },
+  zh: { m: '本页面由 AI 翻译，尚未经过人工审核。如有差异，以泰语版本为准。', l: '查看泰语版' },
+  de: { m: 'Diese Seite wurde mit KI übersetzt und noch nicht von einem Menschen geprüft. Bei Abweichungen gilt die thailändische Fassung.', l: 'Thailändische Version öffnen' },
+  no: { m: 'Denne siden er oversatt med KI og er ennå ikke kontrollert av et menneske. Ved avvik gjelder den thailandske versjonen.', l: 'Åpne den thailandske versjonen' },
+  fr: { m: "Cette page a été traduite par IA et n'a pas encore été relue par un humain. En cas de divergence, la version thaïlandaise fait foi.", l: 'Ouvrir la version thaïlandaise' },
+  it: { m: 'Questa pagina è stata tradotta con IA e non è ancora stata revisionata da una persona. In caso di differenze prevale la versione thailandese.', l: 'Apri la versione thailandese' },
+};
+const notice = lang.indexed ? undefined : NOTICE[lang.code];
 const order: (Slug | '')[] = ['', ...SLUGS];
 const suffix = slug ? `${slug}/` : '';
 ---
@@ -30,6 +39,9 @@ const suffix = slug ? `${slug}/` : '';
     </div>
   </div>
 </header>
+{notice && (
+  <div class="trnote" role="note"><div class="wrap"><span>{notice.m}</span> <a href={`/th/${suffix}`} hreflang="th">{notice.l}</a></div></div>
+)}
 <nav class="menu" aria-label="Menu">
   <ul>
     {order.map((s, i) => <li><a href={`${home}${s ? `${s}/` : ''}`} aria-current={s === slug ? 'page' : undefined}>{t.nav[i]}</a></li>)}
