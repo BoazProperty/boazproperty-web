@@ -197,13 +197,18 @@ const leads: LeadApi = {
     const { f, db } = await fdb();
     try {
       const s = await f.getDocs(f.query(f.collection(db, 'leads'), f.orderBy('createdAt', 'desc'), f.limit(300)));
+      // V63: internal steps/notes live in leads/{id}/private/work (owner-only); one collection-group query loads them all.
+      const work: Record<string, Record<string, any>> = {};
+      let w: Awaited<ReturnType<typeof f.getDocs>> | null = null;
+      try { w = await f.getDocs(f.collectionGroup(db, 'private')); } catch { /* rules not published yet: show the list without ticks */ }
+      w?.docs.forEach((d) => { const lid = d.ref.parent.parent?.id; if (lid && d.id === 'work') work[lid] = (d.data() as any).steps ?? {}; });
       return s.docs.map((d) => {
         const x = d.data() as Record<string, any>;
         return {
           id: d.id, type: x.type, status: x.status, result: x.result ?? null, contact: x.contact ?? { name: '' }, payload: x.payload ?? {},
           marketing: x.marketing === true, consentVersion: x.consent?.version ?? '', consentAt: x.consent?.at ?? 0, verified: x.verified === true,
           createdByUid: x.createdByUid ?? null, assignedTo: x.assignedTo ?? null, createdAt: x.createdAt ?? 0,
-          firstReadAt: x.firstReadAt ?? null, firstContactAt: x.firstContactAt ?? null, isTest: x.isTest === true, steps: x.steps ?? {},
+          firstReadAt: x.firstReadAt ?? null, firstContactAt: x.firstContactAt ?? null, isTest: x.isTest === true, steps: work[d.id] ?? {},
         } as Lead;
       });
     } catch (e) { return wrap(e); }
@@ -212,13 +217,15 @@ const leads: LeadApi = {
     const { f, db } = await fdb(); const { auth } = await load(); const now = Date.now();
     const uid = auth.currentUser?.uid; if (!uid) throw new BackendAuthError('permission-denied');
     try {
-      await f.updateDoc(f.doc(db, 'leads', id), { ...patch, updatedAt: now });
+      const { steps, ...main } = patch;
+      if (steps) await f.setDoc(f.doc(db, 'leads', id, 'private', 'work'), { steps, updatedAt: now });
+      await f.updateDoc(f.doc(db, 'leads', id), { ...main, updatedAt: now });
       await f.addDoc(f.collection(db, 'leads', id, 'events'), clean({ at: now, byUid: uid, ...event }));
     } catch (e) { wrap(e); }
   },
   async removeTest(id) {
     const { f, db } = await fdb();
-    try { await f.deleteDoc(f.doc(db, 'leads', id)); } catch (e) { wrap(e); }
+    try { await f.deleteDoc(f.doc(db, 'leads', id, 'private', 'work')); await f.deleteDoc(f.doc(db, 'leads', id)); } catch (e) { wrap(e); }
   },
 };
 
