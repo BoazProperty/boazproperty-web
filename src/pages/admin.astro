@@ -12,6 +12,7 @@ const kinds = [
   { k: 'other', t: 'ติดต่อทั่วไป' },
   { k: 'agent', t: 'ตัวแทนเอเจนต์', pending: 'รอตรวจ', doing: 'กำลังตรวจ', unreadTip: 'ใบสมัครใหม่ ยังไม่เปิดอ่าน', cols: ['วันที่สมัคร', 'ชื่อ', 'ช่องทางติดต่อ', 'พื้นที่ที่ดูแล', 'เอกสาร', 'สถานะ', 'ผู้ตรวจ'], hint: 'สถานะที่วางแผนไว้: ส่งใบสมัคร → ตรวจเอกสาร → อนุมัติ (ออกรหัสเอเจนต์ BZ-xxxx) / ไม่อนุมัติ' },
 ];
+const MX = ['buy', 'rent'];
 const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
 ---
 <Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
@@ -56,6 +57,17 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         {kinds.map((x, i) => (
           <section class="panel" data-panel={x.k} hidden={i !== 0}>
             <h2>{x.t}</h2>
+            {MX.includes(x.k) ? (
+              <div class="mxk" data-mxk={x.k}>
+                <p class="mx-key"><span><i></i>เทา = ยังว่าง</span><span><i class="y"></i>เหลือง = แบบร่าง</span><span><i class="gr"></i>เขียว ✓ = เรียบร้อย</span><span><i class="mx-dot"></i>จุดแดง = เข้ามาใหม่ ยังไม่ได้ทำ</span></p>
+                <div class="mx-tabs">
+                  <button type="button" data-v="open" aria-selected="true">งานค้าง <b data-n="open">0</b></button>
+                  <button type="button" data-v="closed" aria-selected="false">ปิดแล้ว <b data-n="closed">0</b></button>
+                </div>
+                <div class="mx-wrap"><table class="mx-t" data-mx={x.k}></table></div>
+                <p class="hint">ใหม่สุดอยู่บนสุด · กดช่องถัดไป (พื้นฟ้าอ่อน) เพื่อทำขั้นนั้น · กดชื่อเพื่อดูรายละเอียดลูกค้า · ทำครบทุกขั้นแล้วแถวจะย้ายไป "ปิดแล้ว"</p>
+              </div>
+            ) : (<>
             <div class="tw">
               <table>
                 <thead><tr>{(x.cols ?? cols).map((c) => <th>{c}</th>)}</tr></thead>
@@ -63,8 +75,22 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
               </table>
             </div>
             <p class="hint">{x.hint ?? 'กดที่แถวเพื่อเปิดรายละเอียด · เปิดอ่านครั้งแรกระบบจะเปลี่ยนสถานะเป็น "รอติดต่อ" ให้อัตโนมัติ'}</p>
+            </>)}
           </section>
         ))}
+        <dialog id="mx-d" class="mx-d">
+          <form method="dialog" onsubmit="return false">
+            <h3 id="mx-dt"></h3>
+            <p class="tags" id="mx-dw"></p>
+            <div id="mx-who" class="mx-who"></div>
+            <p id="mx-dh" class="hint"></p>
+            <div id="mx-info" class="mx-info" hidden></div>
+            <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option value="won">สำเร็จ</option><option value="lost">ไม่สำเร็จ</option><option value="not_interested">ไม่สนใจ</option><option value="spam">สแปม</option></select></label>
+            <label id="mx-ln">บันทึกภายใน (ลูกค้าไม่เห็น)<textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
+            <p class="mx-err" id="mx-e" role="alert"></p>
+            <div class="mx-btns"><button type="button" class="b1" id="mx-ok">เสร็จขั้นนี้ ✓</button><button type="button" class="b2" id="mx-dr">บันทึกเป็นแบบร่าง</button><button type="button" class="b3" id="mx-undo" hidden>ย้อนกลับเป็นแบบร่าง</button><button type="button" class="b3" id="mx-del" hidden>ลบ (ข้อมูลทดสอบ)</button><button type="button" class="b4" id="mx-x">ปิด</button></div>
+          </form>
+        </dialog>
         <section class="block">
           <h2>งานหลังบ้านที่วางแผนไว้</h2>
           <ul class="list">
@@ -164,6 +190,48 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .ctl .fld b { font-size:.86rem; color:var(--green); }
   .dash .ctl .fld small { color:var(--muted); font-size:.78rem; line-height:1.35; }
   .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
+  /* tick-matrix (buy / rent) */
+  .dash .mx-key { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.8rem; color:var(--muted); margin:0 0 8px; }
+  .dash .mx-key span { display:inline-flex; align-items:center; gap:5px; }
+  .dash .mx-key i { width:16px; height:16px; border-radius:5px; border:2px solid #dfe5f2; background:#fff; display:inline-block; }
+  .dash .mx-key i.y { border-color:#d9a21b; background:#fff7dc; } .dash .mx-key i.gr { border-color:#1d7a3e; background:#1d7a3e; }
+  .dash .mx-key i.mx-dot { width:10px; height:10px; border:0; border-radius:50%; background:#d92d20; }
+  .dash .mx-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#d92d20; margin-right:6px; vertical-align:middle; }
+  .dash .mx-tabs { display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap; }
+  .dash .mx-tabs button { font:inherit; font-weight:700; font-size:.82rem; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--green); cursor:pointer; }
+  .dash .mx-tabs button[aria-selected="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+  .dash .mx-wrap { border:1px solid var(--green); border-radius:12px; overflow:hidden; background:#fff; }
+  .dash table.mx-t { display:table; min-width:0; width:100%; table-layout:fixed; border-collapse:collapse; font-size:inherit; }
+  .dash .mx-t tr { display:table-row; }
+  .dash .mx-t th { display:table-cell; background:#e8eefc; color:#1b2a55; font-size:.68rem; line-height:1.15; padding:4px 1px; border:1px solid #c9d3ec; font-weight:700; text-align:center; white-space:normal; }
+  .dash .mx-t th:first-child { width:36%; text-align:left; padding-left:8px; }
+  .dash .mx-t th b { display:block; font-size:.8rem; }
+  .dash .mx-t td { display:table-cell; border:1px solid #d6dcec; padding:3px; height:42px; text-align:center; }
+  .dash .mx-t td.nm { text-align:left; padding:3px 6px; line-height:1.2; overflow:hidden; cursor:pointer; }
+  .dash .mx-t td.nm b { display:block; font-size:.86rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dash .mx-t td.nm small { color:var(--muted); font-size:.7rem; }
+  .dash .mx-t tr.dn td { background:#e8f5ec; }
+  .dash .mx-t td.nxc { background:#f3f6fc; }
+  .dash .mx-c { width:100%; max-width:34px; height:32px; border-radius:7px; border:2px solid #dfe5f2; background:#fff; padding:0; cursor:default; font:inherit; font-size:1.05rem; line-height:1; color:#fff; }
+  .dash .mx-c.ok { background:#1d7a3e; border-color:#1d7a3e; cursor:pointer; }
+  .dash .mx-c.dr { border-color:#d9a21b; background:#fff7dc; cursor:pointer; }
+  .dash .mx-c.nx { border-color:#9aa5bd; background:#fff; cursor:pointer; }
+  .dash .mx-c:disabled { opacity:.55; }
+  .dash .mx-empty { padding:22px 12px; text-align:center; color:var(--muted); }
+  .dash .mx-d { border:0; border-radius:16px; padding:18px; width:min(92vw,480px); box-shadow:0 14px 50px rgba(0,0,0,.35); max-height:90vh; }
+  .dash .mx-d::backdrop { background:rgba(0,0,0,.45); }
+  .dash .mx-d h3 { margin:0 0 6px; color:var(--green); }
+  .dash .mx-d label { display:grid; gap:4px; margin:0 0 10px; font-weight:600; color:var(--green); }
+  .dash .mx-d select, .dash .mx-d textarea { font:inherit; padding:8px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; width:100%; box-sizing:border-box; }
+  .dash .mx-d textarea { height:84px; resize:vertical; }
+  .dash .mx-who, .dash .mx-info { background:#fbf9f2; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:0 0 10px; font-size:.88rem; word-break:break-word; }
+  .dash .mx-who dl { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; margin:0; } .dash .mx-who dt { color:var(--muted); } .dash .mx-who dd { margin:0; white-space:pre-wrap; }
+  .dash .mx-err { color:#a4341f; font-size:.88rem; margin:0 0 6px; min-height:1em; }
+  .dash .mx-btns { display:grid; gap:8px; }
+  .dash .mx-btns button { font:inherit; font-weight:700; min-height:46px; border-radius:999px; border:0; cursor:pointer; }
+  .dash .mx-btns .b1 { background:#1d7a3e; color:#fff; } .dash .mx-btns .b2 { background:#fff7dc; color:#7a5a00; border:2px solid #d9a21b; }
+  .dash .mx-btns .b3 { background:#f4d6d6; color:#7a1f1f; } .dash .mx-btns .b4 { background:#fff; color:var(--green); border:1px solid var(--line); }
+  .dash .mx-btns button[hidden] { display:none; }
 </style>
 <script is:inline>
   document.addEventListener('boaz:owner', function (e) {
@@ -214,7 +282,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
 </script>
 
 <script>
-  import { backend, type Lead, type LeadStatus, type LeadResult } from '../lib/backend';
+  import { backend, type Lead, type LeadStatus, type LeadResult, type LeadStep } from '../lib/backend';
 
   const ST: Record<LeadStatus, string> = { new: 'ใหม่', pending: 'รอติดต่อ', doing: 'กำลังทำ', closed: 'ปิดแล้ว' };
   const RS: Record<string, string> = { '': 'ยังไม่มีผลลัพธ์', won: 'สำเร็จ', lost: 'ไม่สำเร็จ', not_interested: 'ไม่สนใจ', spam: 'สแปม', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' };
@@ -223,6 +291,27 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     _: ['', 'won', 'lost', 'not_interested', 'spam']
   };
   const DAY = 24 * 3600 * 1000;
+
+  // Tick-matrix: every channel uses the same look; only the list of steps differs (add a channel = add an entry here).
+  // `contactAt` = first step that means "we are talking to the customer" (status becomes "doing" from there). Last step closes the job.
+  type MxStep = { n: string; t: string; hint: string };
+  const MXS: Record<string, { steps: MxStep[]; contactAt: number }> = {
+    buy: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านคำขอแล้ว', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อลูกค้าแล้ว', hint: 'บันทึกว่าติดต่อทางไหน เมื่อไหร่ และผลที่คุย' },
+      { n: 'เสนอ', t: 'เสนอทรัพย์ / นัดชม', hint: 'ทรัพย์ที่เสนอ หรือวันเวลานัดชม' },
+      { n: 'ปิดงาน', t: 'ปิดงาน', hint: 'เลือกผลลัพธ์ของงานนี้' }] },
+    rent: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านคำขอแล้ว', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อลูกค้าแล้ว', hint: 'บันทึกว่าติดต่อทางไหน เมื่อไหร่ และผลที่คุย' },
+      { n: 'เสนอ', t: 'เสนอทรัพย์ / นัดชม', hint: 'ทรัพย์ที่เสนอ หรือวันเวลานัดชม' },
+      { n: 'ปิดงาน', t: 'ปิดงาน', hint: 'เลือกผลลัพธ์ของงานนี้' }] },
+  };
+  const mxView: Record<string, 'open' | 'closed'> = {};
+  let mxCur: { l: Lead; i: number; k: string } | null = null;
+  const stOf = (l: Lead, i: number) => l.steps?.[String(i + 1)]?.s ?? '';
+  const doneN = (l: Lead, k: string) => { const n = MXS[k].steps.length; let c = 0; while (c < n && stOf(l, c) === 'o') c++; return c; };
+  const isClosed = (l: Lead, k: string) => l.status === 'closed' || doneN(l, k) >= MXS[k].steps.length;
   let leads: Lead[] = [];
   let started = false;
   const openIds = new Set<string>();
@@ -277,8 +366,110 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         if (openIds.has(l.id)) { dr.hidden = false; open(l, dd); }
       });
     });
+    renderMx();
     counts();
   }
+
+  function renderMx() {
+    Object.keys(MXS).forEach((k) => {
+      const t = document.querySelector<HTMLElement>('table[data-mx="' + k + '"]'); if (!t) return;
+      const box = t.closest('.mxk')!; const steps = MXS[k].steps; const v = mxView[k] ?? 'open';
+      t.replaceChildren();
+      const hr = el('tr'); const h0 = el('th', undefined, 'ผู้ติดต่อ'); hr.append(h0);
+      steps.forEach((s, i) => { const th = el('th'); th.append(el('b', undefined, String(i + 1)), document.createTextNode(s.n)); hr.append(th); });
+      t.append(hr);
+      let open = 0, closed = 0, shown = 0;
+      leads.filter((l) => l.type === k).forEach((l) => {
+        const dc = doneN(l, k); const cl = isClosed(l, k); if (cl) closed++; else open++;
+        if ((v === 'closed') !== cl) return; shown++;
+        const tr = el('tr', cl ? 'dn' : '');
+        const nm = el('td', 'nm'); const b1 = el('b');
+        if (l.status === 'new') { const dot = el('i', 'mx-dot'); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', 'ใหม่ ยังไม่ได้ทำ'); b1.append(dot); }
+        b1.append(document.createTextNode(l.contact.name));
+        nm.append(b1, el('small', undefined, fmt(l.createdAt) + (l.isTest ? ' · ทดสอบ' : '')));
+        nm.addEventListener('click', () => mxOpen(l, Math.min(dc, steps.length - 1), k));
+        tr.append(nm);
+        steps.forEach((s, i) => {
+          const st = stOf(l, i); const td = el('td', i === dc && !cl ? 'nxc' : ''); const b = el('button', 'mx-c') as HTMLButtonElement; b.type = 'button';
+          if (st === 'o') { b.className = 'mx-c ok'; b.textContent = '✓'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' เสร็จแล้ว ดูรายละเอียด'); b.addEventListener('click', () => mxOpen(l, i, k)); }
+          else if (st === 'd') { b.className = 'mx-c dr'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' แบบร่าง ยังไม่เสร็จ'); b.addEventListener('click', () => mxOpen(l, i, k)); }
+          else if (i === dc && !cl) { b.className = 'mx-c nx'; b.setAttribute('aria-label', 'ทำขั้น ' + (i + 1) + ' ' + s.t); b.addEventListener('click', () => mxOpen(l, i, k)); }
+          else { b.disabled = true; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ยังไม่ถึง'); }
+          td.append(b); tr.append(td);
+        });
+        t.append(tr);
+      });
+      if (!shown) { const er = el('tr'); const ec = el('td', 'mx-empty', v === 'open' ? 'ไม่มีงานค้าง' : 'ยังไม่มีงานที่ปิดแล้ว'); ec.setAttribute('colspan', String(steps.length + 1)); er.append(ec); t.append(er); }
+      box.querySelector('[data-n=open]')!.textContent = String(open); box.querySelector('[data-n=closed]')!.textContent = String(closed);
+    });
+  }
+
+  const D = (id: string) => document.getElementById(id) as any;
+  function mxOpen(l: Lead, i: number, k: string) {
+    const s = MXS[k].steps[i]; const st = stOf(l, i); const dc = doneN(l, k); const isDone = st === 'o'; const last = isDone && i === dc - 1;
+    const final = i === MXS[k].steps.length - 1;
+    mxCur = { l, i, k };
+    D('mx-dt').textContent = 'ขั้น ' + (i + 1) + ' · ' + s.t; D('mx-dh').textContent = s.hint; D('mx-e').textContent = '';
+    const w = D('mx-dw'); w.replaceChildren(); w.append(el('span', 'tag t', l.contact.name), el('span', 'tag ' + (l.verified ? 'v' : 'u'), l.verified ? 'ยืนยันแล้ว' : 'ยังไม่ยืนยัน'));
+    const who = D('mx-who'); who.replaceChildren(); const dl = el('dl'); const add = (a: string, b: string) => dl.append(el('dt', undefined, a), el('dd', undefined, b));
+    add('วันที่', fmt(l.createdAt)); if (l.contact.phone) add('โทร', l.contact.phone); if (l.contact.email) add('อีเมล', l.contact.email); if (l.contact.line) add('LINE', l.contact.line);
+    if (l.payload.propertyType) add('ประเภททรัพย์', l.payload.propertyType); if (l.payload.area) add('ทำเล', l.payload.area); if (l.payload.budgetMax) add('งบสูงสุด', l.payload.budgetMax.toLocaleString('th-TH') + ' บาท'); if (l.payload.message) add('ข้อความ', l.payload.message);
+    add('PDPA', 'รับนโยบายเวอร์ชัน ' + l.consentVersion + ' · การตลาด: ' + (l.marketing ? 'ยินยอม' : 'ไม่ยินยอม')); who.append(dl);
+    const info = D('mx-info'); info.replaceChildren();
+    D('mx-lr').hidden = !final || isDone; D('mx-r').value = '';
+    D('mx-n').value = st === 'd' ? (l.steps[String(i + 1)]?.note ?? '') : '';
+    D('mx-del').hidden = !l.isTest;
+    if (isDone) {
+      const x = l.steps[String(i + 1)]; info.hidden = false;
+      info.append(el('b', undefined, 'เสร็จเมื่อ ' + fmt(x.at)), el('div', undefined, x.note ? 'บันทึก: ' + x.note : 'ไม่มีบันทึก'));
+      if (final && l.result) info.append(el('div', undefined, 'ผลลัพธ์: ' + (RS[l.result] ?? l.result)));
+      D('mx-ok').hidden = true; D('mx-dr').hidden = true; D('mx-undo').hidden = !last; D('mx-ln').hidden = !last;
+      D('mx-n').placeholder = 'เหตุผลที่ย้อนกลับเป็นแบบร่าง (บังคับ)';
+    } else {
+      info.hidden = true; D('mx-ok').hidden = false; D('mx-dr').hidden = false; D('mx-undo').hidden = true; D('mx-ln').hidden = false; D('mx-n').placeholder = 'พิมพ์บันทึกที่นี่';
+    }
+    D('mx-d').showModal();
+  }
+
+  async function mxSave(mode: 'o' | 'd' | 'undo') {
+    if (!mxCur) return; const { l, i, k } = mxCur; const cfg = MXS[k]; const final = i === cfg.steps.length - 1;
+    const note = String(D('mx-n').value).trim(); const now = Date.now();
+    if (mode === 'o' && final && !D('mx-r').value) { D('mx-e').textContent = 'กรุณาเลือกผลลัพธ์'; return; }
+    if (mode === 'undo' && note.length < 5) { D('mx-e').textContent = 'กรุณาเขียนเหตุผล (อย่างน้อย 5 ตัวอักษร)'; return; }
+    const prev = stOf(l, i);
+    const steps: Record<string, LeadStep> = { ...(l.steps || {}) };
+    steps[String(i + 1)] = note ? { s: mode === 'o' ? 'o' : 'd', at: now, note } : { s: mode === 'o' ? 'o' : 'd', at: now };
+    const tmp = { ...l, steps } as Lead; const closed = doneN(tmp, k) >= cfg.steps.length;
+    let status: LeadStatus = 'pending';
+    const started = Object.keys(steps).map((x) => Number(x));
+    if (started.some((n) => n >= cfg.contactAt)) status = 'doing';
+    if (closed) status = 'closed';
+    const patch: any = { steps, status };
+    if (!l.firstReadAt) patch.firstReadAt = now;
+    if ((status === 'doing' || status === 'closed') && !l.firstContactAt) patch.firstContactAt = now;
+    patch.result = closed ? ((D('mx-r').value || l.result || null) as LeadResult | null) : null;
+    D('mx-ok').disabled = D('mx-dr').disabled = D('mx-undo').disabled = true;
+    try {
+      await change(l, patch, { action: 'step', from: (i + 1) + ':' + (prev || 'empty'), to: (i + 1) + ':' + (mode === 'o' ? 'done' : mode === 'undo' ? 'undo' : 'draft') + (patch.result ? '/' + patch.result : ''), note: note || undefined });
+      D('mx-d').close(); render();
+    } catch { D('mx-e').textContent = 'บันทึกไม่สำเร็จ ลองอีกครั้ง'; }
+    finally { D('mx-ok').disabled = D('mx-dr').disabled = D('mx-undo').disabled = false; }
+  }
+  D('mx-ok').addEventListener('click', () => mxSave('o'));
+  D('mx-dr').addEventListener('click', () => mxSave('d'));
+  D('mx-undo').addEventListener('click', () => mxSave('undo'));
+  D('mx-x').addEventListener('click', () => D('mx-d').close());
+  D('mx-del').addEventListener('click', async () => {
+    if (!mxCur || !confirm('ลบรายการทดสอบนี้?')) return; const id = mxCur.l.id;
+    try { await backend.leads.removeTest(id); leads = leads.filter((x) => x.id !== id); D('mx-d').close(); render(); } catch { D('mx-e').textContent = 'ลบไม่สำเร็จ'; }
+  });
+  document.querySelectorAll<HTMLElement>('.mxk').forEach((box) => {
+    const k = box.getAttribute('data-mxk')!;
+    box.querySelectorAll<HTMLButtonElement>('.mx-tabs button').forEach((b) => b.addEventListener('click', () => {
+      mxView[k] = b.getAttribute('data-v') as 'open' | 'closed';
+      box.querySelectorAll('.mx-tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); renderMx();
+    }));
+  });
 
   async function change(l: Lead, patch: Parameters<typeof backend.leads.update>[1], ev: Parameters<typeof backend.leads.update>[2]) {
     await backend.leads.update(l.id, patch, ev);

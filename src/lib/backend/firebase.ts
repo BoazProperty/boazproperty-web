@@ -203,7 +203,7 @@ const leads: LeadApi = {
           id: d.id, type: x.type, status: x.status, result: x.result ?? null, contact: x.contact ?? { name: '' }, payload: x.payload ?? {},
           marketing: x.marketing === true, consentVersion: x.consent?.version ?? '', consentAt: x.consent?.at ?? 0, verified: x.verified === true,
           createdByUid: x.createdByUid ?? null, assignedTo: x.assignedTo ?? null, createdAt: x.createdAt ?? 0,
-          firstReadAt: x.firstReadAt ?? null, firstContactAt: x.firstContactAt ?? null, isTest: x.isTest === true,
+          firstReadAt: x.firstReadAt ?? null, firstContactAt: x.firstContactAt ?? null, isTest: x.isTest === true, steps: x.steps ?? {},
         } as Lead;
       });
     } catch (e) { return wrap(e); }

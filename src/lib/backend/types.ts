@@ -53,12 +53,15 @@ export type LeadInput = {
   consentVersion: string; marketing: boolean; isTest: boolean;
   user?: { uid: string; email: string; emailVerified: boolean } | null;
 };
+/** Tick-matrix step: s = 'd' draft (yellow) | 'o' done (green). Key = step number as text ('1'..). */
+export type LeadStep = { s: 'd' | 'o'; at: number; note?: string };
 export type Lead = {
   id: string; type: LeadType; status: LeadStatus; result: LeadResult | null; contact: LeadContact; payload: LeadPayload;
   marketing: boolean; consentVersion: string; consentAt: number; verified: boolean; createdByUid: string | null;
   assignedTo: string | null; createdAt: number; firstReadAt: number | null; firstContactAt: number | null; isTest: boolean;
+  steps: Record<string, LeadStep>;
 };
-export type LeadPatch = { status?: LeadStatus; result?: LeadResult | null; assignedTo?: string | null; firstReadAt?: number; firstContactAt?: number };
+export type LeadPatch = { status?: LeadStatus; result?: LeadResult | null; assignedTo?: string | null; firstReadAt?: number; firstContactAt?: number; steps?: Record<string, LeadStep> };
 export type LeadEvent = { action: string; from?: string; to?: string; note?: string };
 export interface LeadApi {
   /** Saves a request. Resolves only after the server confirmed it; rejects (BackendAuthError) otherwise. */
