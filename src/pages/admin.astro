@@ -127,6 +127,24 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .ctl textarea { flex:1 1 220px; min-height:38px; }
   .dash .ctl button { font:inherit; font-weight:700; padding:8px 14px; border-radius:999px; border:0; cursor:pointer; background:var(--gold); color:var(--green); }
   .dash .ctl button.danger { background:#f4d6d6; color:#7a1f1f; }
+  .dash tr[hidden] { display:none; }
+  @media (max-width:720px) {
+    .dash .tw { border:0; background:transparent; overflow:visible; }
+    .dash table, .dash tbody { display:block; min-width:0; width:100%; }
+    .dash thead { display:none; }
+    .dash tr.row { display:block; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px 6px; margin:0 0 4px; }
+    .dash tr.row td { display:grid; grid-template-columns:7.2em 1fr; gap:8px; padding:5px 0; border:0; text-align:left; word-break:break-word; }
+    .dash tr.row td::before { content:attr(data-label); color:var(--muted); font-size:.82rem; }
+    .dash tr.row td.empty { display:block; }
+    .dash tr.row td.empty::before { content:none; }
+    .dash tr.det-row { display:block; margin:0 0 12px; }
+    .dash td.det { display:block; border:1px solid var(--line); border-top:0; border-radius:0 0 12px 12px; padding:12px; }
+    .dash td.det dl { grid-template-columns:6.5em 1fr; }
+    .dash .ctl { display:grid; grid-template-columns:1fr; gap:10px; }
+    .dash .ctl select, .dash .ctl textarea { width:100%; box-sizing:border-box; min-height:44px; }
+    .dash .ctl textarea { min-height:84px; }
+    .dash .ctl button { width:100%; min-height:46px; }
+  }
   .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
 </style>
 <script is:inline>
@@ -182,6 +200,10 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
 
   const ST: Record<LeadStatus, string> = { new: 'ใหม่', pending: 'รอติดต่อ', doing: 'กำลังทำ', closed: 'ปิดแล้ว' };
   const RS: Record<string, string> = { '': '—', won: 'สำเร็จ', lost: 'ไม่สำเร็จ', not_interested: 'ไม่สนใจ', spam: 'สแปม', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' };
+  const RESULTS: Record<string, string[]> = {
+    agent: ['', 'approved', 'rejected', 'spam'],
+    _: ['', 'won', 'lost', 'not_interested', 'spam']
+  };
   const DAY = 24 * 3600 * 1000;
   let leads: Lead[] = [];
   let started = false;
@@ -229,7 +251,9 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
         tr.append(el('td', undefined, (l.contact.lang || '—').toUpperCase()));
         tr.append(el('td', undefined, ST[l.status] + (l.result ? ' · ' + (RS[l.result] ?? l.result) : '')));
         tr.append(el('td', undefined, l.assignedTo ? 'ระบุแล้ว' : 'เจ้าของ'));
-        const dr = el('tr'); dr.hidden = true; const dd = el('td', 'det'); dd.setAttribute('colspan', String(cols)); dr.append(dd);
+        const heads = Array.from(tb.closest('table')!.querySelectorAll('th')).map((h) => h.textContent || '');
+        Array.from(tr.children).forEach((c, i) => c.setAttribute('data-label', heads[i] || ''));
+        const dr = el('tr', 'det-row'); dr.hidden = true; const dd = el('td', 'det'); dd.setAttribute('colspan', String(cols)); dr.append(dd);
         tr.addEventListener('click', () => { dr.hidden = !dr.hidden; if (dr.hidden) openIds.delete(l.id); else { openIds.add(l.id); open(l, dd); } });
         tb.append(tr, dr);
         if (openIds.has(l.id)) { dr.hidden = false; open(l, dd); }
@@ -254,7 +278,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     dd.append(dl);
     const ctl = el('div', 'ctl'); const note = el('span');
     const st = el('select') as HTMLSelectElement; (Object.keys(ST) as LeadStatus[]).forEach((k) => { const o = el('option', undefined, ST[k]) as HTMLOptionElement; o.value = k; st.append(o); }); st.value = l.status;
-    const rs = el('select') as HTMLSelectElement; Object.keys(RS).forEach((k) => { const o = el('option', undefined, RS[k]) as HTMLOptionElement; o.value = k; rs.append(o); }); rs.value = l.result ?? '';
+    const rs = el('select') as HTMLSelectElement; const rkeys = [...(RESULTS[l.type] ?? RESULTS._)]; if (l.result && !rkeys.includes(l.result)) rkeys.push(l.result);
+    rkeys.forEach((k) => { const o = el('option', undefined, RS[k]) as HTMLOptionElement; o.value = k; rs.append(o); }); rs.value = l.result ?? '';
     const nt = el('textarea') as HTMLTextAreaElement; nt.placeholder = 'บันทึกภายใน (ไม่แสดงให้ลูกค้า)'; nt.maxLength = 2000;
     const save = el('button', undefined, 'บันทึก'); (save as HTMLButtonElement).type = 'button';
     ctl.append(st, rs, nt, save);
