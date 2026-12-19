@@ -234,6 +234,16 @@ const ogImage = SITE + '/brand/og-image.png';
         document.querySelectorAll('li.gt .gt-btn').forEach(function (b) {
           b.addEventListener('click', function () { load(b.closest('li.gt')); });
         });
+        // once a language is picked in Google's select, close our menu panel so the translated page is visible straight away
+        document.addEventListener('change', function (e) {
+          var t = e.target;
+          if (t && t.classList && t.classList.contains('goog-te-combo')) {
+            setTimeout(function () {
+              document.querySelectorAll('details.langmenu').forEach(function (d) { d.open = false; });
+              if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+            }, 120);
+          }
+        }, true);
         var again = false; try { again = sessionStorage.getItem('boaz_gt') === '1'; } catch (e) {}
         if (again) { var first = document.querySelector('li.gt'); if (first) load(first); }
       })();
