@@ -173,7 +173,7 @@ const ogImage = SITE + '/brand/og-image.png';
       .block ul.vals { text-align:center; }
       p.note { background:#fff; border-left:4px solid var(--gold); border-radius:4px; padding:14px 18px; margin:8px 0 28px; color:#44554d; box-shadow:0 1px 3px rgba(0,0,0,.06); }
       p.more { text-align:center; margin:0; }
-      a.btn { display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
+      a.btn, button.btn { border:0; font:inherit; font-weight:700; cursor:pointer; display:inline-block; background:var(--gold); color:var(--green); text-decoration:none; font-weight:700; padding:10px 26px; border-radius:999px; }
       p.soon { text-align:center; margin:0; padding:0 20px 40px; color:#5b6a63; }
       footer { background:var(--green-d); color:#fff; padding:40px 0 28px; font-size:.9rem; }
       footer .wrap { display:grid; grid-template-columns:1fr auto; gap:20px 40px; align-items:start; }
@@ -331,6 +331,6 @@ const ogImage = SITE + '/brand/og-image.png';
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
     </script>
-    <script>import '../scripts/account.ts';</script>
+    <script>import '../scripts/account.ts'; import '../scripts/adminnotes.ts';</script>
   </body>
 </html>
