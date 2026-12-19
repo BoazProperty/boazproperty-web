@@ -143,8 +143,13 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     .dash .ctl { display:grid; grid-template-columns:1fr; gap:10px; }
     .dash .ctl select, .dash .ctl textarea { width:100%; box-sizing:border-box; min-height:44px; }
     .dash .ctl textarea { min-height:84px; }
+    .dash .ctl .fld { flex:none; }
     .dash .ctl button { width:100%; min-height:46px; }
   }
+  .dash .ctl .fld { display:grid; gap:3px; flex:1 1 200px; min-width:0; }
+  .dash .ctl .fld.wide { flex:2 1 260px; }
+  .dash .ctl .fld b { font-size:.86rem; color:var(--green); }
+  .dash .ctl .fld small { color:var(--muted); font-size:.78rem; line-height:1.35; }
   .dash .ctl .ok { color:#1d6b32; font-size:.88rem; } .dash .ctl .bad { color:#a4341f; font-size:.88rem; }
 </style>
 <script is:inline>
@@ -199,7 +204,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   import { backend, type Lead, type LeadStatus, type LeadResult } from '../lib/backend';
 
   const ST: Record<LeadStatus, string> = { new: 'ใหม่', pending: 'รอติดต่อ', doing: 'กำลังทำ', closed: 'ปิดแล้ว' };
-  const RS: Record<string, string> = { '': '—', won: 'สำเร็จ', lost: 'ไม่สำเร็จ', not_interested: 'ไม่สนใจ', spam: 'สแปม', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' };
+  const RS: Record<string, string> = { '': 'ยังไม่มีผลลัพธ์', won: 'สำเร็จ', lost: 'ไม่สำเร็จ', not_interested: 'ไม่สนใจ', spam: 'สแปม', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' };
   const RESULTS: Record<string, string[]> = {
     agent: ['', 'approved', 'rejected', 'spam'],
     _: ['', 'won', 'lost', 'not_interested', 'spam']
@@ -280,9 +285,14 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     const st = el('select') as HTMLSelectElement; (Object.keys(ST) as LeadStatus[]).forEach((k) => { const o = el('option', undefined, ST[k]) as HTMLOptionElement; o.value = k; st.append(o); }); st.value = l.status;
     const rs = el('select') as HTMLSelectElement; const rkeys = [...(RESULTS[l.type] ?? RESULTS._)]; if (l.result && !rkeys.includes(l.result)) rkeys.push(l.result);
     rkeys.forEach((k) => { const o = el('option', undefined, RS[k]) as HTMLOptionElement; o.value = k; rs.append(o); }); rs.value = l.result ?? '';
-    const nt = el('textarea') as HTMLTextAreaElement; nt.placeholder = 'บันทึกภายใน (ไม่แสดงให้ลูกค้า)'; nt.maxLength = 2000;
+    const nt = el('textarea') as HTMLTextAreaElement; nt.placeholder = 'พิมพ์บันทึกที่นี่'; nt.maxLength = 2000;
     const save = el('button', undefined, 'บันทึก'); (save as HTMLButtonElement).type = 'button';
-    ctl.append(st, rs, nt, save);
+    const field = (title: string, hint: string, ctrl: HTMLElement, cls = '') => { const f = el('label', 'fld ' + cls); f.append(el('b', undefined, title), el('small', undefined, hint), ctrl); return f; };
+    ctl.append(
+      field('สถานะการดำเนินการ', 'ใหม่ = ยังไม่อ่าน · รอติดต่อ = อ่านแล้ว · กำลังทำ = กำลังประสานงาน · ปิดแล้ว = จบงาน', st),
+      field('ผลลัพธ์', 'เลือกเมื่อปิดงาน เช่น สำเร็จ / ไม่สนใจ / สแปม (ไม่บังคับ)', rs),
+      field('บันทึกภายใน', 'จดไว้ให้ทีมงานดูเอง ลูกค้าไม่เห็น เช่น โทรแล้วไม่รับสาย', nt, 'wide'),
+      save);
     if (l.isTest) { const del = el('button', 'danger', 'ลบ (ข้อมูลทดสอบ)'); (del as HTMLButtonElement).type = 'button';
       del.addEventListener('click', async (e) => { e.stopPropagation(); if (!confirm('ลบรายการทดสอบนี้?')) return; try { await backend.leads.removeTest(l.id); leads = leads.filter((x) => x.id !== l.id); openIds.delete(l.id); render(); } catch { note.className = 'bad'; note.textContent = 'ลบไม่สำเร็จ'; } });
       ctl.append(del); }
