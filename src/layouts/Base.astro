@@ -99,9 +99,8 @@ const ogImage = SITE + '/brand/og-image.png';
       details.navmenu li a { display:block; padding:13px 14px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:1.05rem; }
       [hidden] { display:none !important; }
       .acct-in { display:none; }
-      html.adm .acct-in { display:list-item; }
+      html.own:not(.pv) .acct-in { display:list-item; }
       html.adm .acct-out { display:none; }
-      html.adm.pv .acct-in { display:none; }
       html.adm.pv .acct-out { display:list-item; }
       .acct-so { display:none; }
       html.adm .acct-so, html.sin .acct-so { display:list-item; }
@@ -186,7 +185,8 @@ const ogImage = SITE + '/brand/og-image.png';
       footer .copy { grid-column:1/-1; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); opacity:.65; font-size:.82rem; }
       @media (max-width:640px) { footer .wrap { grid-template-columns:1fr; } footer nav { justify-content:flex-start; } }
       .ver { display:none; position:fixed; left:6px; bottom:6px; z-index:50; background:rgba(5,46,37,.8); color:#D9BA72; font-size:.72rem; font-weight:700; line-height:1; padding:3px 9px; border-radius:999px; letter-spacing:.05em; opacity:.85; pointer-events:none; }
-      html.adm .ver { display:block; }
+      html.adm .ver, html.sin .ver { display:block; }
+      .ver .vm { font-weight:600; letter-spacing:0; margin-left:6px; padding-left:7px; border-left:1px solid rgba(217,186,114,.5); }
       .cover { display:none; }
       html.has-cover:not(.adm) .cover, html.has-cover.pv .cover { display:flex; }
       html.has-cover:not(.adm) body, html.has-cover.pv body { overflow:hidden; height:100vh; }
@@ -213,7 +213,7 @@ const ogImage = SITE + '/brand/og-image.png';
   </head>
   <body>
     <slot />
-    <div class="ver" aria-hidden="true" translate="no">{SITE_VERSION}</div>
+    <div class="ver" aria-hidden="true" translate="no">{SITE_VERSION}<span class="vm" id="vmode"></span></div>
     {!LAUNCHED && <Cover lang={lang} slug={slug} />}
     {!LAUNCHED && (
       <button type="button" class="modebtn notranslate" translate="no" id="modebtn" aria-label="Admin / visitor view">
@@ -221,6 +221,20 @@ const ogImage = SITE + '/brand/og-image.png';
         <span class="to-visitor">ดูแบบผู้ชม</span><span class="to-admin">กลับโหมดแอดมิน</span>
       </button>
     )}
+    <script is:inline>
+      // Small label next to the version: which view this device is looking at (only shown to signed-in / admin-switch devices).
+      (function () {
+        var h = document.documentElement, el = document.getElementById('vmode');
+        function c(n) { return h.classList.contains(n); }
+        function paint() {
+          var t = c('pv') ? 'ดูแบบผู้ชม' : c('own') ? 'เจ้าของ' : c('sin') ? (c('adm') ? 'สมาชิก + สวิตช์แสดงผล' : 'สมาชิก') : c('adm') ? 'สวิตช์แสดงผล (ยังไม่ล็อกอิน)' : '';
+          if (el.textContent !== t) el.textContent = t;
+          el.style.display = t ? '' : 'none';
+        }
+        paint();
+        new MutationObserver(paint).observe(h, { attributes: true, attributeFilter: ['class'] });
+      })();
+    </script>
     <script is:inline>
       document.addEventListener('click', function (e) {
         document.querySelectorAll('details.langmenu, details.navmenu').forEach(function (d) {
