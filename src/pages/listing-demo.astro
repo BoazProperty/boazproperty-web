@@ -1,0 +1,340 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { langByCode } from '../i18n/langs';
+const lang = langByCode('th')!;
+---
+<Base title="ตัวอย่างขั้นตอนฝากขาย/ฝากให้เช่า | BOAZ PROPERTY" description="หน้าตัวอย่างสำหรับออกแบบขั้นตอนฝากขายและฝากให้เช่า ตั้งแต่รับเรื่อง กรอกข้อมูลและรูป ตรวจอนุมัติ จนขึ้นหน้าเว็บ (ข้อมูลสมมติ ไม่ใช่ประกาศจริง)" path="/listing-demo/" forceNoindex={true} showHreflang={false}>
+  <SiteHeader lang={lang} />
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>ตัวอย่างขั้นตอนฝากขาย / ฝากให้เช่า</h1>
+        <p class="lead">ตั้งแต่รับเรื่อง กรอกข้อมูลและรูป ตรวจอนุมัติ จนขึ้นหน้าเว็บ ในหน้าเดียว</p>
+      </div>
+    </section>
+    <div class="wrap content ld">
+      <p class="note warn"><b>หน้าตัวอย่างเพื่อออกแบบขั้นตอน</b> ข้อมูลทั้งหมดเป็นของสมมติ ไม่บันทึก ไม่ส่งไปที่ใด รูปที่เลือกจากเครื่องจะแสดงเฉพาะในหน้านี้เท่านั้น ไม่ได้อัปโหลด และไม่ใช่ประกาศจริง</p>
+
+      <ol class="ld-flow" id="flow" aria-label="สถานะของประกาศ"></ol>
+      <div class="ld-who" id="who" aria-live="polite"></div>
+
+      <div class="ld-tabs" role="tablist" id="tabs">
+        <button type="button" role="tab" data-s="1">1 รับเรื่อง</button>
+        <button type="button" role="tab" data-s="2">2 ข้อมูล + รูป</button>
+        <button type="button" role="tab" data-s="3">3 ตรวจ / อนุมัติ</button>
+        <button type="button" role="tab" data-s="4">4 หน้าประกาศ</button>
+      </div>
+
+      <section class="ld-panel" data-p="1">
+        <h2>ขั้น 1 · ทีมงานรับเรื่องจากคำขอฝากขาย/ฝากให้เช่า</h2>
+        <p class="tags"><span class="tg t">ทีมงาน</span> <span class="tg a">AI ช่วยได้ภายหลัง: สรุปคำขอ</span></p>
+        <div class="ld-card">
+          <b>คำขอจากแดชบอร์ด (ตัวอย่าง)</b>
+          <dl>
+            <dt>ประเภท</dt><dd>ฝากขายบ้าน</dd>
+            <dt>ผู้ส่ง</dt><dd>คุณตัวอย่าง (สมาชิก · ยืนยันอีเมลแล้ว)</dd>
+            <dt>ทรัพย์</dt><dd>คอนโด · หัวหิน</dd>
+            <dt>ราคาที่ต้องการ</dt><dd>3,500,000 บาท</dd>
+          </dl>
+        </div>
+        <fieldset class="ld-check" id="c1">
+          <legend>งานของทีมงานก่อนเปิดร่างประกาศ</legend>
+          <label><input type="checkbox"> โทรคุยและยืนยันว่าผู้ฝากเป็นเจ้าของหรือมีอำนาจ</label>
+          <label><input type="checkbox"> ขอดูเอกสารสิทธิ์ (เก็บในระบบส่วนตัว ไม่แสดงบนเว็บ)</label>
+          <label><input type="checkbox"> ตกลงเงื่อนไขและค่าบริการกับผู้ฝาก</label>
+        </fieldset>
+        <p class="ld-msg" id="m1"></p>
+        <p><button type="button" class="btn" id="b1">สร้างร่างประกาศจากคำขอนี้</button></p>
+      </section>
+
+      <section class="ld-panel" data-p="2" hidden>
+        <h2>ขั้น 2 · กรอกข้อมูลทรัพย์และอัปโหลดรูป</h2>
+        <p class="tags"><span class="tg o">เจ้าของ</span> <span class="tg t">หรือทีมงานกรอกแทน</span> <span class="tg a">AI ช่วยได้ภายหลัง: ร่างคำบรรยาย</span></p>
+        <p class="ld-msg bad" id="fixbox" hidden></p>
+        <form id="f2" novalidate>
+          <label>ชื่อประกาศ *<input id="f-title" maxlength="90" placeholder="เช่น คอนโดหัวหิน ใกล้ทะเล 1 ห้องนอน"></label>
+          <div class="ld-row">
+            <label>ประเภททรัพย์ *<select id="f-type"><option>คอนโด</option><option>บ้านเดี่ยว</option><option>ทาวน์เฮาส์</option><option>วิลล่า</option><option>ที่ดิน</option></select></label>
+            <label>ประกาศแบบ *<select id="f-deal"><option>ขาย</option><option>ให้เช่า</option></select></label>
+          </div>
+          <div class="ld-row">
+            <label>ห้องนอน<input id="f-bed" inputmode="numeric" maxlength="2"></label>
+            <label>ห้องน้ำ<input id="f-bath" inputmode="numeric" maxlength="2"></label>
+            <label>พื้นที่ (ตร.ม.)<input id="f-size" inputmode="numeric" maxlength="6"></label>
+          </div>
+          <div class="ld-row">
+            <label>ราคา (บาท) *<input id="f-price" inputmode="numeric" maxlength="12"></label>
+            <label>ทำเล (อำเภอ/ย่าน) *<input id="f-area" maxlength="80" placeholder="เช่น หัวหิน"></label>
+          </div>
+          <label>คำบรรยาย<textarea id="f-desc" rows="3" maxlength="800"></textarea></label>
+          <div class="ld-photos">
+            <b>รูปทรัพย์ * (อย่างน้อย 3 รูป · รูปแรกเป็นรูปปก)</b>
+            <p class="hint">เลือกรูปจากเครื่อง (ตัวอย่างนี้แสดงเฉพาะในหน้านี้ ไม่อัปโหลด) หรือกด "ใช้ข้อมูลตัวอย่าง" เพื่อเติมกรอบรูปเปล่า</p>
+            <div class="ld-thumbs" id="thumbs"></div>
+            <input type="file" id="f-files" accept="image/*" multiple>
+          </div>
+          <label class="ld-own"><input type="checkbox" id="f-own"> ฉันเป็นเจ้าของรูปหรือมีสิทธิ์ใช้ และไม่ได้นำรูปจากเว็บอื่นหรือรูปที่สร้างด้วย AI มาแสดงเป็นทรัพย์จริง *</label>
+          <p class="ld-msg" id="m2"></p>
+          <p class="ld-btns"><button type="button" class="btn ghost" id="fill">ใช้ข้อมูลตัวอย่าง</button> <button type="button" class="btn" id="b2">ส่งขออนุมัติ</button></p>
+        </form>
+      </section>
+
+      <section class="ld-panel" data-p="3" hidden>
+        <h2>ขั้น 3 · ทีมงานตรวจและอนุมัติก่อนขึ้นเว็บ</h2>
+        <p class="tags"><span class="tg t">ทีมงานตรวจ</span> <span class="tg o">เจ้าของระบบอนุมัติ</span> <span class="tg a">AI ช่วยได้ภายหลัง: ตรวจเบื้องต้น</span></p>
+        <div class="ld-card" id="sum3"></div>
+        <fieldset class="ld-check" id="c3">
+          <legend>รายการตรวจ (ต้องผ่านครบจึงอนุมัติได้)</legend>
+          <label><input type="checkbox"> ข้อมูลครบ ราคาและที่ตั้งสอดคล้องกับที่ตกลงกันไว้</label>
+          <label><input type="checkbox"> รูปชัด ตรงกับทรัพย์ ไม่มีใบหน้าคนหรือป้ายทะเบียนรถ</label>
+          <label><input type="checkbox"> ผู้ฝากยืนยันสิทธิ์ในรูปแล้ว</label>
+          <label><input type="checkbox"> ข้อความไม่เกินจริง ไม่ใช้คำรับรองที่ไม่มีหลักฐาน</label>
+          <label><input type="checkbox"> ไม่แสดงเบอร์โทร อีเมล หรือชื่อเจ้าของในประกาศ</label>
+        </fieldset>
+        <div class="ld-ai"><b>ผู้ช่วย AI (ยังไม่เปิดใช้)</b><span>ช่องสำหรับต่อ AI ตรวจรูปซ้ำ/ข้อความเกินจริง/ข้อมูลไม่ครบ และเสนอผลให้คนยืนยันอีกครั้ง คนเป็นผู้ตัดสินเสมอ</span></div>
+        <label>เหตุผล (ใช้เมื่อขอแก้ไขหรือไม่อนุมัติ)<textarea id="f-reason" rows="2" maxlength="300"></textarea></label>
+        <p class="ld-msg" id="m3"></p>
+        <p class="ld-btns"><button type="button" class="btn" id="b-ok">อนุมัติ</button> <button type="button" class="btn ghost" id="b-fix">ขอให้แก้ไข</button> <button type="button" class="btn danger" id="b-no">ไม่อนุมัติ</button></p>
+      </section>
+
+      <section class="ld-panel" data-p="4" hidden>
+        <h2>ขั้น 4 · หน้าประกาศบนเว็บ</h2>
+        <p class="tags"><span class="tg s">ระบบ</span> <span class="tg t">ทีมงานกดเผยแพร่/ถอนประกาศ</span></p>
+        <p class="ld-msg" id="m4"></p>
+        <div class="ld-pub" id="pub"></div>
+        <p class="ld-btns"><button type="button" class="btn" id="b-pub">เผยแพร่ขึ้นเว็บ</button> <button type="button" class="btn ghost" id="b-unpub" hidden>ถอนประกาศ</button> <button type="button" class="btn ghost" id="b-reset">เริ่มใหม่ทั้งหมด</button></p>
+      </section>
+
+      <section class="ld-div">
+        <h2>แบ่งงานอย่างไร</h2>
+        <ul class="list">
+          <li><b>เจ้าของทรัพย์</b> ส่งคำขอ กรอกข้อมูล อัปโหลดรูป ยืนยันสิทธิ์รูป แก้ไขตามที่ขอ</li>
+          <li><b>ทีมงานรับเรื่อง</b> โทรยืนยัน ตรวจเอกสาร เปิดร่างประกาศ ช่วยกรอกแทนเจ้าของได้</li>
+          <li><b>ทีมงานตรวจ</b> ตรวจตามรายการ ขอแก้ไข หรือเสนออนุมัติ</li>
+          <li><b>เจ้าของระบบ</b> อนุมัติขั้นสุดท้าย (ภายหลังกำหนดสิทธิ์ให้ทีมงานแต่ละคนได้)</li>
+          <li><b>AI (ภายหลัง)</b> ร่างคำบรรยาย ตรวจเบื้องต้น แปลภาษา เสนอผลให้คนยืนยันก่อนเสมอ ไม่เผยแพร่เองและไม่อนุมัติเอง</li>
+        </ul>
+        <p class="hint">ทุกการเปลี่ยนสถานะจะบันทึกประวัติ (ใคร ทำอะไร เมื่อไหร่) ในระบบจริง เพื่อให้ทีมงานต่อกันได้และตรวจย้อนหลังได้</p>
+      </section>
+    </div>
+  </main>
+</Base>
+<style is:inline>
+  .ld .note.warn { margin-top:0; }
+  .ld-flow { list-style:none; display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:14px 0 6px; }
+  .ld-flow li { padding:5px 12px; border-radius:999px; background:#f1ece0; color:var(--muted); font-size:.86rem; font-weight:600; }
+  .ld-flow li.done { background:#e3f3e6; color:#1d6b32; }
+  .ld-flow li.cur { background:var(--green); color:#fff; }
+  .ld-flow li.warnp { background:#fdf0dc; color:#8a5a00; }
+  .ld-flow li.bad { background:#f4d6d6; color:#7a1f1f; }
+  .ld-who { color:var(--muted); font-size:.92rem; margin:0 0 12px; }
+  .ld-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0 16px; }
+  .ld-tabs button { font:inherit; font-weight:700; padding:10px 6px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--green); cursor:pointer; font-size:.88rem; }
+  .ld-tabs button[aria-selected="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+  .ld-tabs button:disabled { opacity:.45; cursor:not-allowed; }
+  .ld-panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 20px; }
+  .ld-panel h2 { margin-top:0; font-size:1.2rem; }
+  .ld .tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .tg { font-size:.76rem; font-weight:700; padding:2px 9px; border-radius:999px; }
+  .tg.o { background:#e8eefc; color:#2a4a9a; } .tg.t { background:#e3f3e6; color:#1d6b32; } .tg.a { background:#f1ece0; color:#6b6248; border:1px dashed #c9c2ae; } .tg.s { background:#eee; color:#444; }
+  .ld-card { background:#fbf9f2; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 12px; }
+  .ld-card dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:8px 0 0; }
+  .ld-card dt { color:var(--muted); } .ld-card dd { margin:0; word-break:break-word; }
+  .ld-check { border:1px solid var(--line); border-radius:12px; padding:10px 14px 12px; margin:0 0 12px; }
+  .ld-check legend { font-weight:700; color:var(--green); padding:0 6px; }
+  .ld-check label, .ld-own { display:flex; gap:10px; align-items:flex-start; padding:6px 0; line-height:1.45; }
+  .ld-check input, .ld-own input { margin-top:5px; width:20px; height:20px; flex:none; }
+  .ld form label:not(.ld-own), .ld-panel > label { display:grid; gap:4px; margin:0 0 12px; font-weight:600; color:var(--green); }
+  .ld input:not([type=checkbox]):not([type=file]), .ld select, .ld textarea { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; width:100%; box-sizing:border-box; font-weight:400; color:var(--ink); }
+  .ld textarea { min-height:72px; resize:vertical; }
+  .ld-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .ld-photos { margin:6px 0 12px; } .ld-photos .hint { color:var(--muted); font-size:.88rem; margin:4px 0 8px; }
+  .ld-thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px; margin:0 0 8px; }
+  .ld-th { position:relative; aspect-ratio:4/3; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg,#e8e2d0,#cfd8cf); display:grid; place-items:center; font-size:.76rem; color:#5a5a4a; text-align:center; padding:4px; box-sizing:border-box; }
+  .ld-th img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ld-th .cv { position:absolute; left:4px; top:4px; background:var(--gold); color:var(--green); font-weight:700; font-size:.7rem; padding:1px 7px; border-radius:999px; z-index:1; }
+  .ld-th button { position:absolute; right:4px; top:4px; z-index:1; border:0; background:rgba(0,0,0,.6); color:#fff; border-radius:999px; width:24px; height:24px; cursor:pointer; }
+  .ld-msg { margin:6px 0; min-height:1.2em; color:var(--muted); font-size:.92rem; }
+  .ld-msg.bad, .ld-msg.err { color:#a4341f; } .ld-msg.okk { color:#1d6b32; }
+  .ld-btns { display:flex; flex-wrap:wrap; gap:8px; }
+  .ld .btn.ghost { background:#fff; color:var(--green); border:1px solid var(--green); }
+  .ld .btn.danger { background:#f4d6d6; color:#7a1f1f; border:0; }
+  .ld-ai { border:1px dashed #c9c2ae; border-radius:12px; padding:10px 14px; margin:0 0 12px; display:grid; gap:2px; color:var(--muted); background:#faf7ee; }
+  .ld-ai b { color:var(--green); }
+  .ld-pub { position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; max-width:560px; margin:8px 0 14px; }
+  .ld-pub .rib { position:absolute; right:10px; top:10px; z-index:2; background:#c62828; color:#fff; font-weight:700; font-size:.78rem; padding:3px 10px; border-radius:999px; }
+  .ld-pub .cover { aspect-ratio:16/10; background:linear-gradient(135deg,#e8e2d0,#cfd8cf); display:grid; place-items:center; color:#5a5a4a; position:relative; }
+  .ld-pub .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ld-pub .body { padding:14px 16px 16px; display:grid; gap:6px; }
+  .ld-pub .pr { font-size:1.3rem; font-weight:800; color:var(--green); }
+  .ld-pub .mt { color:var(--muted); font-size:.92rem; }
+  .ld-pub .strip { display:flex; gap:6px; overflow-x:auto; padding:0 16px 4px; }
+  .ld-pub .strip .ld-th { flex:0 0 84px; }
+  .ld-pub .cta { margin-top:6px; }
+  .ld-pub.off { opacity:.55; }
+  .ld-div { margin:26px 0 8px; }
+  @media (max-width:520px) { .ld-tabs { grid-template-columns:repeat(2,1fr); } .ld-panel { padding:12px; } .ld-btns .btn { flex:1 1 100%; } }
+</style>
+<script is:inline>
+(function () {
+  var ORDER = ['lead', 'draft', 'submitted', 'approved', 'published'];
+  var LABEL = { lead: 'รับเรื่อง', draft: 'ร่างประกาศ', submitted: 'รอตรวจ', approved: 'อนุมัติแล้ว', published: 'เผยแพร่แล้ว' };
+  var WHO = {
+    lead: 'ตอนนี้: ทีมงานกำลังรับเรื่องและตรวจสอบผู้ฝาก',
+    draft: 'ตอนนี้: เจ้าของ (หรือทีมงานช่วยกรอก) กำลังเตรียมข้อมูลและรูป',
+    submitted: 'ตอนนี้: รอทีมงานตรวจ ยังไม่ขึ้นเว็บ',
+    needs_fix: 'ตอนนี้: ทีมงานขอให้แก้ไข รอเจ้าของแก้แล้วส่งใหม่',
+    rejected: 'ตอนนี้: ไม่อนุมัติ ปิดเรื่อง (แจ้งเหตุผลให้เจ้าของแล้ว)',
+    approved: 'ตอนนี้: อนุมัติแล้ว รอทีมงานกดเผยแพร่',
+    published: 'ตอนนี้: ประกาศแสดงบนเว็บแล้ว'
+  };
+  var S = { step: 1, status: 'lead', photos: [], reason: '', unpub: false };
+  var $ = function (id) { return document.getElementById(id); };
+  var qa = function (sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function val(id) { return ($(id).value || '').trim(); }
+  function money(v) { var n = Number(String(v).replace(/[^0-9]/g, '')); return n ? n.toLocaleString('th-TH') + ' บาท' : '—'; }
+
+  function maxStep() {
+    var s = S.status;
+    if (s === 'lead') return 1;
+    if (s === 'draft' || s === 'needs_fix') return 2;
+    if (s === 'submitted' || s === 'rejected') return 3;
+    return 4;
+  }
+  function msg(id, text, cls) { var m = $(id); m.textContent = text || ''; m.className = 'ld-msg' + (cls ? ' ' + cls : ''); }
+
+  function renderFlow() {
+    var f = $('flow'); f.replaceChildren();
+    var cur = S.status === 'needs_fix' ? 'submitted' : S.status === 'rejected' ? 'submitted' : S.status;
+    var ci = ORDER.indexOf(cur);
+    ORDER.forEach(function (k, i) {
+      var li = el('li', i < ci ? 'done' : i === ci ? 'cur' : '', LABEL[k]);
+      if (i === ci && S.status === 'needs_fix') { li.className = 'warnp'; li.textContent = 'ขอให้แก้ไข'; }
+      if (i === ci && S.status === 'rejected') { li.className = 'bad'; li.textContent = 'ไม่อนุมัติ'; }
+      f.append(li);
+    });
+    $('who').textContent = WHO[S.status];
+  }
+  function renderTabs() {
+    var mx = maxStep();
+    qa('#tabs button').forEach(function (b) {
+      var n = Number(b.getAttribute('data-s'));
+      b.disabled = n > mx;
+      b.setAttribute('aria-selected', String(n === S.step));
+      b.title = n > mx ? 'ยังไปขั้นนี้ไม่ได้ ต้องทำขั้นก่อนหน้าให้เสร็จ' : '';
+    });
+    qa('.ld-panel').forEach(function (p) { p.hidden = Number(p.getAttribute('data-p')) !== S.step; });
+  }
+  function go(n) { S.step = n; renderAll(); window.scrollTo({ top: $('flow').getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }
+
+  function renderThumbs() {
+    var t = $('thumbs'); t.replaceChildren();
+    S.photos.forEach(function (p, i) {
+      var d = el('div', 'ld-th');
+      if (p.url) { var im = el('img'); im.src = p.url; im.alt = 'รูปตัวอย่างที่เลือกไว้ในเครื่อง'; im.width = 92; im.height = 69; d.append(im); } else { d.append(el('span', undefined, 'รูปตัวอย่าง ' + (i + 1))); }
+      if (i === 0) d.append(el('span', 'cv', 'ปก'));
+      var x = el('button', undefined, '×'); x.type = 'button'; x.setAttribute('aria-label', 'ลบรูปนี้');
+      x.addEventListener('click', function () { S.photos.splice(i, 1); renderThumbs(); });
+      d.append(x); t.append(d);
+    });
+  }
+  function renderSum3() {
+    var c = $('sum3'); c.replaceChildren();
+    c.append(el('b', undefined, 'ร่างที่ส่งมาตรวจ (ตัวอย่าง)'));
+    var dl = el('dl');
+    [['ชื่อประกาศ', val('f-title') || '—'], ['ประเภท', $('f-type').value + ' · ' + $('f-deal').value], ['ราคา', money(val('f-price'))], ['ทำเล', val('f-area') || '—'], ['จำนวนรูป', S.photos.length + ' รูป'], ['ยืนยันสิทธิ์ในรูป', $('f-own').checked ? 'ยืนยันแล้ว' : 'ยังไม่ยืนยัน']].forEach(function (r) { dl.append(el('dt', undefined, r[0]), el('dd', undefined, r[1])); });
+    c.append(dl);
+  }
+  function renderPub() {
+    var box = $('pub'); box.replaceChildren(); box.className = 'ld-pub' + (S.status === 'published' ? '' : ' off');
+    box.append(el('span', 'rib', 'ตัวอย่าง'));
+    var cv = el('div', 'cover');
+    var p0 = S.photos[0];
+    if (p0 && p0.url) { var im = el('img'); im.src = p0.url; im.alt = 'รูปปกตัวอย่าง'; im.width = 560; im.height = 350; cv.append(im); } else { cv.append(el('span', undefined, 'กรอบรูปปก (ตัวอย่าง)')); }
+    box.append(cv);
+    if (S.photos.length > 1) {
+      var st = el('div', 'strip');
+      S.photos.slice(1, 7).forEach(function (p, i) {
+        var d = el('div', 'ld-th');
+        if (p.url) { var m = el('img'); m.src = p.url; m.alt = 'รูปตัวอย่าง'; m.width = 84; m.height = 63; d.append(m); } else d.append(el('span', undefined, 'รูป ' + (i + 2)));
+        st.append(d);
+      });
+      box.append(st);
+    }
+    var b = el('div', 'body');
+    b.append(el('div', 'pr', money(val('f-price')) + ($('f-deal').value === 'ให้เช่า' ? ' / เดือน' : '')));
+    b.append(el('b', undefined, val('f-title') || 'ชื่อประกาศ'));
+    var meta = [$('f-type').value, val('f-bed') ? val('f-bed') + ' ห้องนอน' : '', val('f-bath') ? val('f-bath') + ' ห้องน้ำ' : '', val('f-size') ? val('f-size') + ' ตร.ม.' : '', val('f-area')].filter(Boolean).join(' · ');
+    b.append(el('div', 'mt', meta));
+    if (val('f-desc')) b.append(el('div', undefined, val('f-desc')));
+    b.append(el('div', 'mt', 'ติดต่อผ่านทีมงาน BOAZ PROPERTY เท่านั้น ไม่แสดงข้อมูลติดต่อของเจ้าของ · ที่ตั้งแสดงเฉพาะย่านตามที่อนุมัติ'));
+    var cta = el('span', 'btn cta', 'สนใจทรัพย์นี้ (ตัวอย่าง)'); cta.setAttribute('aria-disabled', 'true'); b.append(cta);
+    box.append(b);
+    $('b-pub').hidden = S.status === 'published';
+    $('b-unpub').hidden = S.status !== 'published';
+    $('b-pub').disabled = S.status !== 'approved';
+    msg('m4', S.status === 'published' ? 'ประกาศนี้แสดงบนเว็บ (ตัวอย่าง) · ถอนประกาศได้ทุกเมื่อ' : S.status === 'approved' ? 'อนุมัติแล้ว กด "เผยแพร่ขึ้นเว็บ" เมื่อพร้อม' : 'ยังไม่ได้รับอนุมัติ ประกาศนี้ยังไม่ขึ้นเว็บ', S.status === 'published' ? 'okk' : '');
+  }
+  function renderAll() {
+    renderFlow(); renderTabs(); renderThumbs();
+    var fb = $('fixbox');
+    if (S.status === 'needs_fix' && S.reason) { fb.hidden = false; fb.textContent = 'ทีมงานขอให้แก้ไข: ' + S.reason; } else fb.hidden = true;
+    if (S.step === 3) renderSum3();
+    if (S.step === 4) renderPub();
+    var rej = S.status === 'rejected';
+    ['b-ok', 'b-fix', 'b-no'].forEach(function (id) { $(id).disabled = rej || S.status === 'approved' || S.status === 'published'; });
+    if (rej) msg('m3', 'ไม่อนุมัติ: ' + S.reason, 'err');
+  }
+
+  qa('#tabs button').forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) go(Number(b.getAttribute('data-s'))); }); });
+  $('b1').addEventListener('click', function () {
+    var all = qa('#c1 input').every(function (i) { return i.checked; });
+    if (!all) { msg('m1', 'กรุณาทำรายการตรวจให้ครบทุกข้อก่อนเปิดร่างประกาศ', 'err'); return; }
+    msg('m1', ''); S.status = 'draft'; go(2);
+  });
+  $('fill').addEventListener('click', function () {
+    $('f-title').value = 'คอนโดหัวหิน ใกล้ทะเล 1 ห้องนอน (ตัวอย่าง)'; $('f-type').value = 'คอนโด'; $('f-deal').value = 'ขาย';
+    $('f-bed').value = '1'; $('f-bath').value = '1'; $('f-size').value = '35'; $('f-price').value = '3500000'; $('f-area').value = 'หัวหิน';
+    $('f-desc').value = 'ข้อความตัวอย่างสำหรับดูหน้าตาเท่านั้น ไม่ใช่ทรัพย์จริง';
+    S.photos = [{ url: '' }, { url: '' }, { url: '' }, { url: '' }]; $('f-own').checked = true; renderThumbs(); msg('m2', 'เติมข้อมูลตัวอย่างแล้ว', 'okk');
+  });
+  $('f-files').addEventListener('change', function (e) {
+    var fs = Array.prototype.slice.call(e.target.files || []);
+    fs.forEach(function (f) { if (S.photos.length < 10 && /^image\//.test(f.type)) S.photos.push({ url: URL.createObjectURL(f) }); });
+    e.target.value = ''; renderThumbs();
+  });
+  $('b2').addEventListener('click', function () {
+    var miss = [];
+    if (val('f-title').length < 5) miss.push('ชื่อประกาศ');
+    if (!Number(val('f-price').replace(/[^0-9]/g, ''))) miss.push('ราคา');
+    if (val('f-area').length < 2) miss.push('ทำเล');
+    if (S.photos.length < 3) miss.push('รูปอย่างน้อย 3 รูป');
+    if (!$('f-own').checked) miss.push('ติ๊กยืนยันสิทธิ์ในรูป');
+    if (miss.length) { msg('m2', 'ยังไม่ครบ: ' + miss.join(', '), 'err'); return; }
+    msg('m2', ''); S.status = 'submitted'; S.reason = ''; qa('#c3 input').forEach(function (i) { i.checked = false; }); msg('m3', ''); go(3);
+  });
+  $('b-ok').addEventListener('click', function () {
+    if (!qa('#c3 input').every(function (i) { return i.checked; })) { msg('m3', 'ต้องผ่านรายการตรวจครบทุกข้อก่อนอนุมัติ', 'err'); return; }
+    S.status = 'approved'; msg('m3', ''); go(4);
+  });
+  $('b-fix').addEventListener('click', function () {
+    if (val('f-reason').length < 5) { msg('m3', 'กรุณาเขียนเหตุผลที่ขอให้แก้ไข (อย่างน้อย 5 ตัวอักษร)', 'err'); return; }
+    S.status = 'needs_fix'; S.reason = val('f-reason'); $('f-reason').value = ''; go(2);
+  });
+  $('b-no').addEventListener('click', function () {
+    if (val('f-reason').length < 5) { msg('m3', 'กรุณาเขียนเหตุผลที่ไม่อนุมัติ (อย่างน้อย 5 ตัวอักษร)', 'err'); return; }
+    S.status = 'rejected'; S.reason = val('f-reason'); renderAll();
+  });
+  $('b-pub').addEventListener('click', function () { if (S.status === 'approved') { S.status = 'published'; renderAll(); } });
+  $('b-unpub').addEventListener('click', function () { S.status = 'approved'; renderAll(); });
+  $('b-reset').addEventListener('click', function () {
+    S = { step: 1, status: 'lead', photos: [], reason: '', unpub: false };
+    qa('.ld input[type=text], .ld input:not([type]), .ld textarea').forEach(function (i) { i.value = ''; });
+    qa('.ld input[type=checkbox]').forEach(function (i) { i.checked = false; });
+    ['m1', 'm2', 'm3', 'm4'].forEach(function (id) { msg(id, ''); }); renderAll();
+  });
+  renderAll();
+})();
+</script>
