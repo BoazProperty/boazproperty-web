@@ -4,8 +4,8 @@ import { LAUNCHED } from '../i18n/langs';
 import { LEAD_TEXT, LIST_TEXT } from '../i18n/leadform';
 import { POLICY_VERSION } from '../i18n/legal';
 
-interface Props { lang: Lang; kind: 'buy' | 'rent' | 'other' | 'sell' | 'lease' }
-const { lang, kind } = Astro.props;
+interface Props { lang: Lang; kind: 'buy' | 'rent' | 'other' | 'sell' | 'lease'; anchor?: string }
+const { lang, kind, anchor } = Astro.props;
 const t = LEAD_TEXT[lang.code];
 const listing = kind === 'sell' || kind === 'lease';
 const L = LIST_TEXT[lang.code];
@@ -13,7 +13,7 @@ const wide = kind === 'buy' || kind === 'rent';
 const title = listing ? L.title[kind as 'sell' | 'lease'] : t.title[kind as 'buy' | 'rent' | 'other'];
 const errs = { ...t.err, area: L.areaErr };
 ---
-<section class="block leadform" id={kind === 'lease' ? 'lease' : 'request'} data-listing={listing ? '1' : '0'}
+<section class="block leadform" id={anchor ?? (kind === 'lease' ? 'lease' : 'request')} data-listing={listing ? '1' : '0'}
   data-kind={kind} data-lang={lang.code} data-v={POLICY_VERSION} data-test={LAUNCHED ? '0' : '1'} data-err={JSON.stringify(errs)}>
   <h2>{title}</h2>
   <p>{listing ? L.intro : t.intro}</p>

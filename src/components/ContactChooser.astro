@@ -1,0 +1,57 @@
+---
+import type { Lang } from '../i18n/langs';
+import { UI_TEXT } from '../i18n/ui';
+import { CHOOSE_TEXT } from '../i18n/leadform';
+import LeadForm from './LeadForm.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI_TEXT[lang.code]; const c = CHOOSE_TEXT[lang.code];
+// Button names = the standard menu names (nav 1..4) + "something else".
+const kinds = [
+  { k: 'buy', label: t.nav[1] }, { k: 'rent', label: t.nav[2] }, { k: 'sell', label: t.nav[3] }, { k: 'lease', label: t.nav[4] }, { k: 'other', label: c.other },
+] as const;
+---
+<section class="block chooser" id="choose">
+  <div class="cc-pick">
+    <h2>{c.h}</h2>
+    <p>{c.sub}</p>
+    <div class="cc-btns" role="group" aria-label={c.h}>
+      {kinds.map((x) => <button type="button" class="cc-b" data-k={x.k}>{x.label}</button>)}
+    </div>
+  </div>
+  <div class="cc-sel" hidden>
+    <p class="cc-line">{c.picked}: <b class="cc-name"></b> <button type="button" class="linkbtn cc-change">{c.change}</button></p>
+    <p class="cc-conf">{c.confirm}</p>
+  </div>
+  {kinds.map((x) => <div class="cc-p" data-p={x.k} data-label={x.label} hidden><LeadForm lang={lang} kind={x.k} anchor={`request-${x.k}`} /></div>)}
+</section>
+<style is:global>
+  .chooser .cc-btns { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; max-width:560px; margin:14px 0 4px; }
+  .chooser .cc-btns .cc-b:last-child { grid-column:1/-1; }
+  .chooser .cc-b { font:inherit; font-weight:700; font-size:1.05rem; min-height:56px; padding:10px 16px; border-radius:14px; border:2px solid var(--green); background:#fff; color:var(--green); cursor:pointer; text-align:center; }
+  .chooser .cc-b:hover, .chooser .cc-b:focus-visible { background:var(--green); color:#fff; outline:none; }
+  .chooser .cc-sel { max-width:560px; margin:0 0 6px; padding:10px 14px; border:1px solid var(--gold); border-radius:12px; background:#fbf6e6; }
+  .chooser .cc-line { margin:0; font-size:1rem; } .chooser .cc-line b { color:var(--green); }
+  .chooser .cc-conf { margin:4px 0 0; font-size:.86rem; color:var(--muted); }
+  .chooser .cc-change { margin-left:6px; font:inherit; font-size:.9rem; font-weight:700; padding:5px 14px; border-radius:999px; border:1.5px solid var(--green); background:#fff; color:var(--green); cursor:pointer; }
+  .chooser .cc-p .leadform { margin-top:8px; }
+</style>
+<script>
+  const root = document.getElementById('choose');
+  if (root) {
+    const pick = root.querySelector('.cc-pick') as HTMLElement, sel = root.querySelector('.cc-sel') as HTMLElement, nameEl = root.querySelector('.cc-name') as HTMLElement;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.cc-p'));
+    const keys = panels.map((p) => p.dataset.p as string);
+    function choose(k: string | null, scroll: boolean) {
+      const p = panels.find((x) => x.dataset.p === k);
+      panels.forEach((x) => { x.hidden = x !== p; });
+      pick.hidden = !!p; sel.hidden = !p;
+      if (p) { nameEl.textContent = p.dataset.label ?? ''; history.replaceState(null, '', '#' + k); if (scroll) root!.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      else { history.replaceState(null, '', location.pathname + location.search); }
+    }
+    root.querySelectorAll<HTMLElement>('.cc-b').forEach((b) => b.addEventListener('click', () => choose(b.dataset.k ?? null, true)));
+    root.querySelector('.cc-change')?.addEventListener('click', () => choose(null, false));
+    const q = new URLSearchParams(location.search).get('type') || location.hash.replace('#', '');
+    if (q && keys.includes(q)) choose(q, false);
+  }
+</script>

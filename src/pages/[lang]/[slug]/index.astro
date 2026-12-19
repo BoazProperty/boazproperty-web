@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import LeadForm from '../../../components/LeadForm.astro';
+import ContactChooser from '../../../components/ContactChooser.astro';
 import { LANGS, type Lang } from '../../../i18n/langs';
 import { UI_TEXT } from '../../../i18n/ui';
 import { PAGES, SLUGS, type Slug } from '../../../i18n/pages';
@@ -15,7 +16,7 @@ const t = UI_TEXT[lang.code];
 const p = PAGES[lang.code][slug];
 const path = `/${lang.code}/${slug}/`;
 const isValues = slug === 'about';
-const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'sell' ? 'sell' : slug === 'lease' ? 'lease' : slug === 'contact' ? 'other' : null;
+const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 'sell' ? 'sell' : slug === 'lease' ? 'lease' : null;
 ---
 <Base title={p.title} description={p.description} path={path} lang={lang} slug={slug}>
   <SiteHeader lang={lang} slug={slug} />
@@ -27,6 +28,7 @@ const formKind = slug === 'buy' ? 'buy' : slug === 'rent' ? 'rent' : slug === 's
       </div>
     </section>
     <div class="wrap content">
+      {slug === 'contact' && <ContactChooser lang={lang} />}
       {p.sections.map((s) => (
         <section class="block" id={s.id}>
           <h2>{s.h2}</h2>
