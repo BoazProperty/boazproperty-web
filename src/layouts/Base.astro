@@ -219,7 +219,7 @@ const ogImage = SITE + '/brand/og-image.png';
           // translation must be allowed on the page for the widget to work; only done after the visitor opted in
           document.documentElement.setAttribute('translate', 'yes');
           document.querySelectorAll('meta[name="google"]').forEach(function (m) { m.remove(); });
-          try { sessionStorage.setItem('boaz_gt', '1'); } catch (e) {}
+          try { sessionStorage.setItem('boaz_gt', li.getAttribute('data-gt-lang')); } catch (e) {}
           boxEl = li.querySelector('.gt-el'); boxEl.id = 'google_translate_element';
           window.boazGT = function () {
             try { new google.translate.TranslateElement({ pageLanguage: li.getAttribute('data-gt-lang'), layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL, autoDisplay: false }, 'google_translate_element'); }
@@ -244,7 +244,18 @@ const ogImage = SITE + '/brand/og-image.png';
             }, 120);
           }
         }, true);
-        var again = false; try { again = sessionStorage.getItem('boaz_gt') === '1'; } catch (e) {}
+        // Auto-continue only on pages of the same site language the visitor opted in on. Landing on another language page
+        // (e.g. via our language menu) starts clean: translation allowed only after a new tap, so Chrome's own popup stays suppressed.
+        var again = false, cur = document.documentElement.lang;
+        try {
+          var saved = sessionStorage.getItem('boaz_gt');
+          again = saved === cur;
+          if (saved && !again) {
+            sessionStorage.removeItem('boaz_gt');
+            var past = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = past; document.cookie = past + '; domain=' + location.hostname; document.cookie = past + '; domain=.' + location.hostname;
+          }
+        } catch (e) {}
         if (again) { var first = document.querySelector('li.gt'); if (first) load(first); }
       })();
       var mb = document.getElementById('modebtn');
