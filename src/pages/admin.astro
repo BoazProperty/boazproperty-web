@@ -35,24 +35,24 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             <button type="button" role="tab" class="card" aria-selected={i === 0 ? 'true' : 'false'} data-k={x.k}>
               <span class="top"><span class="l">{x.t}</span><span class="new" title={x.unreadTip ?? 'ใหม่ ยังไม่เปิดอ่าน'}><i></i><span class="w">ใหม่ </span><b data-s="unread">—</b></span></span>
               <span class="stats">
-                <span title="จำนวนทั้งหมด"><b data-s="total">—</b> ทั้งหมด</span>
-                <span title={x.pending ? 'รอตรวจเอกสาร' : 'อ่านแล้ว แต่ยังไม่ได้ติดต่อกลับ'}><b data-s="pending">—</b> {x.pending ?? 'รอติดต่อ'}</span>
-                <span title={x.doing ? 'กำลังตรวจสอบเอกสารและตัวตน' : 'กำลังประสานงานอยู่'}><b data-s="doing">—</b> {x.doing ?? 'กำลังทำ'}</span>
-                <span class="od" title="ยังไม่มีการติดต่อกลับเกิน 24 ชั่วโมง"><b data-s="overdue">—</b> ค้างนาน</span>
+                <span title="จำนวนทั้งหมด"><b data-s="total">—</b> <span class="lb">ทั้งหมด</span></span>
+                <span title={x.pending ? 'รอตรวจเอกสาร' : 'อ่านแล้ว แต่ยังไม่ได้ติดต่อกลับ'}><b data-s="pending">—</b> <span class="lb">{x.pending ?? 'รอติดต่อ'}</span></span>
+                <span title={x.doing ? 'กำลังตรวจสอบเอกสารและตัวตน' : 'กำลังประสานงานอยู่'}><b data-s="doing">—</b> <span class="lb">{x.doing ?? 'กำลังทำ'}</span></span>
+                <span class="od" title="ยังไม่มีการติดต่อกลับเกิน 24 ชั่วโมง"><b data-s="overdue">—</b> <span class="lb">ค้างนาน</span></span>
               </span>
             </button>
           ))}
           <div class="card sum" id="sumcard" aria-live="polite">
             <span class="top"><span class="l">ภาพรวมทุกประเภท</span><span class="new" title="ใหม่ ยังไม่เปิดอ่าน รวมทุกประเภท"><i></i><span class="w">ใหม่ </span><b data-t="unread">—</b></span></span>
             <span class="stats">
-              <span><b data-t="total">—</b> ทั้งหมด</span>
-              <span><b data-t="pending">—</b> รอติดต่อ</span>
-              <span><b data-t="doing">—</b> กำลังทำ</span>
-              <span class="od"><b data-t="overdue">—</b> ค้างนาน</span>
+              <span><b data-t="total">—</b> <span class="lb">ทั้งหมด</span></span>
+              <span><b data-t="pending">—</b> <span class="lb">รอติดต่อ</span></span>
+              <span><b data-t="doing">—</b> <span class="lb">กำลังทำ</span></span>
+              <span class="od"><b data-t="overdue">—</b> <span class="lb">ค้างนาน</span></span>
             </span>
           </div>
         </div>
-        <p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง · ตัวแทนเอเจนต์ = ใบสมัครเป็นเอเจนต์ (รอตรวจ / กำลังตรวจ)</p>
+        <details class="legend"><summary>ความหมายของตัวเลข</summary><p class="hint">ใหม่ = ยังไม่เปิดอ่าน · รอติดต่อ = อ่านแล้วแต่ยังไม่ติดต่อกลับ · กำลังทำ = กำลังประสานงาน · ค้างนาน = ไม่มีการติดต่อกลับเกิน 24 ชั่วโมง · ตัวแทนเอเจนต์ = ใบสมัครเป็นเอเจนต์ (รอตรวจ / กำลังตรวจ)</p></details>
         {kinds.map((x, i) => (
           <section class="panel" data-panel={x.k} hidden={i !== 0}>
             <h2>{x.t}</h2>
@@ -109,6 +109,20 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .card .stats { display:grid; grid-template-columns:1fr 1fr; gap:3px 8px; font-size:.74rem; color:var(--muted); }
   .dash .card .stats b { color:var(--ink); font-size:.86rem; }
   .dash .card .stats .od.warn b { color:#a4341f; }
+  .dash .legend { margin:6px 2px 0; } .dash .legend summary { cursor:pointer; color:var(--muted); font-size:.86rem; }
+  @media (max-width:520px) {
+    .dash .cards { gap:6px; margin:8px 0 4px; }
+    .dash .card { padding:6px 8px; gap:4px; border-radius:10px; }
+    .dash .card .top { gap:4px; }
+    .dash .card:not(.sum) .l { font-size:.84rem; overflow:hidden; text-overflow:ellipsis; }
+    .dash .card .new { font-size:.7rem; padding:1px 6px; }
+    .dash .card .stats { grid-template-columns:repeat(4,1fr); gap:2px; text-align:center; font-size:.6rem; line-height:1.15; }
+    .dash .card .stats > span { display:grid; justify-items:center; }
+    .dash .card .stats b { font-size:.95rem; line-height:1.1; }
+    .dash .card .stats .lb { white-space:nowrap; letter-spacing:-.2px; }
+    .dash .card.sum { padding:5px 10px; gap:2px; }
+    .dash .card.sum .stats { grid-template-columns:repeat(4,1fr); }
+  }
   .dash .card[aria-selected="true"] { border-color:var(--gold); box-shadow:0 0 0 2px rgba(203,164,77,.35); }
   .dash .panel { margin:0 0 28px; }
   .dash .tw { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
