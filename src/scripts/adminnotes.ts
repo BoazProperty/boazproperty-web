@@ -21,10 +21,10 @@ function boot() {
   const css = document.createElement('style');
   css.textContent = `
   #bn-btn{touch-action:none;user-select:none;-webkit-user-select:none;position:fixed;right:12px;bottom:70px;z-index:1090;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(217,186,114,.9);background:rgba(5,46,37,.94);color:#D9BA72;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:0}
-  html.adm #bn-btn{display:flex} html.adm.pv #bn-btn{display:none}
+  html.adm #bn-btn{display:flex} html.adm.pv #bn-btn, html.adm.pm #bn-btn{display:none}
   #bn-btn svg{width:22px;height:22px;pointer-events:none}
   #bn-panel{position:fixed;z-index:1095;right:12px;bottom:124px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow:auto;background:#fffdf7;color:#1d2b25;border:2px solid #CBA44D;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:12px 12px 14px;font:inherit;font-size:.95rem;display:none}
-  #bn-panel.open{display:block} html.pv #bn-panel{display:none}
+  #bn-panel.open{display:block} html.pv #bn-panel, html.pm #bn-panel{display:none}
   #bn-panel h2{margin:0 0 6px;font-size:1.1rem;color:#052E25}
   #bn-panel .warn{background:#fff3d6;border-left:4px solid #CBA44D;padding:8px 10px;border-radius:6px;font-size:.85rem;margin:0 0 10px;line-height:1.45}
   #bn-panel .row{border:1px solid #e0d9c4;border-radius:10px;padding:8px;margin:0 0 10px;display:grid;gap:6px;background:#fff}

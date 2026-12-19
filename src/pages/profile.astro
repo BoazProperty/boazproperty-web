@@ -44,16 +44,16 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
             <label>LINE ID (ถ้ามี · optional)<input id="p-line" maxlength="60" autocapitalize="off" /></label>
             <button type="submit" class="btn" id="p-save">บันทึกข้อมูล · Save</button>
           </form>
-          <p class="hint">ข้อมูลนี้ใช้เพื่อให้ทีมงานติดต่อเท่านั้น (ข้อความนโยบายความเป็นส่วนตัวฉบับจริงจะเพิ่มก่อนเปิดเว็บสาธารณะ) · Used only so our team can contact you (the full privacy policy is added before public launch).</p>
+          <p class="hint">ข้อมูลนี้ใช้เพื่อให้ทีมงานติดต่อเท่านั้น ดูรายละเอียดใน <a href="/th/privacy/" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a> (ฉบับร่าง) · Used only so our team can contact you; see the <a href="/th/privacy/" target="_blank" rel="noopener">privacy notice</a> (draft).</p>
         </section>
         <section class="card" id="privcard" data-v={POLICY_VERSION}>
           <h2>ความเป็นส่วนตัว · Privacy</h2>
           <p id="pc-state">กำลังตรวจสอบ… · Checking…</p>
           <div id="pc-ask" hidden>
             <label class="chk"><input type="checkbox" id="pc-ok" /> <span>ฉันได้อ่านและยอมรับ <a href="/th/privacy/" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a> และ <a href="/th/terms/" target="_blank" rel="noopener">ข้อกำหนดการใช้งาน</a> (ฉบับร่าง) และยินยอมให้เก็บและใช้ข้อมูลบัญชีของฉัน · I accept the privacy notice and terms (draft) and consent to my account data being collected and used. <b>(จำเป็น · required)</b></span></label>
-            <button type="button" class="btn" id="pc-save">ยืนยัน · Confirm</button>
           </div>
           <label class="chk"><input type="checkbox" id="pc-mkt" /> <span>รับข่าวสารและข้อเสนอจาก BOAZ PROPERTY (ไม่บังคับ ติ๊กออกได้ทุกเมื่อ) · Receive news and offers (optional, untick any time)</span></label>
+          <button type="button" class="btn" id="pc-save" hidden>ยืนยันความยินยอม · Confirm consent</button>
           <p class="hint">ขอดู แก้ไข หรือลบข้อมูลของคุณ: ดูหัวข้อ "สิทธิของคุณ" ในนโยบายความเป็นส่วนตัว ช่องทางติดต่ออย่างเป็นทางการจะประกาศที่หน้า "ติดต่อเรา" · To access, correct or delete your data, see "Your rights" in the privacy notice; official contact channels will be published on the Contact page.</p>
         </section>
         <section class="card">
@@ -133,6 +133,7 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
   .msg.err { color:#8c1d18; background:#fdecea; border-left:4px solid #b3261e; }
   .role { display:inline-block; margin:0 0 12px; padding:4px 12px; border-radius:999px; background:#f1ece0; border:1px solid var(--gold); color:var(--green); font-weight:700; font-size:.9rem; }
   .msg.ok { color:#14502b; background:#e6f4ea; border-left:4px solid #1b6b3a; }
+  html.pm .role { display:none !important; }
 </style>
 <script>
   import { backend, BackendAuthError, type AuthUser } from '../lib/backend';
@@ -189,10 +190,12 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
 
   // PDPA consent card: asks (once per policy version) and lets the person change the marketing choice.
   const pcv = () => $('privcard').dataset.v ?? '';
+  let accepted = false;
   async function paintConsent(uid: string) {
     const c = await backend.profile.getConsent(uid);
     const ok = c.accepted && c.version === pcv();
-    $('pc-ask').hidden = ok;
+    accepted = ok;
+    $('pc-ask').hidden = ok; $('pc-save').hidden = ok;
     ($('pc-mkt') as HTMLInputElement).checked = c.marketing;
     $('pc-state').textContent = ok
       ? `✔ ยอมรับนโยบายความเป็นส่วนตัวแล้ว (เวอร์ชัน ${c.version}, ${new Date(c.at).toLocaleDateString('th-TH')}) · Privacy notice accepted`
@@ -205,7 +208,7 @@ const eyePath = 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z';
     try { await backend.profile.saveConsent(me.uid, pcv(), ($('pc-mkt') as HTMLInputElement).checked); await paintConsent(me.uid); say('✔ บันทึกความยินยอมแล้ว · Consent recorded', 'ok'); } catch (e) { fail(e); }
   });
   $('pc-mkt').addEventListener('change', async () => {
-    if (!me) return; const box = $('pc-mkt') as HTMLInputElement;
+    if (!me || !accepted) return; const box = $('pc-mkt') as HTMLInputElement; // before consent is confirmed the choice is saved together with it
     try { await backend.profile.setMarketing(me.uid, box.checked); say(box.checked ? '✔ บันทึกแล้ว: รับข่าวสาร · Marketing on' : '✔ บันทึกแล้ว: ไม่รับข่าวสาร · Marketing off', 'ok'); } catch (e) { box.checked = !box.checked; fail(e); }
   });
   document.addEventListener('boaz:owner', (e) => { $('p-role').hidden = !((e as CustomEvent).detail?.owner); });

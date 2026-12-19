@@ -30,5 +30,6 @@ const blocks = lang ? [DEV[lang.code]] : [DEV.th, DEV.en]; // 404 page has no la
         <p class="cover-tag notranslate" translate="no">{b.tag}</p>
       </div>
     ))}
+    <p class="cover-staff"><a href="/login/?admin=1" rel="nofollow">{lang?.code === 'th' || !lang ? 'ทีมงานเข้าสู่ระบบ' : 'Staff sign in'}</a></p>
   </div>
 </div>

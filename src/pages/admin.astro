@@ -79,8 +79,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
 </Base>
 <style is:inline>
   .dash { display:none; }
-  html.own:not(.pv) .dash { display:block; }
-  html.own:not(.pv) .gate { display:none; }
+  html.own:not(.pv):not(.pm) .dash { display:block; }
+  html.own:not(.pv):not(.pm) .gate { display:none; }
   .dash .warn { margin-top:0; }
   .dash .card.sum { grid-column:1/-1; cursor:default; background:var(--green); border-color:var(--green); }
   .dash .card.sum .l, .dash .card.sum .stats, .dash .card.sum .stats b { color:#fff; }

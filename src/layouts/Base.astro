@@ -41,7 +41,9 @@ const ogImage = SITE + '/brand/og-image.png';
           if (localStorage.getItem('boaz_signed') === '1' && localStorage.getItem('boaz_owner') === '1') document.documentElement.classList.add('own');
           if (localStorage.getItem('boaz_admin') === '1') {
             document.documentElement.classList.add('adm');
-            if (localStorage.getItem('boaz_view') === 'visitor') document.documentElement.classList.add('pv');
+            var bv = localStorage.getItem('boaz_view');
+            if (bv === 'visitor') document.documentElement.classList.add('pv');
+            else if (bv === 'member') document.documentElement.classList.add('pm');
           }
         } catch (e) {}
       })();
@@ -99,7 +101,7 @@ const ogImage = SITE + '/brand/og-image.png';
       details.navmenu li a { display:block; padding:13px 14px; border-radius:9px; color:var(--ink); text-decoration:none; font-size:1.05rem; }
       [hidden] { display:none !important; }
       .acct-in { display:none; }
-      html.own:not(.pv) .acct-in { display:list-item; }
+      html.own:not(.pv):not(.pm) .acct-in { display:list-item; }
       html.adm .acct-out { display:none; }
       html.adm.pv .acct-out { display:list-item; }
       .acct-so { display:none; }
@@ -193,8 +195,15 @@ const ogImage = SITE + '/brand/og-image.png';
       .modebtn { touch-action:none; user-select:none; -webkit-user-select:none; display:none; position:fixed; right:12px; bottom:12px; z-index:1100; align-items:center; gap:8px; border:1.5px solid rgba(217,186,114,.9); border-radius:999px; padding:10px 16px; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; color:#D9BA72; background:rgba(5,46,37,.94); box-shadow:0 6px 20px rgba(0,0,0,.35); }
       .modebtn svg { width:20px; height:20px; flex:none; }
       html.has-cover.adm .modebtn { display:inline-flex; }
-      html.pv .modebtn .to-visitor, html:not(.pv) .modebtn .to-admin { display:none; }
-      html.pv .modebtn { background:#CBA44D; color:#052E25; border-color:#052E25; }
+      html.pv .modebtn, html.pm .modebtn { background:#CBA44D; color:#052E25; border-color:#052E25; }
+      .modemenu { position:fixed; z-index:1101; min-width:230px; max-width:calc(100vw - 16px); background:#fff; color:#052E25; border:1.5px solid #CBA44D; border-radius:14px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+      .modemenu[hidden] { display:none; }
+      .modemenu button { display:flex; width:100%; align-items:center; gap:8px; text-align:left; border:0; background:none; font:inherit; font-size:.95rem; padding:12px 12px; border-radius:10px; cursor:pointer; color:inherit; }
+      .modemenu button:hover { background:#f1ece0; }
+      .modemenu button[aria-checked=true] { background:#f1ece0; font-weight:700; }
+      .modemenu button[aria-checked=true]::before { content:"✔"; }
+      .modemenu button[aria-checked=false]::before { content:"○"; opacity:.5; }
+      .modemenu .hd { font-size:.8rem; opacity:.7; padding:6px 12px 4px; }
       .cover { position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--cream);
         background:radial-gradient(800px 500px at 80% 10%, rgba(203,164,77,.22), transparent 60%), linear-gradient(160deg,#052E25 0%,#06352A 55%,#0A3D31 100%); }
       .cover-top { position:absolute; top:16px; right:16px; }
@@ -204,6 +213,7 @@ const ogImage = SITE + '/brand/og-image.png';
       .cover-title { text-wrap:balance; margin:0 0 10px; font-size:clamp(1.5rem,5vw,2.2rem); font-weight:800; color:#D9BA72; line-height:1.25; }
       .cover-text { margin:0 0 14px; opacity:.92; text-wrap:balance; max-width:30em; margin-left:auto; margin-right:auto; }
       .cover-text:lang(zh), .cover-text:lang(zh-Hans) { word-break:keep-all; overflow-wrap:anywhere; } /* Chinese: break at punctuation, not inside a word */
+      .cover-staff { margin:34px 0 0; font-size:.8rem; opacity:.55; } .cover-staff a { color:#E8D3A0; text-decoration:underline; padding:10px 8px; display:inline-block; }
       .cover-tag { margin:0; text-wrap:balance; font-style:italic; color:#E8D3A0; opacity:.9; }
       footer .tag { color:var(--gold2); margin-top:6px; }
       main.chooser { text-align:center; padding:48px 20px; }
@@ -218,8 +228,14 @@ const ogImage = SITE + '/brand/og-image.png';
     {!LAUNCHED && (
       <button type="button" class="modebtn notranslate" translate="no" id="modebtn" aria-label="Admin / visitor view">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="to-visitor">ดูแบบผู้ชม</span><span class="to-admin">กลับโหมดแอดมิน</span>
+        <span>ดูแบบ…</span>
       </button>
+      <div class="modemenu notranslate" translate="no" id="modemenu" role="menu" hidden>
+        <div class="hd">ดูเว็บแบบ… (แค่จำลองหน้าจอ ไม่เปลี่ยนสิทธิ์จริง)</div>
+        <button type="button" role="menuitemradio" data-view="" aria-checked="true">มุมมองจริงของฉัน</button>
+        <button type="button" role="menuitemradio" data-view="member" aria-checked="false">สมาชิกทั่วไป</button>
+        <button type="button" role="menuitemradio" data-view="visitor" aria-checked="false">ผู้ชม (ยังไม่ล็อกอิน)</button>
+      </div>
     )}
     <script is:inline>
       // Small label next to the version: which view this device is looking at (only shown to signed-in / admin-switch devices).
@@ -227,7 +243,7 @@ const ogImage = SITE + '/brand/og-image.png';
         var h = document.documentElement, el = document.getElementById('vmode');
         function c(n) { return h.classList.contains(n); }
         function paint() {
-          var t = c('pv') ? 'ดูแบบผู้ชม' : c('own') ? 'เจ้าของ' : c('sin') ? (c('adm') ? 'สมาชิก + สวิตช์แสดงผล' : 'สมาชิก') : c('adm') ? 'สวิตช์แสดงผล (ยังไม่ล็อกอิน)' : '';
+          var t = c('pv') ? 'ดูแบบผู้ชม' : c('pm') ? 'ดูแบบสมาชิก' : c('own') ? 'เจ้าของ' : c('sin') ? (c('adm') ? 'สมาชิก + สวิตช์แสดงผล' : 'สมาชิก') : c('adm') ? 'สวิตช์แสดงผล (ยังไม่ล็อกอิน)' : '';
           if (el.textContent !== t) el.textContent = t;
           el.style.display = t ? '' : 'none';
         }
@@ -335,13 +351,35 @@ const ogImage = SITE + '/brand/og-image.png';
         };
         mb.addEventListener('pointerup', end);
         mb.addEventListener('pointercancel', end);
-        mb.addEventListener('click', function () {
+        var menu = document.getElementById('modemenu');
+        var cur = function () { return h.classList.contains('pv') ? 'visitor' : h.classList.contains('pm') ? 'member' : ''; };
+        var paintMenu = function () {
+          menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String((b.getAttribute('data-view') || '') === cur())); });
+        };
+        var openMenu = function () {
+          paintMenu(); menu.hidden = false;
+          var r = mb.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+          var x = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left));
+          var y = r.top - mh - 8; if (y < 8) y = Math.min(window.innerHeight - mh - 8, r.bottom + 8);
+          menu.style.left = x + 'px'; menu.style.top = y + 'px';
+        };
+        mb.addEventListener('click', function (e) {
           if (moved) { moved = false; return; }
-          try {
-            if (h.classList.contains('pv')) { h.classList.remove('pv'); localStorage.removeItem('boaz_view'); }
-            else { h.classList.add('pv'); localStorage.setItem('boaz_view', 'visitor'); }
-          } catch (e) {}
+          e.stopPropagation();
+          if (menu.hidden) openMenu(); else menu.hidden = true;
         });
+        menu.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-view]'); if (!b) return;
+          var v = b.getAttribute('data-view') || '';
+          try {
+            h.classList.remove('pv', 'pm');
+            if (v === 'visitor') { h.classList.add('pv'); localStorage.setItem('boaz_view', 'visitor'); }
+            else if (v === 'member') { h.classList.add('pm'); localStorage.setItem('boaz_view', 'member'); }
+            else localStorage.removeItem('boaz_view');
+          } catch (er) {}
+          menu.hidden = true;
+        });
+        document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
       }
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
