@@ -12,7 +12,7 @@ const kinds = [
   { k: 'other', t: 'ติดต่อทั่วไป' },
   { k: 'agent', t: 'ตัวแทนเอเจนต์', pending: 'รอตรวจ', doing: 'กำลังตรวจ', unreadTip: 'ใบสมัครใหม่ ยังไม่เปิดอ่าน', cols: ['วันที่สมัคร', 'ชื่อ', 'ช่องทางติดต่อ', 'พื้นที่ที่ดูแล', 'เอกสาร', 'สถานะ', 'ผู้ตรวจ'], hint: 'สถานะที่วางแผนไว้: ส่งใบสมัคร → ตรวจเอกสาร → อนุมัติ (ออกรหัสเอเจนต์ BZ-xxxx) / ไม่อนุมัติ' },
 ];
-const MX = ['buy', 'rent'];
+const MX = ['buy', 'rent', 'sell', 'lease', 'viewing', 'other', 'agent'];
 const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
 ---
 <Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
@@ -205,7 +205,11 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash table.mx-t { display:table; min-width:0; width:100%; table-layout:fixed; border-collapse:collapse; font-size:inherit; }
   .dash .mx-t tr { display:table-row; }
   .dash .mx-t th { display:table-cell; background:#e8eefc; color:#1b2a55; font-size:.68rem; line-height:1.15; padding:4px 1px; border:1px solid #c9d3ec; font-weight:700; text-align:center; white-space:normal; }
-  .dash .mx-t th:first-child { width:36%; text-align:left; padding-left:8px; }
+  .dash .mx-t th:first-child { text-align:left; padding-left:8px; }
+  .dash .mx-t th.one { text-align:left; font-size:.72rem; padding:5px 8px; }
+  .dash .mx-t td.nm { vertical-align:middle; }
+  .dash .mxl { display:block; font-size:.6rem; line-height:1.1; color:#5b6470; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dash .mx-t tr.b2 td { border-top:0; }
   .dash .mx-t th b { display:block; font-size:.8rem; }
   .dash .mx-t td { display:table-cell; border:1px solid #d6dcec; padding:3px; height:42px; text-align:center; }
   .dash .mx-t td.nm { text-align:left; padding:3px 6px; line-height:1.2; overflow:hidden; cursor:pointer; }
@@ -319,6 +323,37 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       { n: 'ติดต่อ', t: 'ติดต่อลูกค้าแล้ว', hint: 'บันทึกว่าติดต่อทางไหน เมื่อไหร่ และผลที่คุย' },
       { n: 'เสนอ', t: 'เสนอทรัพย์ / นัดชม', hint: 'ทรัพย์ที่เสนอ หรือวันเวลานัดชม' },
       { n: 'ปิดงาน', t: 'ปิดงาน', hint: 'เลือกผลลัพธ์ของงานนี้' }] },
+    sell: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านคำขอฝากแล้ว', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อเจ้าของ / ยืนยันตัวตน', hint: 'โทรยืนยันว่าเป็นเจ้าของหรือมีอำนาจ แล้วบันทึกผล' },
+      { n: 'สิทธิ์', t: 'ตรวจเอกสารสิทธิ์', hint: 'ตรวจเอกสารสิทธิ์ แล้วบันทึกผลการตรวจ (ห้ามพิมพ์เลขบัตรหรือเลขเอกสารเต็มลงช่องบันทึก)' },
+      { n: 'ขอรูป', t: 'ขอข้อมูลและรูปทรัพย์', hint: 'ขอและรับข้อมูล/รูปทรัพย์ พร้อมยืนยันว่าเจ้าของมีสิทธิ์ในรูป (ระบบอัปโหลดรูปยังไม่เปิด จดสถานะไว้ก่อน)' },
+      { n: 'ตรวจ', t: 'ตรวจรูปและข้อมูล', hint: 'ตรวจความถูกต้องของรูปและข้อมูลทรัพย์ก่อนอนุมัติ' },
+      { n: 'อนุมัติ', t: 'อนุมัติให้ลงประกาศ', hint: 'เจ้าของระบบอนุมัติให้ลงประกาศ' },
+      { n: 'ลงเว็บ', t: 'ลงประกาศแล้ว และปิดงาน', hint: 'บันทึกว่าลงประกาศแล้ว (ระบบเผยแพร่ในเว็บยังไม่เปิดใช้ จดสถานะไว้ก่อน)' }] },
+    lease: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านคำขอฝากแล้ว', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อเจ้าของ / ยืนยันตัวตน', hint: 'โทรยืนยันว่าเป็นเจ้าของหรือมีอำนาจ แล้วบันทึกผล' },
+      { n: 'สิทธิ์', t: 'ตรวจเอกสารสิทธิ์', hint: 'ตรวจเอกสารสิทธิ์ แล้วบันทึกผลการตรวจ (ห้ามพิมพ์เลขบัตรหรือเลขเอกสารเต็มลงช่องบันทึก)' },
+      { n: 'ขอรูป', t: 'ขอข้อมูลและรูปทรัพย์', hint: 'ขอและรับข้อมูล/รูปทรัพย์ พร้อมยืนยันว่าเจ้าของมีสิทธิ์ในรูป (ระบบอัปโหลดรูปยังไม่เปิด จดสถานะไว้ก่อน)' },
+      { n: 'ตรวจ', t: 'ตรวจรูปและข้อมูล', hint: 'ตรวจความถูกต้องของรูปและข้อมูลทรัพย์ก่อนอนุมัติ' },
+      { n: 'อนุมัติ', t: 'อนุมัติให้ลงประกาศ', hint: 'เจ้าของระบบอนุมัติให้ลงประกาศ' },
+      { n: 'ลงเว็บ', t: 'ลงประกาศแล้ว และปิดงาน', hint: 'บันทึกว่าลงประกาศแล้ว (ระบบเผยแพร่ในเว็บยังไม่เปิดใช้ จดสถานะไว้ก่อน)' }] },
+    viewing: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านคำขอแล้ว', hint: 'เปิดดูคำขอและตรวจว่าข้อมูลติดต่อครบ' },
+      { n: 'ติดต่อ', t: 'ติดต่อลูกค้าแล้ว', hint: 'ยืนยันทรัพย์ที่อยากชมและช่วงเวลาที่สะดวก' },
+      { n: 'นัด', t: 'นัดหมายวันเวลา', hint: 'บันทึกวัน เวลา และสถานที่นัด' },
+      { n: 'พาชม', t: 'พาชมทรัพย์แล้ว', hint: 'บันทึกว่าพาชมแล้ว และความเห็นของลูกค้า' },
+      { n: 'ปิดงาน', t: 'ปิดงาน', hint: 'เลือกผลลัพธ์ของงานนี้' }] },
+    other: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านข้อความแล้ว', hint: 'เปิดดูข้อความและช่องทางติดต่อ' },
+      { n: 'ตอบ', t: 'ตอบกลับแล้ว', hint: 'บันทึกว่าตอบทางไหน และตอบว่าอะไร' },
+      { n: 'ปิดงาน', t: 'ปิดงาน', hint: 'เลือกผลลัพธ์ของงานนี้ (สแปมก็เลือกที่นี่)' }] },
+    agent: { contactAt: 2, steps: [
+      { n: 'อ่าน', t: 'อ่านใบสมัครแล้ว', hint: 'เปิดดูใบสมัครและข้อมูลติดต่อ' },
+      { n: 'ติดต่อ', t: 'ติดต่อผู้สมัครแล้ว', hint: 'โทรหรือส่งข้อความ ขอเอกสารที่ขาด' },
+      { n: 'เอกสาร', t: 'ตรวจเอกสารและตัวตน', hint: 'ตรวจเอกสารตามเกณฑ์ที่กำหนด แล้วบันทึกผล (ห้ามพิมพ์เลขบัตรเต็มลงช่องบันทึก)' },
+      { n: 'ตัดสิน', t: 'ตัดสินใจ แล้วปิดงาน', hint: 'เลือกอนุมัติหรือไม่อนุมัติ' }] },
   };
   const mxView: Record<string, 'open' | 'closed'> = {};
   let mxCur: { l: Lead; i: number; k: string } | null = null;
@@ -387,32 +422,38 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     Object.keys(MXS).forEach((k) => {
       const t = document.querySelector<HTMLElement>('table[data-mx="' + k + '"]'); if (!t) return;
       const box = t.closest('.mxk')!; const steps = MXS[k].steps; const v = mxView[k] ?? 'open';
+      const two = steps.length > 5; const per = two ? Math.ceil(steps.length / 2) : steps.length;
       t.replaceChildren();
-      const hr = el('tr'); const h0 = el('th', undefined, 'ผู้ติดต่อ'); hr.append(h0);
-      steps.forEach((s, i) => { const th = el('th'); th.append(el('b', undefined, String(i + 1)), document.createTextNode(s.n)); hr.append(th); });
+      const cg = el('colgroup'); const c0 = el('col'); c0.setAttribute('style', 'width:' + (two ? 28 : 36) + '%'); cg.append(c0); for (let i = 0; i < per; i++) cg.append(el('col')); t.append(cg);
+      const hr = el('tr');
+      if (two) { const th = el('th', undefined, 'ผู้ติดต่อ · ขั้นตอน 1–' + steps.length + ' (ชื่อขั้นอยู่ใต้ช่อง)'); th.setAttribute('colspan', String(per + 1)); th.className = 'one'; hr.append(th); }
+      else { hr.append(el('th', undefined, 'ผู้ติดต่อ')); steps.forEach((s, i) => { const th = el('th'); th.append(el('b', undefined, String(i + 1)), document.createTextNode(s.n)); hr.append(th); }); }
       t.append(hr);
       let open = 0, closed = 0, shown = 0;
       leads.filter((l) => l.type === k).forEach((l) => {
         const dc = doneN(l, k); const cl = isClosed(l, k); if (cl) closed++; else open++;
         if ((v === 'closed') !== cl) return; shown++;
-        const tr = el('tr', cl ? 'dn' : '');
+        const rows = [el('tr', cl ? 'dn' : '')]; if (two) rows.push(el('tr', 'b2' + (cl ? ' dn' : '')));
         const nm = el('td', 'nm'); const b1 = el('b');
         if (l.status === 'new') { const dot = el('i', 'mx-dot'); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', 'ใหม่ ยังไม่ได้ทำ'); b1.append(dot); }
         b1.append(document.createTextNode(l.contact.name));
         nm.append(b1, el('small', undefined, fmt(l.createdAt) + (l.isTest ? ' · ทดสอบ' : '')));
+        if (two) nm.setAttribute('rowspan', '2');
         nm.addEventListener('click', () => mxOpen(l, Math.min(dc, steps.length - 1), k));
-        tr.append(nm);
+        rows[0].append(nm);
         steps.forEach((s, i) => {
           const st = stOf(l, i); const td = el('td', i === dc && !cl ? 'nxc' : ''); const b = el('button', 'mx-c') as HTMLButtonElement; b.type = 'button';
           if (st === 'o') { b.className = 'mx-c ok'; b.textContent = '✓'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' เสร็จแล้ว ดูรายละเอียด'); b.addEventListener('click', () => mxOpen(l, i, k)); }
           else if (st === 'd') { b.className = 'mx-c dr'; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ' + s.t + ' แบบร่าง ยังไม่เสร็จ'); b.addEventListener('click', () => mxOpen(l, i, k)); }
           else if (i === dc && !cl) { b.className = 'mx-c nx'; b.setAttribute('aria-label', 'ทำขั้น ' + (i + 1) + ' ' + s.t); b.addEventListener('click', () => mxOpen(l, i, k)); }
           else { b.disabled = true; b.setAttribute('aria-label', 'ขั้น ' + (i + 1) + ' ยังไม่ถึง'); }
-          td.append(b); tr.append(td);
+          td.append(b); if (two) td.append(el('span', 'mxl', (i + 1) + ' ' + s.n));
+          rows[two && i >= per ? 1 : 0].append(td);
         });
-        t.append(tr);
+        if (two) for (let i = steps.length; i < per * 2; i++) rows[1].append(el('td'));
+        rows.forEach((rw) => t.append(rw));
       });
-      if (!shown) { const er = el('tr'); const ec = el('td', 'mx-empty', v === 'open' ? 'ไม่มีงานค้าง' : 'ยังไม่มีงานที่ปิดแล้ว'); ec.setAttribute('colspan', String(steps.length + 1)); er.append(ec); t.append(er); }
+      if (!shown) { const er = el('tr'); const ec = el('td', 'mx-empty', v === 'open' ? 'ไม่มีงานค้าง' : 'ยังไม่มีงานที่ปิดแล้ว'); ec.setAttribute('colspan', String(per + 1)); er.append(ec); t.append(er); }
       box.querySelector('[data-n=open]')!.textContent = String(open); box.querySelector('[data-n=closed]')!.textContent = String(closed);
     });
   }
@@ -438,7 +479,7 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
       });
     }
     const info = D('mx-info'); info.replaceChildren();
-    D('mx-lr').hidden = !final || isDone; D('mx-r').value = '';
+    D('mx-lr').hidden = !final || isDone; const rsel = D('mx-r'); rsel.replaceChildren(); [['', 'เลือก…'], ...(k === 'agent' ? [['approved', 'อนุมัติ'], ['rejected', 'ไม่อนุมัติ'], ['spam', 'สแปม']] : [['won', 'สำเร็จ'], ['lost', 'ไม่สำเร็จ'], ['not_interested', 'ไม่สนใจ'], ['spam', 'สแปม']])].forEach(([val, txt]) => { const o = el('option', undefined, txt) as HTMLOptionElement; o.value = val; rsel.append(o); }); rsel.value = '';
     D('mx-n').value = st === 'd' ? (l.steps[String(i + 1)]?.note ?? '') : '';
     D('mx-del').hidden = !l.isTest;
     if (isDone) {
