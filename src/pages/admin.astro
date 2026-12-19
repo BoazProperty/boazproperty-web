@@ -4,17 +4,17 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { langByCode } from '../i18n/langs';
 const lang = langByCode('th')!;
 const kinds = [
-  { k: 'buy', t: 'ต้องการซื้อ' },
-  { k: 'rent', t: 'ต้องการเช่า' },
-  { k: 'sell', t: 'ฝากขาย' },
-  { k: 'lease', t: 'ฝากเช่า' },
+  { k: 'buy', t: 'หาซื้อบ้าน' },
+  { k: 'rent', t: 'หาเช่าบ้าน' },
+  { k: 'sell', t: 'ฝากขายบ้าน' },
+  { k: 'lease', t: 'ฝากให้เช่า' },
   { k: 'viewing', t: 'นัดชมทรัพย์' },
   { k: 'other', t: 'ติดต่อทั่วไป' },
   { k: 'agent', t: 'ตัวแทนเอเจนต์', pending: 'รอตรวจ', doing: 'กำลังตรวจ', unreadTip: 'ใบสมัครใหม่ ยังไม่เปิดอ่าน', cols: ['วันที่สมัคร', 'ชื่อ', 'ช่องทางติดต่อ', 'พื้นที่ที่ดูแล', 'เอกสาร', 'สถานะ', 'ผู้ตรวจ'], hint: 'สถานะที่วางแผนไว้: ส่งใบสมัคร → ตรวจเอกสาร → อนุมัติ (ออกรหัสเอเจนต์ BZ-xxxx) / ไม่อนุมัติ' },
 ];
 const cols = ['วันที่', 'ชื่อ', 'ช่องทางติดต่อ', 'ทำเล / ทรัพย์', 'ภาษา', 'สถานะ', 'ผู้ดูแล'];
 ---
-<Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอซื้อ เช่า ฝากขาย ฝากเช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
+<Base title="แดชบอร์ดทีมงาน | BOAZ PROPERTY" description="แดชบอร์ดทีมงาน BOAZ PROPERTY: รวมคำขอหาซื้อบ้าน หาเช่าบ้าน ฝากขายบ้าน ฝากให้เช่า และการติดต่อทั้งหมดไว้ในที่เดียว (กำลังพัฒนา)" path="/admin/" forceNoindex={true} showHreflang={false}>
   <SiteHeader lang={lang} />
   <main>
     <section class="hero sub">

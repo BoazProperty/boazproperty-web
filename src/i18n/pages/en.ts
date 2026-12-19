@@ -3,9 +3,9 @@ import type { PageSet } from './types';
 // en = to be human-reviewed before indexing.
 export const en: PageSet = {
   buy: {
-    title: 'Looking to Buy Property in Thailand | BOAZ PROPERTY',
+    title: 'Buy a Home in Thailand | BOAZ PROPERTY',
     description: 'Buy houses, condos, villas and land in Thailand with BOAZ PROPERTY. Every listing is checked and approved by our team before it is published.',
-    h1: 'Looking to buy property in Thailand',
+    h1: 'Buy a home in Thailand',
     lead: 'Search houses, condos, villas and land with clear information, and make contact through the BOAZ PROPERTY team.',
     sections: [
       {
@@ -59,9 +59,9 @@ export const en: PageSet = {
     note: 'The listing service is not open yet. Service fee details will be announced when the service opens.',
   },
   rent: {
-    title: 'Looking to Rent Property in Thailand | BOAZ PROPERTY',
+    title: 'Rent a Home in Thailand | BOAZ PROPERTY',
     description: 'Find houses, condos and villas to rent in Thailand and contact the BOAZ PROPERTY team through our vetted agents.',
-    h1: 'Looking to rent property in Thailand',
+    h1: 'Rent a home in Thailand',
     lead: 'Tenants search by area and budget and are connected through the BOAZ PROPERTY team.',
     sections: [
       {

@@ -1,5 +1,5 @@
 export type Slug = 'buy' | 'rent' | 'sell' | 'lease' | 'services' | 'about' | 'contact';
-// Order = menu order = footer order: ต้องการซื้อ, ต้องการเช่า, ฝากขาย, ฝากเช่า (owner decision; keep identical everywhere).
+// Order = menu order = footer order: หาซื้อบ้าน, หาเช่าบ้าน, ฝากขายบ้าน, ฝากให้เช่า (owner decision; keep identical everywhere).
 export const SLUGS: Slug[] = ['buy', 'rent', 'sell', 'lease', 'services', 'about', 'contact'];
 
 export interface Section {

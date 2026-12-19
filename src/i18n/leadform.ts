@@ -14,7 +14,7 @@ export interface LeadText {
 
 export const LEAD_TEXT: Record<LangCode, LeadText> = {
   th: {
-    title: { buy: 'ต้องการซื้อ: บอกความต้องการของคุณ', rent: 'ต้องการเช่า: บอกความต้องการของคุณ', other: 'ติดต่อทั่วไป: ส่งข้อความถึงทีมงาน' },
+    title: { buy: 'หาซื้อบ้าน: บอกความต้องการของคุณ', rent: 'หาเช่าบ้าน: บอกความต้องการของคุณ', other: 'ติดต่อทั่วไป: ส่งข้อความถึงทีมงาน' },
     intro: 'กรอกชื่อและช่องทางติดต่ออย่างน้อยหนึ่งช่องทาง ไม่ต้องสมัครสมาชิก ทีมงาน BOAZ PROPERTY จะเป็นผู้ติดต่อกลับ',
     name: 'ชื่อ', phone: 'เบอร์โทร', email: 'อีเมล', line: 'LINE ID', area: 'ทำเลหรือพื้นที่ที่สนใจ (ไม่บังคับ)',
     budget: 'งบประมาณสูงสุด เป็นบาท (ไม่บังคับ)', message: 'ข้อความ (ไม่บังคับ)',
@@ -32,7 +32,7 @@ export const LEAD_TEXT: Record<LangCode, LeadText> = {
     },
   },
   en: {
-    title: { buy: 'Looking to Buy: tell us what you need', rent: 'Looking to Rent: tell us what you need', other: 'General contact: message our team' },
+    title: { buy: 'Buy a Home: tell us what you need', rent: 'Rent a Home: tell us what you need', other: 'General contact: message our team' },
     intro: 'Enter your name and at least one way to reach you. No account is needed. The BOAZ PROPERTY team will contact you.',
     name: 'Name', phone: 'Phone', email: 'E-mail', line: 'LINE ID', area: 'Area or location of interest (optional)',
     budget: 'Maximum budget in THB (optional)', message: 'Message (optional)',
@@ -159,14 +159,14 @@ export const LEAD_TEXT: Record<LangCode, LeadText> = {
   },
 };
 
-// Listing requests (ฝากขาย / ฝากเช่า): sign-in with a verified e-mail is required (enforced by the database rules too).
+// Listing requests (ฝากขายบ้าน / ฝากให้เช่า): sign-in with a verified e-mail is required (enforced by the database rules too).
 export interface ListText {
   title: { sell: string; lease: string }; intro: string; ptype: string; area: string; price: string;
   gateLogin: string; gateVerify: string; btnLogin: string; btnProfile: string; areaErr: string;
 }
 export const LIST_TEXT: Record<LangCode, ListText> = {
-  th: { title: { sell: 'ฝากขาย: บอกข้อมูลทรัพย์ของคุณ', lease: 'ฝากเช่า: บอกข้อมูลทรัพย์ของคุณ' },
-    intro: 'ฝากขายและฝากเช่าต้องเข้าสู่ระบบด้วยอีเมลที่ยืนยันแล้ว เพื่อให้ทีมงานตรวจสอบและติดต่อกลับได้ถูกต้อง ทีมงานจะตรวจก่อนเผยแพร่ทุกประกาศ',
+  th: { title: { sell: 'ฝากขายบ้าน: บอกข้อมูลทรัพย์ของคุณ', lease: 'ฝากให้เช่า: บอกข้อมูลทรัพย์ของคุณ' },
+    intro: 'ฝากขายบ้านและฝากให้เช่าต้องเข้าสู่ระบบด้วยอีเมลที่ยืนยันแล้ว เพื่อให้ทีมงานตรวจสอบและติดต่อกลับได้ถูกต้อง ทีมงานจะตรวจก่อนเผยแพร่ทุกประกาศ',
     ptype: 'ประเภททรัพย์ เช่น บ้าน คอนโด วิลล่า ที่ดิน (ไม่บังคับ)', area: 'ที่ตั้งหรือทำเลของทรัพย์', price: 'ราคาที่ต้องการ เป็นบาท (ไม่บังคับ)',
     gateLogin: 'กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อน แล้วกลับมากรอกที่หน้านี้', gateVerify: 'กรุณายืนยันอีเมลของบัญชีที่หน้าโปรไฟล์ก่อน แล้วกลับมากรอกที่หน้านี้',
     btnLogin: 'เข้าสู่ระบบ / สมัครสมาชิก', btnProfile: 'ไปหน้าโปรไฟล์', areaErr: 'กรุณากรอกที่ตั้งหรือทำเลของทรัพย์' },
