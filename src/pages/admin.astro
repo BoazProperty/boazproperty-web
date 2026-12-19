@@ -96,6 +96,13 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
             <label id="mx-lr" hidden>ผลลัพธ์ *<select id="mx-r"><option value="">เลือก…</option><option value="won">สำเร็จ</option><option value="lost">ไม่สำเร็จ</option><option value="not_interested">ไม่สนใจ</option><option value="spam">สแปม</option></select></label>
             <label id="mx-ln"><span id="mx-lnt">บันทึกภายใน (ลูกค้าไม่เห็น)</span><textarea id="mx-n" rows="3" maxlength="500" placeholder="พิมพ์บันทึกที่นี่"></textarea></label>
             <p class="mx-err" id="mx-e" role="alert"></p>
+            <details class="mx-sh" id="mx-sh" hidden>
+              <summary>💬 ส่งลิงก์ให้เจ้าของทรัพย์ทาง LINE</summary>
+              <p class="hint">ลิงก์พาไปหน้าติดต่อเราที่เปิดฟอร์มเรื่องนี้ให้ทันที ไม่มีข้อมูลของลูกค้าติดไปในลิงก์ เจ้าของทรัพย์ต้องสมัครสมาชิกและยืนยันอีเมลก่อนส่งแบบฟอร์ม ตรวจข้อความก่อนส่งได้</p>
+              <textarea id="mx-shm" rows="5" maxlength="600"></textarea>
+              <div class="mx-shb"><button type="button" class="b1" id="mx-shl">ส่งทาง LINE</button><button type="button" class="b2" id="mx-shc">คัดลอกข้อความ</button></div>
+              <p class="hint" id="mx-shn" role="status"></p>
+            </details>
             <details class="mx-mv" id="mx-mv" hidden>
               <summary>🔀 ย้ายประเภทงาน (ถ้าลูกค้าเลือกหัวข้อผิด)</summary>
               <label>ย้ายไปเป็น <select id="mx-mvt"></select></label>
@@ -283,6 +290,12 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
   .dash .mx-mv summary { cursor:pointer; font-weight:700; color:var(--green); min-height:32px; }
   .dash .mx-mv select { font:inherit; margin-left:6px; min-height:40px; }
   .dash .mx-mv .b1 { font:inherit; font-weight:700; min-height:44px; border-radius:999px; border:0; background:#1d7a3e; color:#fff; padding:0 18px; cursor:pointer; }
+  .dash .mx-sh { margin:8px 0; border:1px solid var(--line); border-radius:12px; padding:8px 12px; background:#fff; }
+  .dash .mx-sh summary { cursor:pointer; font-weight:700; color:var(--green); min-height:32px; }
+  .dash .mx-sh textarea { width:100%; box-sizing:border-box; font:inherit; border:1px solid var(--line); border-radius:10px; padding:8px; }
+  .dash .mx-shb { display:grid; gap:8px; margin-top:8px; }
+  .dash .mx-shb button { font:inherit; font-weight:700; min-height:46px; border-radius:999px; border:0; cursor:pointer; }
+  .dash .mx-shb .b1 { background:#06c755; color:#fff; } .dash .mx-shb .b2 { background:#fff7dc; color:#7a5a00; border:2px solid #d9a21b; }
   .dash .mx-btns { display:grid; gap:8px; }
   .dash .mx-btns button { font:inherit; font-weight:700; min-height:46px; border-radius:999px; border:0; cursor:pointer; }
   .dash .mx-btns .b1 { background:#1d7a3e; color:#fff; } .dash .mx-btns .b2 { background:#fff7dc; color:#7a5a00; border:2px solid #d9a21b; }
@@ -537,6 +550,12 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     D('mx-lr').hidden = !final || isDone; const rsel = D('mx-r'); rsel.replaceChildren(); [['', 'เลือก…'], ...(k === 'agent' ? [['approved', 'อนุมัติ'], ['rejected', 'ไม่อนุมัติ'], ['spam', 'สแปม']] : [['won', 'สำเร็จ'], ['lost', 'ไม่สำเร็จ'], ['not_interested', 'ไม่สนใจ'], ['spam', 'สแปม']])].forEach(([val, txt]) => { const o = el('option', undefined, txt) as HTMLOptionElement; o.value = val; rsel.append(o); }); rsel.value = '';
     D('mx-n').value = st === 'd' ? (l.steps[String(i + 1)]?.note ?? '') : '';
     D('mx-del').hidden = !l.isTest;
+    { const sh = D('mx-sh'); const ok = (k === 'sell' || k === 'lease') && i === 1; sh.hidden = !ok; sh.open = false; D('mx-shn').textContent = '';
+      if (ok) { const en = (l.contact.lang ?? 'th') !== 'th'; const what = k === 'sell' ? (en ? 'sell your property' : 'ฝากขายบ้าน') : (en ? 'list your property for rent' : 'ฝากให้เช่า');
+        const url = location.origin + '/' + (en ? 'en' : 'th') + '/contact/?type=' + k;
+        D('mx-shm').value = en
+          ? 'Hello, this is BOAZ PROPERTY. Thank you for your interest to ' + what + ' with us. Please fill in the details of your property here: ' + url + ' (an account with a verified e-mail is needed to send the form; please do not send ID card numbers in chat).'
+          : 'สวัสดีครับ/ค่ะ จาก BOAZ PROPERTY ขอบคุณที่สนใจ' + what + 'กับเรา ส่งรายละเอียดทรัพย์ได้ที่ลิงก์นี้ ' + url + ' (ต้องสมัครสมาชิกและยืนยันอีเมลก่อนส่งแบบฟอร์ม และขอไม่ให้ส่งเลขบัตรประชาชนทางแชต)'; } }
     { const mv = D('mx-mv'); mv.open = false; mv.hidden = !MV_NAMES[l.type]; const sel = D('mx-mvt'); sel.replaceChildren();
       Object.keys(MV_NAMES).filter((q) => q !== l.type).forEach((q) => { const o = el('option', undefined, MV_NAMES[q]) as HTMLOptionElement; o.value = q; sel.append(o); }); }
     if (isDone) {
@@ -615,6 +634,8 @@ const cols = ['วันที่', 'ชื่อ', 'ช่องทางติ
     catch { D('mx-e').textContent = 'ย้ายไม่สำเร็จ ลองอีกครั้ง'; }
     finally { D('mx-mvok').disabled = false; }
   });
+  D('mx-shl').addEventListener('click', () => { const t = String(D('mx-shm').value).trim(); if (!t) return; window.open('https://line.me/R/share?text=' + encodeURIComponent(t), '_blank', 'noopener'); D('mx-shn').textContent = 'เปิด LINE แล้ว เลือกผู้รับและตรวจข้อความก่อนกดส่ง (ระบบไม่ได้ส่งให้เอง)'; });
+  D('mx-shc').addEventListener('click', async () => { const t = String(D('mx-shm').value); try { await navigator.clipboard.writeText(t); D('mx-shn').textContent = 'คัดลอกแล้ว นำไปวางใน LINE/แชตได้เลย'; } catch { D('mx-shm').select(); D('mx-shn').textContent = 'คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความแล้วเลือกคัดลอกเอง'; } });
   D('mx-x').addEventListener('click', () => D('mx-d').close());
   D('mx-del').addEventListener('click', async () => {
     if (!mxCur || !confirm('ลบรายการทดสอบนี้?')) return; const id = mxCur.l.id;
