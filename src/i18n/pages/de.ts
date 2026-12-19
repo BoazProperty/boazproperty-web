@@ -73,11 +73,22 @@ export const de: PageSet = {
         ],
       },
       {
+        id: 'owners',
         h2: 'Für Eigentümer, die vermieten möchten',
         items: [
           'Bieten Sie Ihre Immobilie über einen Makler mit klaren Angaben zur Miete an.',
           'Wählen Sie, wie genau der Standort angezeigt wird, um Ihre Privatsphäre zu schützen.',
           'Aktualisieren Sie den Status, sobald ein Mieter gefunden ist.',
+        ],
+      },
+      {
+        h2: 'So vermieten Sie Ihre Immobilie',
+        ordered: true,
+        items: [
+          'Teilen Sie unserem Team mit, dass Sie vermieten möchten',
+          'Wir weisen einen geprüften Agenten zu',
+          'Der Agent erstellt die Anzeige; unser Team prüft und genehmigt sie vor der Veröffentlichung',
+          'Interessierte Mieter melden sich über die Plattform; unser Team unterstützt die Abstimmung bis zum Mietvertrag',
         ],
       },
     ],

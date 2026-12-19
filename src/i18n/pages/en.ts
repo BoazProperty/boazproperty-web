@@ -73,11 +73,22 @@ export const en: PageSet = {
         ],
       },
       {
+        id: 'owners',
         h2: 'For owners who want to let',
         items: [
           'List your property for rent through an agent with clear details.',
           'Choose how precisely your location is shown to protect your privacy.',
           'Update the status once a tenant is found so information stays current.',
+        ],
+      },
+      {
+        h2: 'How to list a property for rent',
+        ordered: true,
+        items: [
+          'Tell our team you want to let your property',
+          'We assign a vetted agent to look after it',
+          'The agent prepares the listing; our team reviews and approves it before publishing',
+          'Interested tenants get in touch through the platform and our team helps coordinate until the lease is agreed',
         ],
       },
     ],

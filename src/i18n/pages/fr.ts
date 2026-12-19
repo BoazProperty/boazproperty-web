@@ -73,11 +73,22 @@ export const fr: PageSet = {
         ],
       },
       {
+        id: 'owners',
         h2: 'Pour les propriétaires qui souhaitent louer',
         items: [
           'Publiez votre bien en location via un agent, avec des informations claires.',
           'Choisissez la précision de l’emplacement affiché pour protéger votre vie privée.',
           'Mettez le statut à jour dès qu’un locataire est trouvé.',
+        ],
+      },
+      {
+        h2: 'Comment mettre un bien en location',
+        ordered: true,
+        items: [
+          'Indiquez à notre équipe que vous souhaitez louer votre bien',
+          'Nous désignons un agent vérifié',
+          'L’agent prépare l’annonce ; notre équipe la vérifie et l’approuve avant publication',
+          'Les locataires intéressés nous contactent via la plateforme et notre équipe aide à la coordination jusqu’à la signature du bail',
         ],
       },
     ],

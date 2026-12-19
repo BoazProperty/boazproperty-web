@@ -73,11 +73,22 @@ export const no: PageSet = {
         ],
       },
       {
+        id: 'owners',
         h2: 'For eiere som vil leie ut',
         items: [
           'Legg ut eiendommen for utleie via en megler med tydelige detaljer.',
           'Velg hvor nøyaktig beliggenheten vises for å beskytte personvernet ditt.',
           'Oppdater statusen når en leietaker er funnet.',
+        ],
+      },
+      {
+        h2: 'Slik leier du ut eiendommen din',
+        ordered: true,
+        items: [
+          'Si fra til teamet vårt at du vil leie ut',
+          'Vi tildeler en kontrollert agent',
+          'Agenten lager annonsen; teamet vårt kontrollerer og godkjenner den før publisering',
+          'Interesserte leietakere tar kontakt via plattformen, og teamet hjelper til med koordineringen fram til leieavtalen er avtalt',
         ],
       },
     ],

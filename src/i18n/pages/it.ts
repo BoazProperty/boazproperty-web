@@ -73,11 +73,22 @@ export const it: PageSet = {
         ],
       },
       {
+        id: 'owners',
         h2: 'Per i proprietari che vogliono affittare',
         items: [
           'Pubblica il tuo immobile in affitto tramite un agente, con dettagli chiari.',
           'Scegli la precisione della posizione mostrata per proteggere la tua privacy.',
           'Aggiorna lo stato quando trovi un inquilino.',
+        ],
+      },
+      {
+        h2: 'Come mettere in affitto il tuo immobile',
+        ordered: true,
+        items: [
+          'Comunica al nostro team che vuoi affittare',
+          'Assegniamo un agente verificato',
+          'L’agente prepara l’annuncio; il nostro team lo verifica e lo approva prima della pubblicazione',
+          'Gli inquilini interessati ci contattano tramite la piattaforma e il team aiuta nel coordinamento fino all’accordo sul contratto di locazione',
         ],
       },
     ],

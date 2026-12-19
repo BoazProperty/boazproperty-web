@@ -26,7 +26,7 @@ const isValues = slug === 'about';
     </section>
     <div class="wrap content">
       {p.sections.map((s) => (
-        <section class="block">
+        <section class="block" id={s.id}>
           <h2>{s.h2}</h2>
           {s.ordered
             ? <ol class="steps">{s.items.map((i) => <li>{i}</li>)}</ol>

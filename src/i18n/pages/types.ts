@@ -4,6 +4,7 @@ export const SLUGS: Slug[] = ['buy', 'sell', 'rent', 'services', 'about', 'conta
 export interface Section {
   h2: string;
   items: string[];
+  id?: string; // optional anchor
   ordered?: boolean; // numbered steps
 }
 export interface PageText {
